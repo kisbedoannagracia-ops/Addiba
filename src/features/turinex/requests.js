@@ -1,4 +1,4 @@
-import { supabase } from "../../supabase.js";
+import { supabase } from "../../../supabase.js";
 
 const form=document.querySelector("#turinex-request-form");
 const feedback=document.querySelector("#turinex-request-feedback");
