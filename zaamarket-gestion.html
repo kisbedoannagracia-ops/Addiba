@@ -11,7 +11,7 @@
 <body>
 <header><a href="./zaamarket.html">ZAAMARKET <span style="color:#f5a623">/</span> Gestion du catalogue</a><a href="./espace-fondateur.html">← Espace fondateur ADDIBA</a></header>
 <main>
-<section class="intro"><h1>Gestion du catalogue ZAAMARKET</h1><p>Ajoute plusieurs produits, leurs prix, catégories, stocks et photos. Les nouveaux produits sont enregistrés en brouillon et ne deviennent pas visibles au public automatiquement.</p><div class="note"><strong>Publication contrôlée :</strong> la marque ZAAMARKET est actuellement en préparation. Les fiches pourront être préparées ici, mais leur visibilité publique dépendra de l'activation officielle de la marque et de leur publication.</div></section>
+<section class="intro"><h1>Gestion du catalogue ZAAMARKET</h1><p>Ajoute plusieurs produits, leurs prix, catégories, stocks et photos. Les nouveaux produits sont enregistrés avec le statut « en attente » et ne deviennent pas visibles au public automatiquement.</p><div class="note"><strong>Publication contrôlée :</strong> la marque ZAAMARKET est actuellement en préparation. Les fiches pourront être préparées ici, mais leur visibilité publique dépendra de l'activation officielle de la marque et de leur publication.</div></section>
 <div id="message" class="message" role="status" aria-live="polite"></div>
 <section class="panel"><h2>Ajouter un produit</h2>
 <form id="productForm">
@@ -46,7 +46,7 @@ async function authorize(){
  if(be||!brands?.length){message("La marque ZAAMARKET est introuvable. Aucune modification n'a été effectuée.","error");return false}
  if(brands.length!==1){message("Plusieurs marques ZAAMARKET ont été trouvées. Intervention requise avant toute création.","error");return false}
  brandId=brands[0].id;
- if(brands[0].statut!=="active")message("Mode préparation : les produits seront enregistrés en brouillon jusqu'à l'activation officielle de ZAAMARKET.","info");
+ if(brands[0].statut!=="active")message("Mode préparation : les produits seront enregistrés en attente jusqu'à l'activation officielle de ZAAMARKET.","info");
  return true;
 }
 async function loadCategories(){
@@ -73,7 +73,7 @@ $("productForm").addEventListener("submit",async event=>{
   const {data:existing,error:existingError}=await supabase.from("za_products").select("id").eq("brand_id",brandId).eq("slug",baseSlug).maybeSingle();
   if(existingError)throw existingError;
   const slug=existing?baseSlug+"-"+crypto.randomUUID().slice(0,8):baseSlug;
-  const {data,error}=await supabase.from("za_products").insert({brand_id:brandId,category_id:categoryId,created_by:founderId,nom:name,slug,description:$("description").value.trim()||null,prix:price,devise:"XOF",etat:$("condition").value,stock_disponible:stock,statut:"brouillon"}).select("id").single();
+  const {data,error}=await supabase.from("za_products").insert({brand_id:brandId,category_id:categoryId,created_by:founderId,nom:name,slug,description:$("description").value.trim()||null,prix:price,devise:"XOF",etat:$("condition").value,stock_disponible:stock,statut:"en_attente"}).select("id").single();
   if(error)throw error;createdProduct=data;
   if(file){
    const ext=file.type==="image/jpeg"?"jpg":file.type==="image/png"?"png":"webp";
@@ -83,12 +83,11 @@ $("productForm").addEventListener("submit",async event=>{
    const {error:imageError}=await supabase.from("za_product_images").insert({product_id:data.id,storage_path:path,texte_alternatif:name,ordre:0,created_by:founderId});
    if(imageError)throw imageError;
   }
-  $("productForm").reset();message("Produit enregistré en brouillon. Il n'est pas encore visible publiquement.","success");await loadProducts();
+  $("productForm").reset();message("Produit enregistré en attente de validation. Il n'est pas encore visible publiquement.","success");await loadProducts();
  }catch(error){
   console.error("ZAAMARKET catalogue:",error);
-  if(createdProduct?.id){
-   await supabase.from("za_products").delete().eq("id",createdProduct.id).eq("created_by",founderId);
-  }
+  if(uploadedPath){await supabase.storage.from("zaamarket-media").remove([uploadedPath]);}
+  if(createdProduct?.id){await supabase.from("za_products").delete().eq("id",createdProduct.id).eq("created_by",founderId);}
   message(error?.message||"Impossible d'enregistrer le produit. Vérifie tes autorisations et réessaie.","error");
  }finally{button.disabled=false;button.textContent="Enregistrer le produit"}
 });
