@@ -1,4 +1,4 @@
-import { supabase } from "../../../supabase.js";
+import { supabase } from "../../lib/supabase-client.js";
 
 const $ = (selector) => document.querySelector(selector);
 const authPanel = $("#auth-panel");
