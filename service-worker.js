@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v12";
+const CACHE_NAME = "addiba-shell-v13";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -16,6 +16,7 @@ const CORE_FILES = [
   "./turinex.html",
   "./zaamarket-apropos.html",
   "./zaamarket-categories.html",
+  "./zaamarket-panier.html",
   "./zaamarket-approche.html",
   "./zaamarket-services.html",
   "./zaamarket-vendeurs.html",
@@ -47,6 +48,7 @@ const CORE_FILES = [
   "./src/features/alteva/management.js",
   "./src/features/turinex/requests.js",
   "./src/features/turinex/management.js",
+  "./src/features/zaamarket/storefront.js",
   "./icons/addiba-192.svg",
   "./icons/addiba-512.svg",
 ];
