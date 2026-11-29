@@ -1,5 +1,7 @@
 import { supabase } from "../../../supabase.js";
-const $=s=>document.querySelector(s);let user=null,isFounder=false;\nconst requestedService=new URLSearchParams(location.search).get("service");\nif(requestedService && Object.prototype.hasOwnProperty.call({transport_personnes:1,location_vehicule:1,livraison_colis:1,transport_marchandises:1,logistique:1,mobilite_intelligente:1},requestedService)) $("#service").value=requestedService;
+const $=s=>document.querySelector(s);let user=null,isFounder=false;
+const requestedService=new URLSearchParams(location.search).get("service");
+if(requestedService && Object.prototype.hasOwnProperty.call({transport_personnes:1,location_vehicule:1,livraison_colis:1,transport_marchandises:1,logistique:1,mobilite_intelligente:1},requestedService)) $("#service").value=requestedService;
 const names={transport_personnes:"Transport de personnes",location_vehicule:"Location de véhicules",livraison_colis:"Livraison & distribution",transport_marchandises:"Transport de marchandises",logistique:"Logistique & entreposage",mobilite_intelligente:"Mobilité intelligente"};
 const statuses={soumise:"Soumise",en_examen:"En examen",besoin_precision:"Précisions requises",acceptee:"Acceptée",planifiee:"Planifiée",en_cours:"En cours",terminee:"Terminée",refusee:"Refusée",annulee:"Annulée"};
 function el(t,s,c){const n=document.createElement(t);if(s!=null)n.textContent=s;if(c)n.className=c;return n;}
