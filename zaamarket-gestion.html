@@ -86,10 +86,32 @@ async function loadProducts(){
    else imageHtml='<div class="product-photo empty">Photo privée indisponible pour le moment</div>';
   }
   const date=new Date(p.created_at);
-  return '<article class="product">'+imageHtml+'<div><strong>'+escapeHtml(p.nom)+'</strong><p>'+escapeHtml(p.za_categories?.nom||"Catégorie")+' · '+Number(p.prix).toLocaleString("fr-FR")+' FCFA · Stock : '+Number(p.stock_disponible)+'</p><span class="status '+escapeHtml(p.statut)+'">'+escapeHtml(p.statut.replaceAll("_"," "))+'</span><div class="actions" style="margin-top:10px"><select aria-label="Statut de '+escapeHtml(p.nom)+'" data-product-status="'+escapeHtml(p.id)+'"><option value="en_attente" '+(p.statut==="en_attente"?"selected":"")+'>En attente</option><option value="modifications_requises" '+(p.statut==="modifications_requises"?"selected":"")+'>Modifications requises</option><option value="publie" '+(p.statut==="publie"?"selected":"")+(brandStatus!=="active"?" disabled":"")+'>Publié</option><option value="refuse" '+(p.statut==="refuse"?"selected":"")+'>Refusé</option><option value="archive" '+(p.statut==="archive"?"selected":"")+'>Archivé</option></select><button type="button" class="secondary" data-save-status="'+escapeHtml(p.id)+'">Enregistrer le statut</button></div></div><div class="small">'+(Number.isNaN(date.getTime())?"":date.toLocaleDateString("fr-FR"))+'</div></article>';
+  return '<article class="product">'+imageHtml+'<div><strong>'+escapeHtml(p.nom)+'</strong><p>'+escapeHtml(p.za_categories?.nom||"Catégorie")+' · '+Number(p.prix).toLocaleString("fr-FR")+' FCFA · Stock : '+Number(p.stock_disponible)+'</p><span class="status '+escapeHtml(p.statut)+'">'+escapeHtml(p.statut.replaceAll("_"," "))+'</span><div class="actions" style="margin-top:10px"><label class="small">Ajouter une photo <input type="file" accept="image/jpeg,image/png,image/webp" data-product-photo="'+escapeHtml(p.id)+'"></label><select aria-label="Statut de '+escapeHtml(p.nom)+'" data-product-status="'+escapeHtml(p.id)+'"><option value="en_attente" '+(p.statut==="en_attente"?"selected":"")+'>En attente</option><option value="modifications_requises" '+(p.statut==="modifications_requises"?"selected":"")+'>Modifications requises</option><option value="publie" '+(p.statut==="publie"?"selected":"")+(brandStatus!=="active"?" disabled":"")+'>Publié</option><option value="refuse" '+(p.statut==="refuse"?"selected":"")+'>Refusé</option><option value="archive" '+(p.statut==="archive"?"selected":"")+'>Archivé</option></select><button type="button" class="secondary" data-save-status="'+escapeHtml(p.id)+'">Enregistrer le statut</button></div></div><div class="small">'+(Number.isNaN(date.getTime())?"":date.toLocaleDateString("fr-FR"))+'</div></article>';
  }));
  $("productList").innerHTML=rendered.join("");
- $("productList").querySelectorAll("[data-save-status]").forEach(button=>button.addEventListener("click",async()=>{
+ $("productList").querySelectorAll("[data-product-photo]").forEach(input=>input.addEventListener("change",async()=>{
+ const file=input.files?.[0],productId=input.dataset.productPhoto;
+ if(!file)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){message("Photo refusée : JPG, PNG ou WebP, 5 Mo maximum.","error");input.value="";return;}
+ input.disabled=true;let uploadedPath=null;
+ try{
+  const {data:current,error:readError}=await supabase.from("za_product_images").select("id").eq("product_id",productId);
+  if(readError)throw readError;
+  if((current||[]).length>=8)throw new Error("Limite de 8 photos par produit atteinte.");
+  const ext=file.type==="image/jpeg"?"jpg":file.type==="image/png"?"png":"webp";
+  uploadedPath="products/"+productId+"/"+crypto.randomUUID().toLowerCase()+"."+ext;
+  const {error:uploadError}=await supabase.storage.from("zaamarket-media").upload(uploadedPath,file,{contentType:file.type,upsert:false});
+  if(uploadError)throw uploadError;
+  const {error:insertError}=await supabase.from("za_product_images").insert({product_id:productId,storage_path:uploadedPath,texte_alternatif:file.name.slice(0,180),ordre:(current||[]).length,created_by:founderId});
+  if(insertError)throw insertError;
+  message("Photo ajoutée au produit. Elle reste privée tant que le produit et ZAAMARKET ne sont pas publiés.","success");
+  await loadProducts();
+ }catch(error){
+  if(uploadedPath){const {error:removeError}=await supabase.storage.from("zaamarket-media").remove([uploadedPath]);if(removeError)console.warn("Nettoyage photo:",removeError);}
+  console.error("Photo produit ZAAMARKET:",error);message(error.message||"Impossible d'ajouter la photo au produit.","error");input.disabled=false;
+ }
+}));
+$("productList").querySelectorAll("[data-save-status]").forEach(button=>button.addEventListener("click",async()=>{
   const id=button.dataset.saveStatus,select=$("productList").querySelector('[data-product-status="'+id+'"]'),next=select?.value;
   if(!select||!["en_attente","modifications_requises","publie","refuse","archive"].includes(next))return;
   if(next==="publie"&&brandStatus!=="active"){message("Activation officielle de ZAAMARKET requise avant toute publication.","error");return}
