@@ -1,0 +1,39 @@
+/* ADDIBA — finition visuelle commune ALTEVA & TURINEX */
+:root{--brand-shadow:0 18px 48px rgba(16,31,60,.09);--brand-border:1px solid rgba(16,31,60,.09)}
+html{scroll-behavior:smooth}
+body{font-feature-settings:"kern";text-rendering:optimizeLegibility}
+.wrap{width:min(1160px,92%)}
+.hero{isolation:isolate}
+.hero:before{content:"";position:absolute;inset:auto -12% -42% 42%;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(32,189,131,.13),transparent 68%);pointer-events:none;z-index:-1}
+.hero-grid{align-items:center;gap:clamp(28px,5vw,72px)}
+.hero h1{letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
+.hero-copy{max-width:650px}
+.section-head{max-width:780px;margin:0 auto 34px}
+.section-head h2{letter-spacing:-.035em;line-height:1.15;text-wrap:balance}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:850}
+.grid{align-items:stretch;gap:20px}
+.card{border:var(--brand-border);border-radius:18px;box-shadow:0 8px 28px rgba(16,31,60,.045);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--brand-shadow);border-color:rgba(32,189,131,.35)}
+.card h3{line-height:1.25;letter-spacing:-.02em}
+.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;padding:12px 19px;font-weight:800;text-decoration:none;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 10px 22px rgba(16,31,60,.13)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(32,189,131,.65);outline-offset:3px}
+.contact{position:relative;overflow:hidden}
+.contact .wrap{border-radius:22px}
+footer{padding:26px 5%;text-align:center}
+footer p+p{opacity:.78;font-size:13px}
+.request-section,.service-request{scroll-margin-top:100px}
+.request-section form,.service-form{border:var(--brand-border);border-radius:18px;box-shadow:var(--brand-shadow)}
+.request-submit:disabled,.service-submit:disabled{opacity:.65;cursor:wait;transform:none}
+@media(max-width:760px){
+ .wrap{width:min(100% - 32px,680px)}
+ .hero{padding-top:48px;padding-bottom:48px}
+ .hero-grid{grid-template-columns:minmax(0,1fr)!important}
+ .hero h1{font-size:clamp(34px,9vw,48px)}
+ .section-head{margin-bottom:24px}
+ .grid{grid-template-columns:minmax(0,1fr)!important}
+ .card{border-radius:15px}
+ .btn{width:100%;min-height:48px}
+ .contact .wrap{padding:24px 18px}
+}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}.card:hover,.btn:hover{transform:none}}
