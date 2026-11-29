@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v11";
+const CACHE_NAME = "addiba-shell-v12";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -29,6 +29,7 @@ const CORE_FILES = [
   "./turinex-engagement.html",
   "./turinex-solutions.html",
   "./turinex-parcours.html",
+  "./turinex-gestion.html",
   "./alteva-espace-client.html",
   "./alteva-gestion.html",
   "./manifest.webmanifest",
@@ -41,6 +42,11 @@ const CORE_FILES = [
   "./src/features/founder/founder.css",
   "./src/features/company/company.css",
   "./src/features/company/company.js",
+  "./src/features/alteva/requests.js",
+  "./src/features/alteva/client-account.js",
+  "./src/features/alteva/management.js",
+  "./src/features/turinex/requests.js",
+  "./src/features/turinex/management.js",
   "./icons/addiba-192.svg",
   "./icons/addiba-512.svg",
 ];
