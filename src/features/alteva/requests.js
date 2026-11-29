@@ -1,1 +1,55 @@
-const form=document.querySelector("#alteva-request-form");const feedback=document.querySelector("#request-feedback");form?.addEventListener("submit",event=>{event.preventDefault();const d=new FormData(form);const subject="Demande ALTEVA — "+String(d.get("type_demande")||"Information");const body=["Nom : "+d.get("nom_complet"),"E-mail : "+d.get("email"),"Téléphone : "+d.get("telephone"),"Organisation : "+d.get("organisation"),"Pays : "+d.get("pays"),"Domaine : "+d.get("domaine"),"Type : "+d.get("type_demande"),"Urgence : "+d.get("urgence"),"","Description :",d.get("description")].join("\n");feedback.textContent="Votre messagerie va s’ouvrir pour transmettre votre demande à ALTEVA.";location.href="mailto:kisbedoannagraciaAddiba@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);});
+import { supabase } from "../../supabase.js";
+
+const form = document.querySelector("#alteva-request-form");
+const feedback = document.querySelector("#request-feedback");
+const submit = form?.querySelector('[type="submit"]');
+
+function show(message, type = "error") {
+  if (!feedback) return;
+  feedback.textContent = message;
+  feedback.className = "request-feedback show " + type;
+}
+
+form?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  if (submit) submit.disabled = true;
+  show("Enregistrement sécurisé de votre demande…", "success");
+
+  try {
+    const values = Object.fromEntries(new FormData(form).entries());
+    const { data: authData } = await supabase.auth.getUser();
+    const payload = {
+      brand: "ALTEVA",
+      service_type: String(values.domaine || "autre").slice(0, 80),
+      request_type: String(values.type_demande || "information").slice(0, 50),
+      full_name: String(values.nom_complet || "").trim(),
+      email: String(values.email || "").trim().toLowerCase(),
+      phone: String(values.telephone || "").trim() || null,
+      organization: String(values.organisation || "").trim() || null,
+      country: String(values.pays || "").trim(),
+      description: String(values.description || "").trim(),
+      urgency: ["faible", "normale", "haute"].includes(values.urgence) ? values.urgence : "normale",
+      created_by: authData.user?.id || null
+    };
+    const { data, error } = await supabase
+      .from("addiba_service_requests")
+      .insert(payload)
+      .select("reference")
+      .single();
+
+    if (error) throw error;
+    form.reset();
+    const country = form.querySelector('[name="pays"]');
+    if (country) country.value = "Burkina Faso";
+    show("Votre demande ALTEVA a bien été enregistrée. Référence : " + data.reference + ". Conservez cette référence. " +
+      (authData.user ? "Elle est associée à votre compte client." : "Créez un compte avec la même adresse e-mail pour la retrouver dans votre espace client."), "success");
+  } catch (error) {
+    console.error("ALTEVA request:", error);
+    show(error?.code === "42P01" || error?.message?.includes("addiba_service_requests")
+      ? "Le service de demandes est momentanément indisponible. Réessayez plus tard ou contactez ADDIBA."
+      : "Impossible d'enregistrer votre demande pour le moment. Vérifiez votre connexion et réessayez.");
+  } finally {
+    if (submit) submit.disabled = false;
+  }
+});
