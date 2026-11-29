@@ -27,7 +27,8 @@ function render(){
   if(item.internalNotes?.length){
    const notesBox=el("div",null,"history-messages");
    notesBox.append(el("strong","Notes internes"));
-   for(const saved of item.internalNotes){const note=el("div",null,"history-message");note.append(el("p",saved.note),el("small",new Date(saved.created_at).toLocaleString("fr-FR")));details.append(note)}
+   for(const saved of item.internalNotes){const note=el("div",null,"history-message");note.append(el("p",saved.note),el("small",new Date(saved.created_at).toLocaleString("fr-FR")));notesBox.append(note)}
+   details.append(notesBox);
   }
   const select=document.createElement("select");select.setAttribute("aria-label","Statut "+item.reference);statuses.forEach(([v,l])=>select.add(new Option(l,v)));select.value=item.status;
   select.addEventListener("change",async()=>{const next=select.value;select.disabled=true;const {error}=await supabase.from("addiba_service_requests").update({status:next}).eq("id",item.id);select.disabled=false;if(error){say("Mise à jour impossible.",true);select.value=item.status;return}item.status=next;stats();say("Statut de "+item.reference+" mis à jour.")});
