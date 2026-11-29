@@ -3,6 +3,8 @@ import { supabase } from "../../supabase.js";
 const form=document.querySelector("#turinex-request-form");
 const feedback=document.querySelector("#turinex-request-feedback");
 const submit=form?.querySelector('[type="submit"]');
+const dateField=form?.querySelector('[name="requested_date"]');
+if(dateField){const now=new Date();dateField.min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");}
 
 function show(text,type="error"){
  if(!feedback)return;
@@ -25,6 +27,8 @@ form?.addEventListener("submit",async event=>{
    full_name:String(values.full_name||"").trim(),
    email:String(values.email||"").trim().toLowerCase(),
    phone:String(values.phone||"").trim()||null,
+   organization:String(values.organization||"").trim()||null,
+   urgency:["faible","normale","haute"].includes(values.urgency)?values.urgency:"normale",
    country:String(values.country||"").trim(),
    city:String(values.city||"").trim()||null,
    origin:String(values.origin||"").trim()||null,
