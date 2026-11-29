@@ -1,4 +1,4 @@
-import { supabase } from "../../../supabase.js";
+import { supabase } from "../../lib/supabase-client.js";
 
 const $ = (selector) => document.querySelector(selector);
 const root = $("#requests");
@@ -9,6 +9,7 @@ const statusOptions = [
 const serviceLabels={developpement_web:"Développement web",applications_mobiles:"Applications mobiles",intelligence_artificielle:"Intelligence artificielle",cybersecurite:"Cybersécurité",transformation_numerique:"Transformation numérique",recherche_innovation:"Recherche & innovation",autre:"Autre besoin"};
 let allRequests = [];
 let allClients = [];
+let allClientProfiles = [];
 
 function notice(text, error = false) {
   const node = $("#notice");
@@ -28,23 +29,58 @@ function updateStats(rows) {
   $("#count-progress").textContent = rows.filter(x => ["en_examen","besoin_precision","acceptee","en_cours"].includes(x.status)).length;
   $("#count-done").textContent = rows.filter(x => ["terminee","refusee","annulee"].includes(x.status)).length;
 }
-function renderClients(rows) {
+function renderClients(rows, profiles = allClientProfiles) {
   const host = $("#clients-list");
   if (!host) return;
   host.replaceChildren();
   const clients = new Map();
-  for (const item of rows) {
+  for (const profile of profiles || []) {
+    const key = profile.user_id;
+    if (!key) continue;
+    clients.set(key, {
+      name: profile.nom_complet || "Client ALTEVA",
+      email: "E-mail non renseigné",
+      country: profile.pays || "",
+      phone: profile.telephone || "",
+      organization: profile.organisation || "",
+      city: profile.ville || "",
+      count: 0,
+      hasAccount: true
+    });
+  }
+  for (const item of rows || []) {
     const key = item.created_by || ("anonymous:" + item.id);
-    if (!clients.has(key)) clients.set(key, { name:item.full_name,email:item.email,country:item.country,count:0,hasAccount:!!item.created_by });
-    clients.get(key).count++;
+    if (!clients.has(key)) {
+      clients.set(key, {
+        name: item.full_name || "Contact ALTEVA",
+        email: item.email || "E-mail non renseigné",
+        country: item.country || "",
+        phone: item.phone || "",
+        organization: item.organization || "",
+        city: item.city || "",
+        count: 0,
+        hasAccount: !!item.created_by
+      });
+    }
+    const client = clients.get(key);
+    client.count++;
+    if (!client.name || client.name === "Client ALTEVA") client.name = item.full_name || client.name;
+    if (client.email === "E-mail non renseigné" && item.email) client.email = item.email;
+    if (!client.country && item.country) client.country = item.country;
+    if (!client.phone && item.phone) client.phone = item.phone;
+    if (!client.organization && item.organization) client.organization = item.organization;
   }
   allClients = [...clients.values()];
-  const countries = [...new Set(allClients.map(x=>x.country).filter(Boolean))].sort();
+  const countries = [...new Set(allClients.map(x => x.country.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
   const countrySelect = $("#client-country-filter");
   if (countrySelect) {
     const selected = countrySelect.value;
     countrySelect.replaceChildren(new Option("Tous les pays",""));
-    countries.forEach(country=>countrySelect.add(new Option(country,country)));
+    if (!countries.length) {
+      const emptyOption = new Option("Aucun pays enregistré","");
+      emptyOption.disabled = true;
+      countrySelect.add(emptyOption);
+    } else countries.forEach(country => countrySelect.add(new Option(country,country)));
     countrySelect.value = countries.includes(selected) ? selected : "";
   }
   const query = ($("#client-search")?.value || "").trim().toLowerCase();
@@ -53,17 +89,19 @@ function renderClients(rows) {
   const list = allClients.filter(x =>
     (!country || x.country === country) &&
     (!type || (type === "compte" ? x.hasAccount : !x.hasAccount)) &&
-    (!query || [x.name,x.email,x.country].join(" ").toLowerCase().includes(query))
+    (!query || [x.name,x.email,x.country,x.organization,x.city].join(" ").toLowerCase().includes(query))
   );
   $("#client-count").textContent = list.length;
   if (!list.length) {
-    host.append(node("p","Aucun contact ne correspond aux filtres.","empty"));
+    host.append(node("p", allClients.length
+      ? "Aucun contact ne correspond aux filtres."
+      : "Aucun client ALTEVA n'est encore enregistré. Les fiches apparaîtront lorsqu'un client aura créé son profil ALTEVA ou envoyé une demande de service.", "empty"));
     return;
   }
   for (const client of list) {
     const card = node("article",null,"client-row");
     const info = node("div");
-    info.append(node("strong",client.name),node("p",client.email),node("small",client.country+" · "+client.count+" demande(s) · "+(client.hasAccount?"Compte client":"Sans compte")));
+    info.append(node("strong",client.name),node("p",client.email),node("small",[client.country,client.city,client.organization,client.count+" demande(s)",client.hasAccount?"Compte client":"Sans compte"].filter(Boolean).join(" · ")));
     card.append(info);
     host.append(card);
   }
@@ -75,6 +113,11 @@ async function loadRequests() {
     .eq("brand","ALTEVA").order("created_at",{ascending:false}).limit(500);
   if (error) throw error;
   allRequests = data || [];
+  const { data: profiles, error: profilesError } = await supabase.from("alteva_client_profiles")
+    .select("user_id,nom_complet,telephone,type_client,organisation,pays,ville,region,site_web,updated_at")
+    .order("updated_at",{ascending:false}).limit(1000);
+  if (profilesError) throw profilesError;
+  allClientProfiles = profiles || [];
   const ids = allRequests.map(x=>x.id);
   if (ids.length) {
     const { data: notes, error: notesError } = await supabase.from("addiba_service_request_notes")
@@ -88,7 +131,7 @@ async function loadRequests() {
     allRequests.forEach(item => item.internalNotes = byRequest.get(item.id) || []);
   }
   updateStats(allRequests);
-  renderClients(allRequests);
+  renderClients(allRequests, allClientProfiles);
   render();
 }
 function render() {
@@ -156,7 +199,7 @@ function render() {
     root.append(card);
   }
 }
-$("#client-search")?.addEventListener("input",()=>renderClients(allRequests));
+$("#client-search")?.addEventListener("input",()=>renderClients(allRequests, allClientProfiles));
 $("#client-status-filter")?.addEventListener("change",()=>renderClients(allRequests));
 $("#client-country-filter")?.addEventListener("change",()=>renderClients(allRequests));
 $("#refresh")?.addEventListener("click",()=>loadRequests().catch(e=>{console.error(e);notice("Impossible de charger les demandes.",true)}));
