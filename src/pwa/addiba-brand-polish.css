@@ -37,3 +37,9 @@ footer p+p{opacity:.78;font-size:13px}
  .contact .wrap{padding:24px 18px}
 }
 @media(prefers-reduced-motion:reduce){.card,.btn{transition:none}.card:hover,.btn:hover{transform:none}}
+
+/* Actions métier sur les cartes de domaines */
+.card-action{margin-top:auto;align-self:flex-start;min-height:42px;padding:10px 15px;font-size:13px}
+.card{display:flex;flex-direction:column;align-items:flex-start}
+.card p{margin-bottom:16px}
+@media(max-width:760px){.card-action{width:100%;align-self:stretch}}
