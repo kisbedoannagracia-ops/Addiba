@@ -1,736 +1,264 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101f3c">
-  <meta name="description" content="ADDIBA : un groupe, plusieurs marques, une vision commune. Découvrez nos activités, nos marques et nos projets.">
-  <title>ADDIBA | Un groupe. Plusieurs marques.</title>
-
-  <style>
-    :root {
-      --navy: #101f3c;
-      --navy2: #1b365c;
-      --green: #20bd83;
-      --white: #fff;
-      --bg: #f5f7fb;
-      --text: #17243b;
-      --muted: #657187;
-      --border: #e5eaf1;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-
-    .container {
-      width: min(1160px, calc(100% - 40px));
-      margin: auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(16,31,60,.98);
-      color: white;
-      box-shadow: 0 3px 18px rgba(0,0,0,.12);
-    }
-
-    .navbar {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      position: relative;
-    }
-
-    .logo, .footer-brand {
-      font-size: 29px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      white-space: nowrap;
-    }
-
-    .logo span, .footer-brand span { color: var(--green); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 16px;
-    }
-
-    .nav-links a {
-      font-size: 13px;
-      font-weight: 600;
-      color: #e6edf8;
-      transition: .2s;
-    }
-
-    .nav-links a:hover { color: var(--green); }
-
-    .nav-links .nav-cta {
-      background: var(--green);
-      color: var(--navy);
-      padding: 11px 15px;
-      border-radius: 7px;
-    }
-
-    .nav-links .nav-cta:hover {
-      background: white;
-      color: var(--navy);
-    }
-
-    .menu-toggle {
-      display: none;
-      border: 1px solid rgba(255,255,255,.3);
-      background: transparent;
-      color: white;
-      border-radius: 7px;
-      padding: 7px 12px;
-      font-size: 24px;
-      cursor: pointer;
-    }
-
-    .hero {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(32,189,131,.18), transparent 30%),
-        linear-gradient(125deg,var(--navy),var(--navy2));
-      color: white;
-      padding: 105px 0 110px;
-      text-align: center;
-    }
-
-    .hero-content { max-width: 850px; margin: auto; }
-
-    .hero-label {
-      display: inline-block;
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-size: clamp(36px,6vw,65px);
-      line-height: 1.12;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 span { color: var(--green); }
-
-    .hero p {
-      color: #d8e1ef;
-      font-size: clamp(16px,2vw,19px);
-      max-width: 720px;
-      margin: 0 auto 32px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 48px;
-      padding: 13px 23px;
-      border-radius: 7px;
-      font-weight: 700;
-      transition: .2s;
-      cursor: pointer;
-    }
-
-    .btn-primary { background: var(--green); color: var(--navy); }
-
-    .btn-primary:hover {
-      background: white;
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      border: 1px solid rgba(255,255,255,.55);
-      color: white;
-    }
-
-    .btn-outline:hover { background: white; color: var(--navy); }
-
-    section { padding: 85px 0; }
-
-    .section-heading {
-      max-width: 720px;
-      margin: 0 auto 45px;
-      text-align: center;
-    }
-
-    .section-heading .eyebrow,
-    .about-label {
-      color: #139a6a;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .section-heading h2,
-    .about-content h2 {
-      color: var(--navy);
-      font-size: clamp(28px,4vw,39px);
-      line-height: 1.2;
-      margin: 10px 0 15px;
-    }
-
-    .section-heading p,
-    .card p,
-    .about-content p {
-      color: var(--muted);
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 22px;
-    }
-
-    .card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 29px;
-      box-shadow: 0 7px 25px rgba(16,31,60,.045);
-      transition: .25s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 13px 30px rgba(16,31,60,.09);
-    }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      background: #e8f8f1;
-      color: #11986a;
-      border-radius: 11px;
-      font-size: 23px;
-      margin-bottom: 19px;
-    }
-
-    .card h3 {
-      color: var(--navy);
-      font-size: 20px;
-      margin-bottom: 10px;
-    }
-
-    .about-section { background: white; }
-
-    .about-content {
-      text-align: center;
-      width: 100%;
-    }
-
-    .about-content h2 { margin: 12px 0 20px; }
-
-    .about-content p {
-      margin: 0 auto 16px;
-      max-width: 750px;
-    }
-
-    .about-content .btn {
-      display: table;
-      margin: 24px auto 0;
-    }
-
-    .about-visual {
-      min-height: 310px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 35px;
-      border-radius: 18px;
-      background:
-        radial-gradient(circle at 80% 15%,rgba(32,189,131,.3),transparent 35%),
-        linear-gradient(135deg,var(--navy),var(--navy2));
-      color: white;
-    }
-
-    .about-visual strong {
-      font-size: clamp(45px,7vw,70px);
-      font-weight: 900;
-      letter-spacing: 3px;
-    }
-
-    .about-visual strong span { color: var(--green); }
-    .about-visual p { color: #d8e1ef; margin-top: 12px; }
-
-    .brands-section { background: var(--bg); }
-
-    .brand-card { display: flex; flex-direction: column; min-height: 245px; }
-
-    .brand-name {
-      font-size: 25px;
-      font-weight: 900;
-      color: var(--navy);
-      margin-bottom: 12px;
-    }
-
-    .brand-card p { flex: 1; }
-
-    .brand-status {
-      display: inline-block;
-      align-self: flex-start;
-      margin-top: 20px;
-      background: #e8f8f1;
-      color: #11845d;
-      border-radius: 20px;
-      padding: 5px 11px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .brand-discover {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 14px;
-      color: var(--navy);
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .brand-discover span { color: var(--green); font-size: 20px; }
-    .brand-discover:hover { color: #11986a; }
-
-    .projects-section { background: white; }
-    .project-card { border-left: 4px solid var(--green); }
-
-    .founder-section {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-    }
-
-    .founder-section h2 {
-      font-size: clamp(27px,4vw,38px);
-      margin-bottom: 16px;
-    }
-
-    .founder-section p {
-      max-width: 720px;
-      color: #d8e1ef;
-      margin: 0 auto 25px;
-    }
-
-    .contact-section { background: var(--bg); }
-
-    .contact-box {
-      max-width: 780px;
-      margin: auto;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      text-align: center;
-      padding: 40px 25px;
-    }
-
-    .contact-box h2 {
-      color: var(--navy);
-      font-size: clamp(26px,4vw,35px);
-      margin-bottom: 12px;
-    }
-
-    .contact-box p { color: var(--muted); margin-bottom: 22px; }
-
-    footer {
-      background: #0b172d;
-      color: white;
-      padding: 48px 0 25px;
-      text-align: center;
-    }
-
-    .footer-brand { margin-bottom: 18px; }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 23px;
-      margin: 0 auto 20px;
-    }
-
-    .footer-links a { color: #d3dceb; font-size: 14px; }
-    .footer-links a:hover { color: var(--green); }
-
-    .footer-slogan {
-      color: #aebbd0;
-      font-size: 14px;
-      margin-bottom: 24px;
-    }
-
-    .footer-copy {
-      border-top: 1px solid rgba(255,255,255,.13);
-      padding-top: 20px;
-      color: #8998ae;
-      font-size: 12px;
-    }
-
-    @media(max-width:1050px) {
-      .nav-links { gap: 10px; }
-      .nav-links a { font-size: 12px; }
-      .container { width: min(100% - 36px,950px); }
-    }
-
-    @media(max-width:950px) {
-      .navbar { min-height: 70px; }
-      .menu-toggle { display: block; }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        right: 0;
-        background: var(--navy);
-        padding: 18px 22px 25px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        box-shadow: 0 12px 18px rgba(0,0,0,.15);
-      }
-
-      .nav-links.active { display: flex; }
-
-      .nav-links a {
-        font-size: 15px;
-        padding: 12px 8px;
-        border-bottom: 1px solid rgba(255,255,255,.09);
-      }
-
-      .nav-links .nav-cta {
-        text-align: center;
-        margin-top: 12px;
-        border: 0;
-      }
-
-      .cards-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      section { padding: 70px 0; }
-    }
-
-    @media(max-width:600px) {
-      .container { width: calc(100% - 30px); }
-      .hero { padding: 78px 0 82px; }
-      .hero h1 { font-size: 39px; }
-      .hero p { font-size: 16px; }
-
-      .hero-buttons {
-        flex-direction: column;
-        width: 100%;
-      }
-
-      .hero-buttons .btn { width: 100%; }
-      .cards-grid { grid-template-columns: 1fr; }
-      .about-visual { min-height: 230px; }
-      section { padding: 58px 0; }
-      .card { padding: 24px; }
-      .contact-box { padding: 32px 20px; }
-    }
-
-    @media(max-width:360px) {
-      .logo { font-size: 25px; }
-      .hero h1 { font-size: 33px; }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      html { scroll-behavior: auto; }
-      *,*::before,*::after { transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11213f">
+<title>ADDIBA | Un groupe. Plusieurs marques.</title>
+<meta name="description" content="ADDIBA, un groupe ambitieux qui développe plusieurs marques et construit l'avenir à travers l'innovation et l'entrepreneuriat.">
+
+<style>
+:root{--navy:#101f3c;--navy2:#1b365c;--green:#20bd83;--ink:#17243c;--muted:#647087;--paper:#f5f7fb}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:rgba(9,23,46,.97);backdrop-filter:blur(14px);padding:13px 5.5%;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 8px 30px rgba(5,15,33,.15)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:27px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.logo svg{width:46px;height:46px;flex-shrink:0}
+.logo>span{color:#fff}.logo>span span{color:var(--green)}
+header nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.5vw,23px);flex-wrap:wrap}
+header nav a{color:#e8eef8;text-decoration:none;font-size:13px;font-weight:700;transition:.2s}
+header nav a:hover{color:var(--green)}
+header nav a:last-child{background:var(--green);color:#08213a;padding:11px 16px;border-radius:8px}
+header nav a:last-child:hover{background:#48dba5;color:#08213a}
+.hero{position:relative;overflow:hidden;min-height:500px;padding:75px 7%;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:35px;text-align:left;color:#fff;background:radial-gradient(ellipse at 78% 30%,rgba(39,112,184,.45),transparent 42%),linear-gradient(120deg,#08172f 0%,#102b50 58%,#173d68 100%)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero-copy,.hero-visual{position:relative;z-index:1}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;color:#8de8c4;text-transform:uppercase;letter-spacing:2.2px;font-size:11px;font-weight:800}
+.hero-kicker:before{content:"";width:34px;height:3px;background:var(--green);border-radius:5px}
+.hero h1{font-size:clamp(37px,4.5vw,62px);line-height:1.08;letter-spacing:-1.8px;margin:20px 0}
+.hero h1 em{font-style:normal;color:#36d69e}
+.hero p{max-width:570px;color:#d1dced;font-size:16px;line-height:1.8}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:29px}
+.hero-actions a{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:8px;background:var(--green);color:#08213a;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 9px 24px rgba(32,189,131,.2)}
+.hero-actions a.secondary{background:transparent;border:1px solid rgba(255,255,255,.48);color:white;box-shadow:none}
+.hero-visual{min-height:345px;border:1px solid rgba(255,255,255,.18);border-radius:22px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025));box-shadow:0 28px 70px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.visual-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:rgba(32,189,131,.2);filter:blur(55px);right:10%;top:5%}
+.visual-building{position:absolute;bottom:0;left:8%;right:8%;height:72%;display:flex;align-items:flex-end;justify-content:center;gap:8px;perspective:600px}
+.tower{position:relative;width:22%;height:74%;border:1px solid rgba(174,222,255,.5);background:linear-gradient(110deg,rgba(66,137,196,.65),rgba(11,37,70,.92));box-shadow:inset 0 0 24px rgba(115,196,255,.15);transform:skewY(-3deg)}
+.tower:after{content:"";position:absolute;inset:12px 8px;background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(129,207,255,.42) 18px 19px),repeating-linear-gradient(90deg,transparent 0 17px,rgba(129,207,255,.35) 18px 19px)}
+.tower.tall{height:100%;width:29%;background:linear-gradient(110deg,rgba(43,106,166,.9),rgba(7,27,56,.98))}
+.tower.short{height:56%}
+.visual-sign{position:absolute;z-index:2;top:19%;left:50%;transform:translateX(-50%);text-align:center;width:100%}
+.visual-sign strong{display:block;font-size:clamp(27px,3vw,43px);letter-spacing:3px;color:#fff;text-shadow:0 5px 18px rgba(0,0,0,.3)}
+.visual-sign span{color:#9cebd0;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.visual-orbit{position:absolute;z-index:2;width:190px;height:190px;border:1px solid rgba(74,220,167,.45);border-radius:50%;top:11%;left:50%;transform:translateX(-50%);box-shadow:0 0 45px rgba(32,189,131,.1)}
+section{padding:75px 7%}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-size:clamp(27px,3vw,36px);color:var(--navy);letter-spacing:-.7px}
+.section-title span{display:block;width:48px;height:4px;background:var(--green);margin:12px auto;border-radius:5px}
+.section-title p{color:var(--muted);font-size:15px}
+.brands{background:#fff}
+.brand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.brand-card{position:relative;overflow:hidden;min-height:225px;padding:28px;border:1px solid #e5eaf2;border-radius:16px;background:linear-gradient(145deg,#fff,#f4f7fb);box-shadow:0 12px 32px rgba(17,33,63,.07);transition:transform .25s,box-shadow .25s}
+.brand-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(17,33,63,.12)}
+.brand-card:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-45px;top:-45px;background:rgba(32,189,131,.08)}
+.brand-mark{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:13px;background:var(--navy);color:#fff;font-weight:900;font-size:22px;margin-bottom:19px;box-shadow:0 8px 20px rgba(16,31,60,.15)}
+.brand-card:nth-child(2) .brand-mark{background:#1678b9}.brand-card:nth-child(3) .brand-mark{background:#eaf1f8;color:var(--navy);border:1px solid #dbe4ef}
+.brand-card h3{font-size:22px;letter-spacing:.4px;color:var(--navy);margin-bottom:8px}
+.brand-card p{color:var(--muted);font-size:14px;max-width:330px}
+.brand-card a{display:inline-flex;margin-top:18px;color:#108b63;text-decoration:none;font-weight:800;font-size:13px}
+.founder{background:linear-gradient(135deg,#101f3c,#1b365c);color:white;text-align:center}
+.founder .section-title h2{color:#fff}.founder .section-title p{color:#d2deed}
+.founder p{max-width:690px;margin:auto;color:#d3deeb}
+.access-link{display:inline-flex;align-items:center;gap:10px;margin:25px auto 0;padding:13px 22px;border-radius:8px;background:var(--green);color:#09223a;text-decoration:none;font-weight:800}
+.access-icon{font-size:21px;line-height:1}
+footer{background:#081529;color:#dce5f3;text-align:center;padding:32px 15px;font-size:13px}
+footer strong{color:var(--green)}
+.footer-access{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 24px;margin:18px auto}
+.footer-access a{display:inline-flex;align-items:center;gap:8px;color:#dce5f3;text-decoration:none;font-weight:700}
+.footer-access a:hover{color:var(--green)}
+.footer-access svg{width:19px;height:19px;color:var(--green)}
+.social-area{margin:22px auto 4px}.social-icons{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
+.social-item{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(220,229,243,.25);border-radius:50%;color:var(--green);background:rgba(255,255,255,.04)}
+.social-item svg{width:21px;height:21px;display:block}
+@media(max-width:950px){header{justify-content:center}header nav{justify-content:center}.hero{grid-template-columns:1fr;padding-top:60px}.hero-visual{min-height:280px}.brand-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){header{padding:12px 5%;gap:12px}.logo{font-size:24px}.logo svg{width:40px;height:40px}header nav{gap:10px 14px}header nav a{font-size:12px}.hero{padding:55px 6%;min-height:auto}.hero h1{font-size:38px}.hero p{font-size:15px}.hero-visual{min-height:240px}.visual-building{height:65%}.visual-orbit{width:150px;height:150px}section{padding:55px 6%}.brand-grid{grid-template-columns:1fr}.brand-card{min-height:0}}
+
+/* Ajustements d'alignement : composition centrée et équilibrée */
+header{justify-content:center;gap:22px}
+header nav{justify-content:center}
+.hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:68px 7% 58px;gap:30px}
+.hero-copy{width:100%;max-width:850px;margin:0 auto}
+.hero-kicker{justify-content:center}
+.hero-kicker:before{width:30px}
+.hero h1{margin-left:auto;margin-right:auto}
+.hero p{margin-left:auto;margin-right:auto;max-width:720px}
+.hero-actions{justify-content:center}
+.hero-visual{width:min(100%,900px);min-height:300px;margin:0 auto}
+.visual-building{max-width:720px;margin:0 auto}
+.section-title{max-width:760px;margin-left:auto;margin-right:auto}
+.brand-grid{max-width:1120px;margin:0 auto}
+.brand-card{text-align:center;display:flex;flex-direction:column;align-items:center}
+.brand-mark{margin-left:auto;margin-right:auto}
+.brand-card p{margin:0 auto}
+.brand-card a{justify-content:center}
+.founder p{margin-left:auto;margin-right:auto}
+footer .footer-access{width:100%;max-width:900px}
+@media(max-width:600px){
+ header{gap:10px}
+ header nav{width:100%}
+ .hero{padding:48px 6% 44px;gap:22px}
+ .hero h1{font-size:34px;letter-spacing:-1px}
+ .hero-visual{min-height:230px}
+ .brand-grid{max-width:430px}
+ .brand-card{padding:25px 20px}
+}
+
+
+/* Navigation responsive : ordinateur, tablette et téléphone */
+.menu-toggle{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.06);padding:10px;cursor:pointer}
+.menu-toggle span{display:block;height:2px;width:100%;background:#fff;border-radius:3px;margin:5px 0;transition:transform .2s,opacity .2s}
+header nav{flex:1;min-width:0}
+header nav a{white-space:nowrap}
+header nav a.nav-register{background:var(--green);color:#08213a;padding:10px 13px;border-radius:8px}
+header nav a.nav-register:hover{background:#48dba5;color:#08213a}
+@media(max-width:1100px){
+ header{position:sticky;justify-content:space-between;gap:14px;padding:10px 5%;flex-wrap:wrap}
+ .menu-toggle{display:block;margin-left:auto}
+ header nav{display:none;flex:0 0 100%;width:100%;padding:12px 0 8px;flex-direction:column;align-items:stretch;gap:4px;border-top:1px solid rgba(255,255,255,.12)}
+ header nav.is-open{display:flex}
+ header nav a{display:block;width:100%;padding:11px 13px;border-radius:7px;font-size:14px}
+ header nav a:hover{background:rgba(255,255,255,.08)}
+ header nav a.nav-register{margin-top:6px;text-align:center;padding:12px}
+ .menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+ .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+@media(min-width:1101px) and (max-width:1350px){
+ header{padding-left:3%;padding-right:3%;gap:14px}
+ .logo{font-size:24px}
+ .logo svg{width:41px;height:41px}
+ header nav{gap:10px}
+ header nav a{font-size:11px}
+ header nav a.nav-register{padding:9px 10px}
+}
+
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
 </head>
 
 <body>
 
 <header>
-  <div class="container navbar">
-    <a href="index.html" class="logo">ADDI<span>BA</span></a>
+  <a href="#accueil" class="logo">
+  <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8 78 L39 9 Q44 -1 51 9 L83 78 H65 L45 35 L26 78 Z" fill="white"/>
+    <path d="M49 57 C65 57 73 45 79 29 C84 43 91 49 100 52 C91 68 76 78 59 76 Z" fill="#20bd83"/>
+    <circle cx="77" cy="32" r="8" fill="#20bd83"/>
+    <path d="M69 60 Q79 52 85 43" stroke="#11213f" stroke-width="5" fill="none"/>
+  </svg>
+  <span>ADDI<span>BA</span></span>
+  </a>
 
-    <button class="menu-toggle" id="menuToggle" type="button"
-      aria-label="Ouvrir le menu" aria-expanded="false"
-      aria-controls="navLinks">☰</button>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="index.html">Accueil</a>
-      <a href="àpropos.html">À propos</a>
-      <a href="#vision">Vision et mission</a>
-      <a href="nos-marques.html">Nos marques</a>
-      <a href="nos-projets.html">Projets</a>
-      <a href="contact.html">Contact</a>
-      <a href="connexion.html">Espace fondateur</a>
-      <a href="espace-entreprise.html">Espace entreprise</a>
-      <a href="espace-partenaires.html">Espace partenaires</a>
-      <a href="inscription.html" class="nav-cta">Inscrire mon entreprise</a>
-    </nav>
-  </div>
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-navigation">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="main-navigation" aria-label="Navigation principale">
+    <a href="#accueil">Accueil</a>
+    <a href="a-propos.html">À propos</a>
+    <a href="#marques">Nos marques</a>
+    <a href="mission.html">Notre mission</a>
+    <a href="projets.html">Projets</a>
+    <a href="#fondateur">Espace fondateur</a>
+    <a href="connexion.html">Espace entreprise</a>
+    <a href="contact.html">Contact</a>
+    <a class="nav-register" href="inscription.html">Inscrire mon entreprise&nbsp; →</a>
+  </nav>
 </header>
 
 <main>
 
-  <section class="hero" id="accueil">
-    <div class="container hero-content">
-      <div class="hero-label">GROUPE ADDIBA</div>
-      <h1>Bienvenue chez <span>ADDIBA</span></h1>
-      <p>
-        Un groupe. Plusieurs marques. Une vision commune.
-        Nous construisons et développons des entreprises,
-        des marques et des projets tournés vers l'avenir.
-      </p>
-      <div class="hero-buttons">
-        <a href="#marques" class="btn btn-primary">Découvrir nos marques</a>
-        <a href="àpropos.html" class="btn btn-outline">Découvrir ADDIBA</a>
-      </div>
-    </div>
-  </section>
+<section class="hero home-hero" id="accueil">
+  <div class="hero-copy">
+    <span class="hero-kicker">Un groupe. Plusieurs marques.</span>
+    <h1>Construire aujourd'hui<br>les opportunités de <em>demain.</em></h1>
+    <p>ADDIBA rassemble des marques et des projets autour d'une ambition commune : entreprendre, innover et contribuer à un avenir plus connecté, depuis l'Afrique.</p>
+    <div class="hero-actions"><a href="#marques">Découvrir nos marques&nbsp; →</a><a class="secondary" href="a-propos.html">Découvrir ADDIBA</a></div>
+  </div>
+  <div class="hero-visual" aria-label="Univers graphique institutionnel ADDIBA">
+    <div class="visual-glow"></div><div class="visual-orbit"></div>
+    <div class="visual-sign"><strong>ADDIBA</strong><span>Un groupe · Plusieurs marques</span></div>
+    <div class="visual-building"><div class="tower short"></div><div class="tower"></div><div class="tower tall"></div><div class="tower"></div><div class="tower short"></div></div>
+  </div>
+</section>
 
-  <section id="vision">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Notre identité</div>
-        <h2>Une vision, plusieurs ambitions</h2>
-        <p>ADDIBA rassemble des initiatives et des activités complémentaires autour d'une ambition commune.</p>
-      </div>
+<section class="brands" id="marques">
+  <div class="section-title"><h2>Nos marques</h2><span></span><p>Des univers distincts, réunis par une même vision.</p></div>
+  <div class="brand-grid">
+    <div class="brand-card"><div class="brand-mark">Z</div><h3>ZAAMARKET</h3><p>Le commerce sans frontières. Une ambition de marketplace tournée vers les échanges et les opportunités en Afrique.</p><a href="zaamarket.html">Découvrir ZAAMARKET&nbsp; →</a></div>
+    <div class="brand-card"><div class="brand-mark">A</div><h3>ALTEVA</h3><p>Innovation et performance. Un univers en développement au sein du groupe ADDIBA.</p><a href="alteva.html">Découvrir ALTEVA&nbsp; →</a></div>
+    <div class="brand-card"><div class="brand-mark">T</div><h3>TURINEX</h3><p>Connecter, développer, grandir. Une marque tournée vers les solutions et les perspectives d'avenir.</p><a href="turinex.html">Découvrir TURINEX&nbsp; →</a></div>
+  </div>
+</section>
 
-      <div class="cards-grid">
-        <article class="card">
-          <div class="card-icon">◎</div>
-          <h3>Notre vision</h3>
-          <p>Construire un groupe d'entreprises ambitieux, durable et reconnu, capable de créer de la valeur en Afrique et au-delà.</p>
-        </article>
+<section class="founder" id="fondateur">
+  <div class="section-title">
+    <h2>Espace fondateur</h2>
+    <span></span>
+  </div>
 
-        <article class="card">
-          <div class="card-icon">↗</div>
-          <h3>Notre mission</h3>
-          <p>Développer des marques et des projets innovants, répondre aux besoins des populations et créer de nouvelles opportunités.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon">✦</div>
-          <h3>Nos valeurs</h3>
-          <p>L'ambition, l'innovation, la confiance, la responsabilité, la qualité et l'esprit d'entreprise guident nos actions.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="about-section" id="apropos">
-    <div class="container">
-      <div class="about-content">
-        <div class="about-label">QUI SOMMES-NOUS ?</div>
-        <h2>Un groupe tourné vers l'avenir</h2>
-        <p>ADDIBA est un groupe d'entreprises qui a pour ambition de développer plusieurs marques et activités dans différents secteurs.</p>
-        <p>Notre approche repose sur la création de projets structurés, la recherche de solutions utiles et le développement progressif de nos activités.</p>
-        <p>Chaque marque possède son identité, ses activités et ses objectifs, tout en participant à une vision commune.</p>
-        <a href="àpropos.html" class="btn btn-primary">En savoir plus</a>
-      </div>
-
-      <div class="about-visual" style="margin-top:35px;">
-        <strong>ADDI<span>BA</span></strong>
-        <p>Un groupe. Plusieurs marques. Une vision commune.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="brands-section" id="marques">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Notre portefeuille</div>
-        <h2>Nos marques</h2>
-        <p>Des identités différentes, des activités propres et des ambitions complémentaires.</p>
-      </div>
-
-      <div class="cards-grid">
-        <article class="card brand-card">
-          <div class="brand-name">ZAAMARKET</div>
-          <p>Une marque du groupe ADDIBA qui développe son activité dans le commerce et la marketplace.</p>
-          <span class="brand-status">Marque du groupe ADDIBA</span>
-          <a href="zaamarket.html" class="brand-discover">Découvrir ZAAMARKET <span>→</span></a>
-        </article>
-
-        <article class="card brand-card">
-          <div class="brand-name">ALTEVA</div>
-          <p>Une marque du groupe ADDIBA avec sa propre identité, ses activités et ses ambitions.</p>
-          <span class="brand-status">Marque du groupe ADDIBA</span>
-          <a href="marques.html" class="brand-discover">Découvrir ALTEVA <span>→</span></a>
-        </article>
-
-        <article class="card brand-card">
-          <div class="brand-name">TURINEX</div>
-          <p>Une marque du groupe ADDIBA avec sa propre identité, ses activités et ses ambitions.</p>
-          <span class="brand-status">Marque du groupe ADDIBA</span>
-          <a href="marques.html" class="brand-discover">Découvrir TURINEX <span>→</span></a>
-        </article>
-      </div>
-
-      <div style="text-align:center;margin-top:32px;">
-        <a href="marques.html" class="btn btn-primary">Voir toutes nos marques</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="projects-section" id="projets">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Nos initiatives</div>
-        <h2>Des projets pour construire demain</h2>
-        <p>Nous développons des initiatives destinées à soutenir la croissance de nos activités et de nos marques.</p>
-      </div>
-
-      <div class="cards-grid">
-        <article class="card project-card">
-          <div class="card-icon">◆</div>
-          <h3>Innovation</h3>
-          <p>Explorer de nouvelles idées et développer des solutions adaptées aux besoins du marché.</p>
-        </article>
-
-        <article class="card project-card">
-          <div class="card-icon">◈</div>
-          <h3>Entrepreneuriat</h3>
-          <p>Faire émerger des activités et accompagner le développement de nouvelles marques.</p>
-        </article>
-
-        <article class="card project-card">
-          <div class="card-icon">◇</div>
-          <h3>Développement</h3>
-          <p>Construire des projets durables et renforcer progressivement la présence du groupe.</p>
-        </article>
-      </div>
-
-      <div style="text-align:center;margin-top:32px;">
-        <a href="projets.html" class="btn btn-primary">Découvrir nos projets</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="founder-section">
-    <div class="container">
-      <h2>Une ambition portée par une vision</h2>
-      <p>ADDIBA avance avec la volonté de bâtir un groupe structuré, de développer ses marques et de transformer ses ambitions en réalisations concrètes.</p>
-      <a href="connexion.html" class="btn btn-primary">Espace fondateur</a>
-    </div>
-  </section>
-
-  <section class="contact-section" id="contact">
-    <div class="container">
-      <div class="contact-box">
-        <h2>Entrons en contact</h2>
-        <p>Vous souhaitez en savoir plus sur ADDIBA, ses marques ou ses projets ? Notre espace contact est à votre disposition.</p>
-        <a href="contact.html" class="btn btn-primary">Nous contacter</a>
-      </div>
-    </div>
-  </section>
+  <p>
+    Un espace réservé à l’administration et au pilotage du groupe ADDIBA.
+    Connectez-vous pour accéder à votre espace sécurisé de fondateur.
+  </p>
+  <a class="access-link founder-access" href="connexion.html">
+    <span class="access-icon" aria-hidden="true">♙</span>
+    Accéder à l’espace fondateur
+  </a>
+</section>
 
 </main>
 
 <footer>
-  <div class="container">
-    <div class="footer-brand">ADDI<span>BA</span></div>
-
-    <div class="footer-links">
-      <a href="index.html">Accueil</a>
-      <a href="marques.html">Nos marques</a>
-      <a href="àpropos.html">À propos</a>
-      <a href="projets.html">Projets</a>
-      <a href="contact.html">Contact</a>
-      <a href="connexion.html">Espace fondateur</a>
-      <a href="espace-entreprise.html">Espace entreprise</a>
-      <a href="espace-partenaires.html">Espace partenaires</a>
-      <a href="inscription.html">Inscrire mon entreprise</a>
-    </div>
-
-    <p class="footer-slogan">Un groupe. Plusieurs marques. Une vision commune.</p>
-
-    <div class="footer-copy">
-      © <span id="currentYear"></span> ADDIBA. Tous droits réservés.
+  <p>© 2026 <strong>ADDIBA</strong>. Tous droits réservés.</p>
+  <p>Un groupe. Plusieurs marques. Une vision commune.</p>
+  <nav class="footer-access" aria-label="Accès aux espaces ADDIBA">
+    <a href="connexion.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Espace fondateur</a>
+    <a href="connexion.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg>Espace entreprise</a>
+    <a href="inscription.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Inscrire mon entreprise</a>
+  </nav>
+  <div class="social-area" aria-label="Réseaux sociaux ADDIBA">
+    <div class="social-icons">
+      <span class="social-item" role="img" aria-label="Facebook — lien à venir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.3H7.6v3.1h2.7v8h3.1Z"/></svg></span>
+      <span class="social-item" role="img" aria-label="Instagram — lien à venir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
+      <span class="social-item" role="img" aria-label="WhatsApp — lien à venir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.9a8.2 8.2 0 1 1 16-3.4Z"/><path d="M8.5 8.1c.3-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1.1-1-2-2.3-2.2-3.3-.2-.9.1-1.8.3-2.5Z"/></svg></span>
+      <span class="social-item" role="img" aria-label="LinkedIn — lien à venir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM3.7 8.5h3v12h-3v-12Zm5 0h2.9v1.6h.1c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.3 2.3 4.3 5.3v7h-3v-6.2c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3v6.3h-3v-12Z"/></svg></span>
     </div>
   </div>
 </footer>
 
 <script>
-(function () {
-  "use strict";
-
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-
-  if (menuToggle && navLinks) {
-    function closeMenu() {
-      navLinks.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Ouvrir le menu");
-      menuToggle.textContent = "☰";
+(() => {
+  const button = document.querySelector('.menu-toggle');
+  const navigation = document.getElementById('main-navigation');
+  if (!button || !navigation) return;
+  button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    button.setAttribute('aria-label', expanded ? 'Ouvrir le menu' : 'Fermer le menu');
+    navigation.classList.toggle('is-open', !expanded);
+  });
+  navigation.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-label', 'Ouvrir le menu');
+      navigation.classList.remove('is-open');
+    });
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1100) {
+      button.setAttribute('aria-expanded', 'false');
+      navigation.classList.remove('is-open');
     }
-
-    function toggleMenu() {
-      const isOpen = navLinks.classList.toggle("active");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
-      menuToggle.textContent = isOpen ? "✕" : "☰";
-    }
-
-    menuToggle.addEventListener("click", toggleMenu);
-
-    navLinks.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", closeMenu);
-    });
-
-    document.addEventListener("click", function (event) {
-      if (
-        navLinks.classList.contains("active") &&
-        !navLinks.contains(event.target) &&
-        !menuToggle.contains(event.target)
-      ) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeMenu();
-    });
-
-    window.addEventListener("resize", function () {
-      if (window.innerWidth > 950) closeMenu();
-    });
-  }
-
-  const year = document.getElementById("currentYear");
-  if (year) year.textContent = new Date().getFullYear();
+  });
 })();
 </script>
-
+<script src="./src/pwa/addiba-pwa.js" defer></script>
+  <script src="./src/pwa/addiba-navigation.js" defer></script>
 </body>
 </html>
