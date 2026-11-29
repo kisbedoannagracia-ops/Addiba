@@ -1,0 +1,1 @@
+const node=document.querySelector("#alteva-management-root")||document.querySelector("main");if(node){const notice=document.createElement("p");notice.setAttribute("role","status");notice.textContent="Le portail de gestion ALTEVA sera activé après validation de son schéma de données sécurisé dans Supabase. Les autres espaces ADDIBA restent disponibles.";node.prepend(notice);}

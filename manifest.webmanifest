@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "ADDIBA — Un groupe. Plusieurs marques.",
+  "short_name": "ADDIBA",
+  "description": "Plateforme ADDIBA : groupe, marques et espaces professionnels.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f7fb",
+  "theme_color": "#101f3c",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "./icons/addiba-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icons/addiba-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

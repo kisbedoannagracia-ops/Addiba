@@ -1,0 +1,3 @@
+const form=document.querySelector("#contact-form");
+const notice=document.querySelector("#contact-notice");
+form?.addEventListener("submit",event=>{event.preventDefault();const d=new FormData(form);const subject=String(d.get("Objet")||"Message ADDIBA");const body=["Nom : "+d.get("Nom"),"E-mail : "+d.get("Email"),"Objet : "+subject,"","Message :",d.get("Message")].join("\n");const url="mailto:kisbedoannagraciaAddiba@gmail.com?subject="+encodeURIComponent("[ADDIBA] "+subject)+"&body="+encodeURIComponent(body);notice.textContent="Votre application de messagerie va s’ouvrir pour envoyer le message à ADDIBA.";window.location.href=url;});
