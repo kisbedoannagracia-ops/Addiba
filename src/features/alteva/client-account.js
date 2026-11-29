@@ -1,1 +1,183 @@
-const node=document.querySelector("#client-message")||document.querySelector("main");if(node){const notice=document.createElement("p");notice.setAttribute("role","status");notice.textContent="Le suivi de demandes ALTEVA en ligne sera activé après la mise en place de ses tables dédiées. Pour le moment, contactez ADDIBA par le formulaire de contact.";node.prepend(notice);}
+import { supabase } from "../../supabase.js";
+
+const $ = (selector) => document.querySelector(selector);
+const authPanel = $("#auth-panel");
+const dashboard = $("#dashboard");
+const loginForm = $("#login-form");
+const registerForm = $("#register-form");
+
+function message(id, text, kind = "error") {
+  const node = $(id);
+  if (!node) return;
+  node.textContent = text;
+  node.className = "message " + kind;
+}
+function setTab(tab) {
+  const login = tab === "login";
+  $("#login-panel")?.classList.toggle("hidden", !login);
+  $("#register-panel")?.classList.toggle("hidden", login);
+  $("#tab-login")?.classList.toggle("active", login);
+  $("#tab-register")?.classList.toggle("active", !login);
+}
+$("#tab-login")?.addEventListener("click", () => setTab("login"));
+$("#tab-register")?.addEventListener("click", () => setTab("register"));
+
+function addText(parent, tag, text, className) {
+  const node = document.createElement(tag);
+  node.textContent = text ?? "";
+  if (className) node.className = className;
+  parent.append(node);
+  return node;
+}
+function statusLabel(status) {
+  return ({
+    nouvelle: "Nouvelle", en_examen: "En examen", besoin_precision: "Précisions requises",
+    acceptee: "Acceptée", en_cours: "En cours", terminee: "Terminée",
+    refusee: "Refusée", annulee: "Annulée"
+  })[status] || status || "Non précisé";
+}
+function renderRequests(rows) {
+  const host = $("#client-requests");
+  if (!host) return;
+  host.replaceChildren();
+  if (!rows?.length) {
+    addText(host, "p", "Aucune demande ALTEVA n'est encore associée à ce compte.", "intro");
+    return;
+  }
+  for (const item of rows) {
+    const card = document.createElement("article");
+    card.className = "request-card";
+    addText(card, "strong", item.reference);
+    addText(card, "span", statusLabel(item.status), "profile-status");
+    addText(card, "h3", item.service_type?.replaceAll("_", " ") || "Demande de service");
+    addText(card, "p", item.description);
+    addText(card, "small", "Envoyée le " + new Date(item.created_at).toLocaleString("fr-FR"));
+    host.append(card);
+  }
+}
+async function loadRequests(userId) {
+  const { data, error } = await supabase
+    .from("addiba_service_requests")
+    .select("reference,service_type,description,status,created_at")
+    .eq("brand", "ALTEVA")
+    .eq("created_by", userId)
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  renderRequests(data);
+}
+function showDashboard(user) {
+  if (authPanel) authPanel.hidden = true;
+  if (dashboard) dashboard.style.display = "block";
+  $("#client-name").textContent = "Bonjour, " + (user.user_metadata?.nom_complet || user.email || "client") + ".";
+  const meta = user.user_metadata || {};
+  const fields = {
+    "profile-name": "nom_complet", "profile-phone": "telephone",
+    "profile-type": "type_client", "profile-org": "organisation",
+    "profile-country": "pays", "profile-language": "langue_preferee",
+    "profile-timezone": "fuseau_horaire", "profile-site": "site_web",
+    "profile-address": "adresse", "profile-city": "ville",
+    "profile-region": "region", "profile-postal": "code_postal"
+  };
+  for (const [id, key] of Object.entries(fields)) {
+    const field = $("#" + id);
+    if (field && meta[key] != null) field.value = meta[key];
+  }
+  const profileName = $("#profile-name");
+  if (profileName && !profileName.value) profileName.value = user.email?.split("@")[0] || "";
+  loadRequests(user.id).catch((error) => {
+    console.error("ALTEVA load requests:", error);
+    message("#client-message", "Impossible de charger les demandes. Réessayez plus tard.");
+  });
+}
+
+loginForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = loginForm.querySelector('[type="submit"]');
+  button.disabled = true;
+  message("#login-message", "Connexion en cours…", "success");
+  try {
+    const { error } = await supabase.auth.signInWithPassword({
+      email: $("#login-email").value.trim(),
+      password: $("#login-password").value
+    });
+    if (error) throw error;
+    const { data } = await supabase.auth.getUser();
+    if (data.user) showDashboard(data.user);
+  } catch (error) {
+    console.error(error);
+    message("#login-message", "Connexion impossible. Vérifiez l'adresse e-mail, le mot de passe et la confirmation de votre compte.");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+registerForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = registerForm.querySelector('[type="submit"]');
+  const password = $("#register-password").value;
+  if (password !== $("#register-confirm").value) {
+    message("#register-message", "Les deux mots de passe ne correspondent pas.");
+    return;
+  }
+  button.disabled = true;
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email: $("#register-email").value.trim(),
+      password,
+      options: { data: { nom_complet: $("#register-name").value.trim() } }
+    });
+    if (error) throw error;
+    if (data.session && data.user) {
+      showDashboard(data.user);
+    } else {
+      message("#register-message", "Compte créé. Consultez votre boîte e-mail pour confirmer l'inscription, puis connectez-vous.", "success");
+      setTab("login");
+    }
+  } catch (error) {
+    console.error(error);
+    message("#register-message", "Création du compte impossible. Vérifiez les informations et réessayez.");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("#profile-form")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('[type="submit"]');
+  button.disabled = true;
+  try {
+    const values = Object.fromEntries(new FormData(form).entries());
+    const { data, error } = await supabase.auth.updateUser({ data: values });
+    if (error) throw error;
+    $("#client-name").textContent = "Bonjour, " + (data.user.user_metadata?.nom_complet || "client") + ".";
+    message("#profile-message", "Votre profil a été enregistré.", "success");
+  } catch (error) {
+    console.error(error);
+    message("#profile-message", "Impossible d'enregistrer le profil. Réessayez.");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("#logout")?.addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    message("#client-message", "Déconnexion impossible. Réessayez.");
+    return;
+  }
+  if (dashboard) dashboard.style.display = "none";
+  if (authPanel) authPanel.hidden = false;
+  loginForm?.reset();
+  renderRequests([]);
+});
+
+const { data: initial } = await supabase.auth.getUser();
+if (initial.user) showDashboard(initial.user);
+else {
+  if (authPanel) authPanel.hidden = false;
+  if (dashboard) dashboard.style.display = "none";
+}
+supabase.auth.onAuthStateChange((_event, session) => {
+  if (session?.user) showDashboard(session.user);
+});
