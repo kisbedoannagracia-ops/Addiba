@@ -29,6 +29,7 @@ function addText(parent, tag, text, className) {
   parent.append(node);
   return node;
 }
+const serviceLabels={developpement_web:"Développement web",applications_mobiles:"Applications mobiles",intelligence_artificielle:"Intelligence artificielle",cybersecurite:"Cybersécurité",transformation_numerique:"Transformation numérique",recherche_innovation:"Recherche & innovation",autre:"Autre besoin"};
 function statusLabel(status) {
   return ({
     nouvelle: "Nouvelle", en_examen: "En examen", besoin_precision: "Précisions requises",
@@ -49,7 +50,7 @@ function renderRequests(rows) {
     card.className = "request-card";
     addText(card, "strong", item.reference);
     addText(card, "span", statusLabel(item.status), "profile-status");
-    addText(card, "h3", item.service_type?.replaceAll("_", " ") || "Demande de service");
+    addText(card, "h3", serviceLabels[item.service_type] || item.service_type?.replaceAll("_", " ") || "Demande de service");
     addText(card, "p", item.description);
     addText(card, "small", "Envoyée le " + new Date(item.created_at).toLocaleString("fr-FR"));
     host.append(card);
