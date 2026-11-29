@@ -255,7 +255,7 @@ if (loginForm) {
 
       const state = await getAccountState(data.user.id);
       if (state.kind === "company_pending") window.location.href = "demande-attente.html";
-      else if (state.kind === "founder") window.location.href = "espace-fondateur.html";
+      else if (state.kind === "founder") { const next = new URLSearchParams(window.location.search).get("next"); window.location.href = next === "alteva-outils.html" ? "alteva-outils.html" : "espace-fondateur.html"; }
       else if (state.kind === "company_approved") window.location.href = "espace-entreprise.html";
       else if (state.kind === "company_refused") showNotice("La demande de votre entreprise a été refusée. Contactez l’administration ADDIBA.");
       else if (state.kind === "company_suspended" || state.kind === "company_unavailable") showNotice("L’accès professionnel de votre entreprise n’est pas actif. Contactez l’administration ADDIBA.");
