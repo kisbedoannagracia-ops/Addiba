@@ -78,7 +78,7 @@ root.innerHTML=field("Titre de l'expérience","research-title","","Ex. Évaluer 
 $("#research-save").onclick=()=>saveRecord("research_experiment",$("#research-title").value||"Expérience",{hypothesis:$("#research-hypothesis").value,method:$("#research-method").value,results:$("#research-results").value,conclusion:$("#research-conclusion").value});
 }
 async function saveRecord(type,title,payload){if(!user)return;const b=$("#tool-area").querySelector("button.btn");if(b)b.disabled=true;const row={owner_id:user.id,domain_key:active,record_type:type,title:title.trim().slice(0,180),payload,status:"brouillon",updated_at:new Date().toISOString()};let result;if(editingRecordId){result=await supabase.from("alteva_tool_records").update(row).eq("id",editingRecordId).eq("owner_id",user.id).select("id").single();}else{result=await supabase.from("alteva_tool_records").insert(row).select("id").single();}if(b)b.disabled=false;if(result.error){msg("Enregistrement impossible : "+result.error.message,true);return;}if(result.data?.id)editingRecordId=result.data.id;msg("Projet enregistré. Les prochains enregistrements mettront à jour ce même projet.");await loadRecords();}
-async function loadRecords(){const {data,error}=await supabase.from("alteva_tool_records").select("id,domain_key,record_type,title,payload,status,created_at").eq("owner_id",user.id).eq("domain_key",active).order("updated_at",{ascending:false});if(error)throw error;records=data||[];const root=$("#saved-list");root.replaceChildren();$("#saved-count").textContent=records.length+" élément(s)";if(!records.length){root.textContent="Aucun travail enregistré dans ce laboratoire.";return;}records.forEach(r=>{const card=document.createElement("div");card.className="saved";const title=document.createElement("strong");title.textContent=r.title;const meta=document.createElement("small");meta.textContent=r.record_type+" · "+new Date(r.created_at).toLocaleString("fr-FR");const actions=document.createElement("div");actions.className="row";actions.append(button("Ouvrir / modifier",()=>openSavedRecord(r),"secondary"),button("Voir les données",()=>{const pre=document.createElement("pre");pre.textContent=JSON.stringify(r.payload,null,2);card.append(pre);},"secondary"),button("Supprimer",async()=>{if(!confirm("Supprimer définitivement ce travail ?"))return;const {error}=await supabase.from("alteva_tool_records").delete().eq("id",r.id).eq("owner_id",user.id);if(error){msg("Suppression impossible.",true);return;}loadRecords();},"danger"));card.append(title,meta,actions);root.append(card);});}
+async function loadRecords(){const {data,error}=await supabase.from("alteva_tool_records").select("id,domain_key,record_type,title,payload,status,created_at,updated_at").eq("owner_id",user.id).eq("domain_key",active).order("updated_at",{ascending:false});if(error)throw error;records=data||[];const root=$("#saved-list");root.replaceChildren();$("#saved-count").textContent=records.length+" élément(s)";if(!records.length){root.textContent="Aucun travail enregistré dans ce laboratoire.";return;}records.forEach(r=>{const card=document.createElement("div");card.className="saved";const title=document.createElement("strong");title.textContent=r.title;const meta=document.createElement("small");meta.textContent=r.record_type+" · Modifié le "+new Date(r.updated_at||r.created_at).toLocaleString("fr-FR");const actions=document.createElement("div");actions.className="row";actions.append(button("Ouvrir / modifier",()=>openSavedRecord(r),"secondary"),button("Voir les données",()=>{const pre=document.createElement("pre");pre.textContent=JSON.stringify(r.payload,null,2);card.append(pre);},"secondary"),button("Supprimer",async()=>{if(!confirm("Supprimer définitivement ce travail ?"))return;const {error}=await supabase.from("alteva_tool_records").delete().eq("id",r.id).eq("owner_id",user.id);if(error){msg("Suppression impossible.",true);return;}loadRecords();},"danger"));card.append(title,meta,actions);root.append(card);});}
 function openSavedRecord(r){
  if(r.domain_key!==active)selectDomain(r.domain_key);
  editingRecordId=r.id;const p=r.payload||{};
@@ -88,7 +88,24 @@ function openSavedRecord(r){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name.toLowerCase().replace(/[^a-z0-9-_]+/g,"-")+".html";a.click();URL.revokeObjectURL(url);}
-$("#refresh").addEventListener("click",()=>loadRecords().catch(e=>msg(e.message,true)));
+$("#refresh").addEventListener("click",async()=>{
+ const refreshButton=$("#refresh");
+ const originalLabel=refreshButton.textContent;
+ refreshButton.disabled=true;
+ refreshButton.textContent="Actualisation…";
+ try{
+   await loadRecords();
+   const message=$("#tool-message");
+   if(message)msg("Liste actualisée : "+records.length+" travail(s).");
+ }catch(e){
+   const message=$("#tool-message");
+   if(message)msg("Actualisation impossible : "+e.message,true);
+   else console.error("ALTEVA refresh:",e);
+ }finally{
+   refreshButton.disabled=false;
+   refreshButton.textContent=originalLabel;
+ }
+});
 async function enterTools(authUser){
  diag("Contrôle de session",authUser?"utilisateur présent":"aucun utilisateur");
  if(!authUser){initializedUserId=null;user=null;$("#auth").classList.remove("hide");$("#app").classList.add("hide");return;}
