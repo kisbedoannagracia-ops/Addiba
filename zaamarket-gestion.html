@@ -16,7 +16,7 @@
 <section class="panel">
 <h2>Ajouter plusieurs produits en une seule importation</h2>
 <p class="hint">Importe un fichier CSV UTF-8 séparé par des points-virgules. Les catégories doivent correspondre exactement aux catégories actives. Les produits seront tous créés en attente de validation.</p>
-<div class="field"><label for="bulkFile">Fichier CSV de produits</label><input id="bulkFile" type="file" accept=".csv,text/csv"></div>
+<div class="field"><label for="bulkFile">Fichier CSV de produits</label><input id="bulkFile" type="file" accept=".csv,text/csv"><p class="small">« Aucun fichier choisi » est normal tant que tu n’as pas sélectionné ton fichier .csv. Après sélection, son contenu sera chargé dans la zone de texte ci-dessous.</p></div>
 <div class="field"><label for="bulkText">Ou colle les lignes CSV ici</label><textarea id="bulkText" placeholder="nom;categorie;prix;stock;etat;description&#10;T-shirt coton;Vêtements;5000;20;neuf;T-shirt coton disponible en plusieurs tailles&#10;Chaussures sport;Chaussures;15000;8;neuf;Chaussures de sport"></textarea></div>
 <div class="actions"><button id="bulkImportButton" type="button">Importer les produits</button><button id="bulkTemplateButton" type="button" class="secondary">Copier le modèle CSV</button></div>
 <p class="small">L'importation en lot ne téléverse pas de photos. Tu pourras ajouter les photos individuellement après l'importation, lors d'une prochaine étape du catalogue.</p>
@@ -160,39 +160,69 @@ $("productForm").addEventListener("submit",async event=>{
  }finally{button.disabled=false;button.textContent="Enregistrer le produit"}
 });
 
-function parseCsvLine(line){
- const out=[];let value="",quoted=false;
- for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'&&line[i+1]==='"'&&quoted){value+='"';i++}else if(ch==='"'){quoted=!quoted}else if(ch===";"&&!quoted){out.push(value.trim());value=""}else{value+=ch}}
- out.push(value.trim());return out;
+function parseCsvRecords(source){
+ const records=[];let row=[],field="",quoted=false,afterQuote=false;
+ for(let i=0;i<source.length;i++){
+  const ch=source[i],next=source[i+1];
+  if(quoted){
+   if(ch==='"'&&next==='"'){field+='"';i++}
+   else if(ch==='"'){quoted=false;afterQuote=true}
+   else{field+=ch}
+   continue;
+  }
+  if(afterQuote&&ch!==";"&&ch!=="\r"&&ch!=="\n"&&ch!==" "&&ch!=="\t")throw new Error("CSV invalide : caractère inattendu après un guillemet fermant.");
+  if(ch==='"'){
+   if(field.trim()!=="")throw new Error("CSV invalide : guillemet mal placé.");
+   quoted=true;afterQuote=false;
+  }else if(ch===";"){
+   row.push(field.trim());field="";afterQuote=false;
+  }else if(ch==="\r"||ch==="\n"){
+   if(ch==="\r"&&next==="\n")i++;
+   row.push(field.trim());field="";afterQuote=false;
+   if(row.some(value=>value!==""))records.push(row);
+   row=[];
+  }else{
+   field+=ch;
+   if(ch!==" "&&ch!=="\t")afterQuote=false;
+  }
+ }
+ if(quoted)throw new Error("CSV invalide : un champ entre guillemets n'est pas fermé.");
+ row.push(field.trim());if(row.some(value=>value!==""))records.push(row);
+ return records;
 }
-$("bulkTemplateButton").addEventListener("click",()=>{const template="nom;categorie;prix;stock;etat;description\\nT-shirt coton;Vêtements;5000;20;neuf;T-shirt coton disponible en plusieurs tailles\\nChaussures sport;Chaussures;15000;8;neuf;Chaussures de sport";navigator.clipboard?.writeText(template).then(()=>message("Modèle CSV copié. Tu peux le coller et le modifier.","success")).catch(()=>{$("bulkText").value=template;message("Modèle ajouté dans la zone de texte.","info")})});
-$("bulkFile").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>2*1024*1024){message("Le fichier CSV dépasse 2 Mo.","error");e.target.value="";return}$("bulkText").value=await f.text()});
+$("bulkTemplateButton").addEventListener("click",async()=>{const template=["nom;categorie;prix;stock;etat;description","T-shirt coton;Vêtements;5000;20;neuf;T-shirt coton disponible en plusieurs tailles","Chaussures sport;Chaussures;15000;8;neuf;Chaussures de sport"].join("\n");$("bulkText").value=template;try{await navigator.clipboard.writeText(template);message("Modèle CSV copié et ajouté dans la zone de texte. Vérifie les catégories avant importation.","success")}catch{message("Modèle ajouté dans la zone de texte. Tu peux le modifier directement.","info")}});
+$("bulkFile").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>2*1024*1024)throw new Error("Le fichier CSV dépasse 2 Mo.");const bytes=await f.arrayBuffer();$("bulkText").value=new TextDecoder("utf-8",{fatal:true}).decode(bytes).replace(/^\uFEFF/,"");message("Fichier « "+f.name+" » chargé. Vérifie son contenu puis clique sur Importer les produits.","info")}catch(error){$("bulkText").value="";e.target.value="";message(error.message||"Impossible de lire ce fichier. Enregistre-le au format CSV UTF-8.","error")}});
 $("bulkImportButton").addEventListener("click",async()=>{
- const btn=$("bulkImportButton");btn.disabled=true;btn.textContent="Importation…";
+ const btn=$("bulkImportButton");btn.disabled=true;btn.textContent="Vérification…";
  try{
-  const lines=$("bulkText").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(lines.length<2)throw new Error("Ajoute une ligne d'en-tête et au moins un produit.");
-  if(lines.length>501)throw new Error("Limite de 500 produits par importation.");
-  const header=parseCsvLine(lines[0]).map(x=>x.toLocaleLowerCase("fr"));
+  const source=$("bulkText").value.replace(/^\uFEFF/,"").trim();
+  if(!source)throw new Error("Choisis un fichier CSV ou colle son contenu dans la zone de texte.");
+  const records=parseCsvRecords(source);
+  if(records.length<2)throw new Error("Ajoute une ligne d'en-tête et au moins un produit.");
+  if(records.length>501)throw new Error("Limite de 500 produits par importation.");
+  const header=records[0].map(x=>x.trim().toLocaleLowerCase("fr"));
   const required=["nom","categorie","prix","stock","etat","description"];
   if(required.some(x=>!header.includes(x)))throw new Error("En-têtes requis : nom;categorie;prix;stock;etat;description");
+  if(new Set(header).size!==header.length)throw new Error("Le fichier contient des colonnes en double.");
   const index=Object.fromEntries(required.map(x=>[x,header.indexOf(x)]));
-  const categoryLookup=new Map(categoryRows.map(c=>[String(c.nom).trim().toLocaleLowerCase("fr"),c.id]));
-  const rows=lines.slice(1).map((line,i)=>{
-   const c=parseCsvLine(line),get=k=>c[index[k]]??"";
+  const categoryLookup=new Map(categoryRows.map(category=>[String(category.nom).trim(),category.id]));
+  const rows=records.slice(1).map((values,i)=>{
+   if(values.length!==header.length)throw new Error("Ligne "+(i+2)+" : "+values.length+" colonnes trouvées, "+header.length+" attendues.");
+   const get=key=>values[index[key]]??"";
    const nom=get("nom"),cat=get("categorie"),prix=Number(get("prix")),stock=Number(get("stock")),etat=(get("etat")||"neuf").toLowerCase();
    if(!nom||nom.length>140)throw new Error("Ligne "+(i+2)+" : nom manquant ou trop long.");
-   if(!categoryLookup.has(cat.toLocaleLowerCase("fr")))throw new Error("Ligne "+(i+2)+" : catégorie inconnue (« "+cat+" »).");
+   if(!categoryLookup.has(cat))throw new Error("Ligne "+(i+2)+" : catégorie inconnue (« "+cat+" »). Utilise exactement le nom d'une catégorie active.");
    if(!Number.isSafeInteger(prix)||prix<1||prix>1000000000)throw new Error("Ligne "+(i+2)+" : prix invalide.");
    if(!Number.isSafeInteger(stock)||stock<0||stock>1000000)throw new Error("Ligne "+(i+2)+" : stock invalide.");
    if(!["neuf","occasion"].includes(etat))throw new Error("Ligne "+(i+2)+" : état doit être neuf ou occasion.");
-   return {brand_id:brandId,category_id:categoryLookup.get(cat.toLocaleLowerCase("fr")),created_by:founderId,nom,slug:slugify(nom)+"-"+crypto.randomUUID().slice(0,8),description:get("description")||null,prix,devise:"XOF",etat,stock_disponible:stock,statut:"en_attente"};
+   return {brand_id:brandId,category_id:categoryLookup.get(cat),created_by:founderId,nom,slug:slugify(nom)+"-"+crypto.randomUUID().slice(0,8),description:get("description")||null,prix,devise:"XOF",etat,stock_disponible:stock,statut:"en_attente"};
   });
   const {data:existing,error:checkError}=await supabase.from("za_products").select("slug").eq("brand_id",brandId);
   if(checkError)throw checkError;
   const existingSlugs=new Set((existing||[]).map(x=>x.slug));
   const unique=new Set();
   for(const row of rows){if(existingSlugs.has(row.slug)||unique.has(row.slug))throw new Error("Une référence produit est déjà utilisée. Relance l'importation pour générer de nouvelles références.");unique.add(row.slug)}
+  btn.textContent="Enregistrement…";
   const {data,error}=await supabase.from("za_products").insert(rows).select("id");
   if(error)throw error;
   $("bulkText").value="";$("bulkFile").value="";
