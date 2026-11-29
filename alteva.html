@@ -1,403 +1,116 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALTEVA | Une marque ADDIBA</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101f3c">
+<meta name="description" content="ALTEVA, marque du groupe ADDIBA dédiée à l'exploration des technologies, du numérique et de l'innovation.">
+<title>ALTEVA | Technologie, numérique & innovation</title>
+<style>
+:root{--navy:#101f3c;--blue:#1b365c;--green:#20bd83;--ink:#18263e;--muted:#647087;--pale:#f3f6fb}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.7}a{color:inherit}.wrap{width:min(1160px,90%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(9,23,46,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1);color:#fff}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{font-size:28px;font-weight:900;letter-spacing:2px;text-decoration:none}.logo span{color:var(--green)}nav{display:flex;align-items:center;gap:24px}nav a{font-size:13px;font-weight:700;color:#e8eef8;text-decoration:none}nav a:hover{color:var(--green)}.nav-back{padding:10px 14px;border:1px solid rgba(255,255,255,.28);border-radius:8px}
+.menu-toggle{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:transparent;padding:9px}.menu-toggle span{display:block;height:2px;background:#fff;margin:6px 0;border-radius:3px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 42%,rgba(32,189,131,.18),transparent 24%),linear-gradient(125deg,#08172f,#102b50 62%,#17446a);color:#fff;padding:90px 0 84px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px}.eyebrow{color:#83e7bf;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:2.4px}.eyebrow:before{content:"";display:inline-block;width:28px;height:3px;background:var(--green);vertical-align:middle;margin-right:10px;border-radius:3px}
+h1{font-size:clamp(42px,5.5vw,68px);line-height:1.08;letter-spacing:-2px;margin:20px 0}h1 em{font-style:normal;color:#39d59e}.hero-copy>p{max-width:610px;color:#d5e0ee;font-size:17px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:800;background:var(--green);color:#08213a}.btn.alt{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff}
+.visual{min-height:340px;position:relative;display:grid;place-items:center;border:1px solid rgba(255,255,255,.17);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025));box-shadow:0 25px 70px rgba(0,0,0,.22);overflow:hidden}.visual:before,.visual:after{content:"";position:absolute;border:1px solid rgba(65,221,169,.45);border-radius:50%;width:250px;height:250px}.visual:after{width:310px;height:310px;border-color:rgba(255,255,255,.12)}.visual-core{z-index:1;width:145px;height:145px;border-radius:30px;display:grid;place-items:center;background:linear-gradient(145deg,#25d99a,#087b91);box-shadow:0 15px 55px rgba(32,189,131,.35);font-size:58px;font-weight:900;color:#fff;transform:rotate(-8deg)}.visual-label{position:absolute;bottom:27px;z-index:2;color:#cde8e2;letter-spacing:3px;font-size:11px;text-transform:uppercase}
+section{padding:78px 0}.section-head{text-align:center;margin:0 auto 40px;max-width:760px}.section-head .eyebrow{color:#14996d}.section-head h2{font-size:clamp(28px,3.5vw,39px);line-height:1.2;color:var(--navy);margin:10px 0}.section-head p{color:var(--muted)}
+.intro{max-width:900px;margin:auto;text-align:center;font-size:17px;color:var(--muted)}
+.pillars{background:var(--pale)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{background:#fff;border:1px solid #e5eaf1;border-radius:16px;padding:27px 25px;box-shadow:0 10px 30px rgba(16,31,60,.055);transition:transform .22s,box-shadow .22s}.card:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(16,31,60,.1)}.icon{width:48px;height:48px;border-radius:13px;background:#e8f8f1;color:#0c9a69;display:grid;place-items:center;font-size:22px;font-weight:900;margin-bottom:17px}.card h3{font-size:19px;color:var(--navy);margin-bottom:8px}.card p{font-size:14px;color:var(--muted)}
+.statement{background:linear-gradient(120deg,#101f3c,#1b365c);color:#fff;text-align:center}.statement h2{font-size:clamp(27px,3.5vw,38px);margin-bottom:14px}.statement p{max-width:800px;margin:auto;color:#d7e2ef;font-size:17px}
+.notice{max-width:920px;margin:28px auto 0;padding:15px 18px;border-left:4px solid var(--green);background:#eaf8f2;color:#315844;font-size:13px;text-align:left;border-radius:0 9px 9px 0}
+.contact{text-align:center}.contact p{max-width:680px;margin:auto;color:var(--muted)}.contact .btn{margin-top:22px}
+footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font-size:13px}footer strong{color:var(--green)}:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:38px}.hero-copy{text-align:center}.hero-copy>p{margin:auto}.eyebrow:before{display:none}.actions{justify-content:center}.visual{min-height:280px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.nav{min-height:68px;flex-wrap:wrap}.menu-toggle{display:block;margin-left:auto}.nav nav{display:none;flex:0 0 100%;width:100%;padding:0 0 15px;flex-direction:column;align-items:stretch;gap:4px}.nav nav.open{display:flex}.nav nav a{padding:10px 12px;border-radius:7px}.nav nav a:hover{background:rgba(255,255,255,.08)}.nav-back{text-align:center}.hero{padding:65px 0}.hero-grid{gap:30px}section{padding:58px 0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero h1{font-size:41px;letter-spacing:-1.3px}.hero-copy>p{font-size:15px}.visual{min-height:235px}.visual-core{width:115px;height:115px;font-size:47px}.visual:before{width:190px;height:190px}.visual:after{width:240px;height:240px}.card{padding:23px}}
+</style>
 
 <style>
-:root {
-  --navy: #10243a;
-  --green: #16845b;
-  --light: #f4f7f6;
-  --white: #ffffff;
-  --text: #344454;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--light);
-  color: var(--text);
-  line-height: 1.7;
-}
-
-header {
-  background: var(--navy);
-  color: white;
-  padding: 18px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.logo {
-  color: white;
-  text-decoration: none;
-  font-size: 26px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.logo span {
-  color: #39bd83;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-nav a:hover {
-  color: #39bd83;
-}
-
-.hero {
-  background: linear-gradient(135deg, #10243a, #176c54);
-  color: white;
-  padding: 110px 20px;
-  text-align: center;
-}
-
-.hero .brand-name {
-  font-size: 16px;
-  letter-spacing: 6px;
-  color: #73e0ae;
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-.hero h1 {
-  font-size: 55px;
-  letter-spacing: 5px;
-  margin-bottom: 18px;
-}
-
-.hero p {
-  max-width: 720px;
-  margin: auto;
-  font-size: 18px;
-}
-
-.btn {
-  display: inline-block;
-  background: var(--green);
-  color: white;
-  padding: 13px 27px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 28px;
-  transition: 0.3s;
-}
-
-.btn:hover {
-  background: #0d6545;
-  transform: translateY(-2px);
-}
-
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: auto;
-}
-
-.section {
-  padding: 75px 0;
-}
-
-.section h2 {
-  color: var(--navy);
-  font-size: 30px;
-  margin-bottom: 18px;
-}
-
-.intro {
-  text-align: center;
-  max-width: 850px;
-  margin: auto;
-}
-
-.intro p {
-  font-size: 17px;
-}
-
-.values {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-top: 35px;
-}
-
-.value-card {
-  background: white;
-  padding: 30px 23px;
-  border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-  border-top: 4px solid var(--green);
-}
-
-.value-card h3 {
-  color: var(--navy);
-  margin-bottom: 12px;
-}
-
-.mission {
-  background: white;
-  text-align: center;
-}
-
-.mission-content {
-  max-width: 850px;
-  margin: auto;
-}
-
-.activities {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  margin-top: 30px;
-}
-
-.activity {
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-  border-left: 4px solid var(--green);
-}
-
-.activity h3 {
-  color: var(--navy);
-  margin-bottom: 8px;
-}
-
-.cta {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 65px 20px;
-}
-
-.cta h2 {
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-.cta p {
-  max-width: 700px;
-  margin: auto;
-}
-
-.cta .btn {
-  background: #16845b;
-}
-
-footer {
-  background: #0b1928;
-  color: white;
-  text-align: center;
-  padding: 25px 15px;
-  font-size: 14px;
-}
-
-@media(max-width: 750px) {
-  header {
-    flex-direction: column;
-  }
-
-  nav {
-    justify-content: center;
-    gap: 13px;
-  }
-
-  .hero {
-    padding: 80px 20px;
-  }
-
-  .hero h1 {
-    font-size: 40px;
-  }
-
-  .values,
-  .activities {
-    grid-template-columns: 1fr;
-  }
-}
+.request-section{background:#f3f6fb;padding:82px 0}
+.request-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:52px;align-items:start}
+.request-intro{position:sticky;top:110px}
+.request-intro h2{font-size:clamp(30px,4vw,44px);line-height:1.15;color:#101f3c;margin:16px 0}
+.request-intro>p{color:#647087}
+.request-points{list-style:none;margin:25px 0;padding:0;display:grid;gap:12px}
+.request-points li{padding-left:28px;position:relative;color:#24344d;font-weight:650}
+.request-points li:before{content:"✓";position:absolute;left:0;color:#14996d;font-weight:900}
+.request-private{font-size:12px;background:#e6f5ef;border-left:3px solid #20bd83;padding:12px 14px;border-radius:0 8px 8px 0}
+.request-form{background:#fff;padding:clamp(22px,4vw,36px);border:1px solid #e1e8f0;border-radius:18px;box-shadow:0 18px 48px rgba(16,31,60,.08)}
+.request-form h3{font-size:24px;color:#101f3c;margin-bottom:4px}.form-subtitle{color:#718096;font-size:13px;margin-bottom:18px}
+.request-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.request-fields label{display:block;font-weight:700;font-size:13px;color:#26364d;margin:12px 0}
+.request-fields input,.request-fields select,.request-fields textarea{display:block;width:100%;margin-top:6px;padding:12px 13px;border:1px solid #d9e1eb;border-radius:9px;font:inherit;font-size:14px;color:#18263e;background:#fff}
+.request-fields input:focus,.request-fields select:focus,.request-fields textarea:focus{outline:3px solid #20bd8325;border-color:#20bd83}
+.request-wide{grid-column:1/-1}
+.request-account-note{font-size:12px;color:#647087;margin:12px 0}
+.request-submit{border:0;cursor:pointer;gap:12px}.request-submit:disabled{opacity:.6;cursor:wait}
+.request-feedback{display:none;padding:12px 14px;margin:12px 0;border-radius:9px;font-size:13px;line-height:1.5}
+.request-feedback.show{display:block}.request-feedback.error{background:#fff0f0;color:#9d2020}.request-feedback.success{background:#eaf8f1;color:#126244}
+@media(max-width:850px){.request-layout{grid-template-columns:1fr;gap:28px}.request-intro{position:static}}
+@media(max-width:560px){.request-section{padding:58px 0}.request-fields{grid-template-columns:1fr}.request-wide{grid-column:auto}.request-form{padding:21px}}
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
 </head>
-
 <body>
+<header><div class="wrap nav">
+<a class="logo" href="#accueil">ALT<span>EVA</span></a>
+<button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav aria-label="Navigation ALTEVA"><a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#domaines">Domaines</a><a href="#vision">Vision</a><a href="#demande">Faire une demande</a><a href="alteva-espace-client.html">Espace client</a><a class="nav-back" href="index.html">← Groupe ADDIBA</a></nav>
+</div></header>
+<main>
+<section class="hero" id="accueil"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="eyebrow">Technologie · Numérique · Innovation</span><h1>Les idées prennent vie grâce à la <em>technologie.</em></h1><p>ALTEVA explore des solutions numériques pensées pour accompagner les usages, stimuler la créativité et ouvrir de nouvelles perspectives aux entreprises et aux communautés.</p><div class="actions"><a class="btn" href="#domaines">Explorer nos domaines&nbsp; →</a><a class="btn alt" href="#apropos">Découvrir ALTEVA</a></div></div>
+<div class="visual" aria-label="Identité visuelle technologique ALTEVA"><div class="visual-core">A</div><span class="visual-label">Innovation · Créativité · Futur</span></div>
+</div></section>
+<section id="apropos"><div class="wrap"><div class="section-head"><span class="eyebrow">Qui sommes-nous ?</span><h2>Une marque tournée vers le monde numérique</h2><p>Une ambition portée au sein du groupe ADDIBA.</p></div><p class="intro">ALTEVA est une marque de l'univers ADDIBA dont l'orientation est la technologie et la transformation numérique. Elle ambitionne de développer des outils utiles, accessibles et conçus autour des besoins réels des utilisateurs, avec une approche progressive et responsable.</p></div></section>
+<section class="pillars" id="domaines"><div class="wrap"><div class="section-head"><span class="eyebrow">Nos axes d'exploration</span><h2>Six domaines pour imaginer demain</h2><p>Des champs de développement qui associent technologie, usages et impact.</p></div><div class="grid">
+<article class="card"><div class="icon">⌘</div><h3>Développement web</h3><p>Sites internet, plateformes SaaS et applications web adaptées aux besoins des utilisateurs.</p></article>
+<article class="card"><div class="icon">▣</div><h3>Applications mobiles</h3><p>Expériences mobiles intuitives, accessibles et pensées pour les usages quotidiens.</p></article>
+<article class="card"><div class="icon">✧</div><h3>Intelligence artificielle</h3><p>Exploration d'outils intelligents capables d'assister les utilisateurs et les organisations.</p></article>
+<article class="card"><div class="icon">◇</div><h3>Cybersécurité</h3><p>Culture de sécurité numérique, protection des systèmes et bonnes pratiques de confiance.</p></article>
+<article class="card"><div class="icon">↗</div><h3>Transformation numérique</h3><p>Réflexion sur la modernisation des méthodes de travail, services et processus.</p></article>
+<article class="card"><div class="icon">◎</div><h3>Recherche & innovation</h3><p>Étude de nouvelles idées, technologies émergentes et prototypes utiles.</p></article>
+</div></div></section>
+<section class="statement" id="vision"><div class="wrap"><span class="eyebrow">Notre vision</span><h2>Rendre l'innovation utile et accessible.</h2><p>Contribuer à faire du numérique un levier d'opportunités, de créativité et de progrès, avec des solutions pensées depuis l'Afrique et ouvertes sur le monde.</p></div></section>
 
-<header>
-  <a href="index.html" class="logo">ADDI<span>BA</span></a>
-
-  <nav>
-    <a href="index.html">Accueil</a>
-    <a href="nos-marques.html">Nos marques</a>
-    <a href="àpropos.html">À propos</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</header>
-
-<section class="hero">
-  <p class="brand-name">UNE MARQUE DU GROUPE ADDIBA</p>
-  <h1>ALTEVA</h1>
-  <p>
-    Imaginer de nouvelles possibilités, développer des idées
-    ambitieuses et contribuer à construire l'avenir.
-  </p>
-  <a href="#presentation" class="btn">Découvrir ALTEVA</a>
-</section>
-
-<section class="section" id="presentation">
-  <div class="container">
-    <div class="intro">
-      <h2>Bienvenue chez ALTEVA</h2>
-      <p>
-        ALTEVA est une marque du groupe ADDIBA.
-        Elle s'inscrit dans une vision entrepreneuriale tournée
-        vers l'innovation, la créativité et la recherche
-        de nouvelles opportunités.
-        Son ambition est de faire émerger des initiatives
-        porteuses de valeur et de développement.
-      </p>
+<section class="request-section" id="demande">
+  <div class="wrap request-layout">
+    <div class="request-intro">
+      <span class="eyebrow">Parlons de votre projet</span>
+      <h2>Présentez-nous votre besoin.</h2>
+      <p>Décrivez votre idée ou votre difficulté. L'équipe ALTEVA pourra examiner votre demande et vous recontacter.</p>
+      <ul class="request-points"><li>Développement web et plateformes</li><li>Applications mobiles et intelligence artificielle</li><li>Cybersécurité et transformation numérique</li><li>Recherche, innovation et partenariats</li></ul>
+      <p class="request-private">Vos informations sont utilisées pour traiter votre demande. Ne transmettez aucun mot de passe ni donnée bancaire dans ce formulaire.</p>
     </div>
+    <form id="alteva-request-form" class="request-form">
+      <h3>Envoyer une demande à ALTEVA</h3>
+      <p class="form-subtitle">Les champs marqués * sont obligatoires.</p>
+      <div class="request-fields">
+        <label>Nom complet *<input name="nom_complet" autocomplete="name" maxlength="120" required></label>
+        <label>E-mail *<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label>Organisation / entreprise<input name="organisation" maxlength="160"></label>
+        <label>Pays *<input name="pays" value="Burkina Faso" maxlength="100" required></label>
+        <label>Domaine concerné *<select name="domaine" required><option value="">Choisir un domaine</option><option value="developpement_web">Développement web</option><option value="applications_mobiles">Applications mobiles</option><option value="intelligence_artificielle">Intelligence artificielle</option><option value="cybersecurite">Cybersécurité</option><option value="transformation_numerique">Transformation numérique</option><option value="recherche_innovation">Recherche & innovation</option><option value="autre">Autre besoin</option></select></label>
+        <label>Type de demande *<select name="type_demande" required><option value="devis">Demande de devis</option><option value="information">Demande d'information</option><option value="partenariat">Partenariat</option><option value="assistance">Assistance</option></select></label>
+        <label>Niveau d'urgence<select name="urgence"><option value="faible">Faible</option><option value="normale" selected>Normal</option><option value="haute">Élevé</option></select></label>
+        <label class="request-wide">Décrivez votre besoin *<textarea name="description" rows="5" minlength="10" maxlength="5000" required placeholder="Expliquez votre projet, vos objectifs et ce que vous attendez d'ALTEVA…"></textarea></label>
+      </div>
+      <p class="request-account-note" id="request-account-note">Vous pouvez envoyer une demande sans compte. <a href="alteva-espace-client.html">Connectez-vous à votre espace client</a> avant l’envoi pour la retrouver dans votre historique.</p>
+      <div id="request-feedback" class="request-feedback" role="status" aria-live="polite"></div>
+      <button class="btn request-submit" type="submit">Envoyer ma demande <span aria-hidden="true">→</span></button>
+    </form>
   </div>
 </section>
-
-<section class="section mission">
-  <div class="container">
-    <div class="mission-content">
-      <h2>Notre vision</h2>
-      <p>
-        Participer à la construction d'un avenir dans lequel
-        les idées, les compétences et les initiatives
-        deviennent des solutions concrètes.
-      </p>
-
-      <h2 style="margin-top:35px;">Notre mission</h2>
-      <p>
-        Développer progressivement des activités et des projets
-        capables de répondre aux besoins, de créer des opportunités
-        et de produire un impact positif.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="intro">
-      <h2>Nos valeurs</h2>
-      <p>Les principes qui guident l'ambition d'ALTEVA.</p>
-    </div>
-
-    <div class="values">
-      <article class="value-card">
-        <h3>Innovation</h3>
-        <p>
-          Encourager les idées nouvelles et rechercher
-          des approches adaptées aux défis de demain.
-        </p>
-      </article>
-
-      <article class="value-card">
-        <h3>Ambition</h3>
-        <p>
-          Voir grand, progresser avec détermination
-          et transformer les objectifs en réalisations.
-        </p>
-      </article>
-
-      <article class="value-card">
-        <h3>Responsabilité</h3>
-        <p>
-          Construire avec sérieux, confiance et volonté
-          de créer une valeur durable.
-        </p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section mission">
-  <div class="container">
-    <div class="intro">
-      <h2>Nos domaines d'action</h2>
-      <p>
-        Les domaines d'activité d'ALTEVA seront développés
-        progressivement selon ses orientations stratégiques.
-      </p>
-    </div>
-
-    <div class="activities">
-      <article class="activity">
-        <h3>Développement de projets</h3>
-        <p>
-          Concevoir et accompagner des initiatives
-          répondant à des besoins concrets.
-        </p>
-      </article>
-
-      <article class="activity">
-        <h3>Innovation et créativité</h3>
-        <p>
-          Explorer de nouvelles idées et imaginer
-          des solutions utiles.
-        </p>
-      </article>
-
-      <article class="activity">
-        <h3>Entrepreneuriat</h3>
-        <p>
-          Identifier des opportunités et contribuer
-          à la création de nouvelles activités.
-        </p>
-      </article>
-
-      <article class="activity">
-        <h3>Partenariats</h3>
-        <p>
-          Favoriser les collaborations et les relations
-          qui permettent de concrétiser des ambitions.
-        </p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="cta">
-  <h2>ALTEVA, une ambition en construction</h2>
-  <p>
-    Chaque grande réalisation commence par une idée,
-    une vision et la volonté de passer à l'action.
-  </p>
-  <a href="contact.html" class="btn">Nous contacter</a>
-</section>
-
-<footer>
-  <p>ALTEVA — Une marque du groupe ADDIBA</p>
-  <p>© 2026 ADDIBA. Tous droits réservés.</p>
-</footer>
-
-</body>
-  </html>
-  
+<section class="contact"><div class="wrap"><div class="section-head"><span class="eyebrow">Entrons en contact</span><h2>Une idée, une question, un partenariat ?</h2></div><p>Pour toute demande d'information ou proposition concernant ALTEVA, prenez contact avec le groupe ADDIBA.</p><a class="btn" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=ALTEVA%20-%20Prise%20de%20contact">Contacter ADDIBA&nbsp; →</a></div></section>
+</main>
+<footer><p>© 2026 <strong>ALTEVA</strong>. Une marque du groupe ADDIBA.</p><p>Un groupe. Plusieurs marques. Une vision commune.</p></footer>
+<script>(()=>{const b=document.querySelector('.menu-toggle'),n=document.querySelector('.nav nav');if(!b||!n)return;b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));b.setAttribute('aria-label',o?'Ouvrir le menu':'Fermer le menu');n.classList.toggle('open',!o)});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{b.setAttribute('aria-expanded','false');n.classList.remove('open')}))})();</script>
+<script type="module" src="src/features/alteva/requests.js"></script><script src="./src/pwa/addiba-pwa.js" defer></script>
+  <script src="./src/pwa/addiba-navigation.js" defer></script>
+</body></html>

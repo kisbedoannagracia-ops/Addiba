@@ -1,0 +1,1 @@
+const node=document.querySelector("#client-message")||document.querySelector("main");if(node){const notice=document.createElement("p");notice.setAttribute("role","status");notice.textContent="Le suivi de demandes ALTEVA en ligne sera activé après la mise en place de ses tables dédiées. Pour le moment, contactez ADDIBA par le formulaire de contact.";node.prepend(notice);}

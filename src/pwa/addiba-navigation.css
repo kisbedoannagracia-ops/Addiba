@@ -1,0 +1,11 @@
+/* Navigation commune ADDIBA pour les pages sans menu hamburger natif */
+.addiba-mobile-nav-header{position:relative;flex-wrap:wrap}
+.addiba-mobile-nav-toggle{display:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px 13px;border:1px solid rgba(255,255,255,.32);border-radius:9px;background:rgba(255,255,255,.08);color:#fff;font-size:20px;font-weight:800;cursor:pointer}
+.addiba-mobile-nav-toggle:focus-visible{outline:3px solid #20bd83;outline-offset:3px}
+@media(max-width:760px){
+ .addiba-mobile-nav-header{justify-content:space-between;gap:12px}
+ .addiba-mobile-nav-toggle{display:inline-flex;margin-left:auto}
+ .addiba-mobile-nav-header>nav.addiba-mobile-nav-menu{display:none;flex:0 0 100%;width:100%;flex-direction:column;align-items:stretch;gap:3px;padding:8px 0 4px}
+ .addiba-mobile-nav-header>nav.addiba-mobile-nav-menu.is-open{display:flex}
+ .addiba-mobile-nav-header>nav.addiba-mobile-nav-menu a{display:flex;align-items:center;min-height:44px;padding:9px 12px;border-radius:8px}
+}

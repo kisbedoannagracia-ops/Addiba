@@ -1,0 +1,88 @@
+const CACHE_NAME = "addiba-shell-v5";
+const CORE_FILES = [
+  "./",
+  "./index.html",
+  "./a-propos.html",
+  "./mission.html",
+  "./projets.html",
+  "./contact.html",
+  "./connexion.html",
+  "./inscription.html",
+  "./demande-attente.html",
+  "./espace-fondateur.html",
+  "./espace-entreprise.html",
+  "./zaamarket.html",
+  "./alteva.html",
+  "./turinex.html",
+  "./alteva-espace-client.html",
+  "./alteva-gestion.html",
+  "./manifest.webmanifest",
+  "./src/pwa/addiba-mobile.css",
+  "./src/pwa/addiba-pwa.js",
+  "./src/pwa/addiba-navigation.css",
+  "./src/pwa/addiba-navigation.js",
+  "./src/features/auth/auth.css",
+  "./src/features/projects/projects.css",
+  "./src/features/founder/founder.css",
+  "./src/features/company/company.css",
+  "./src/features/company/company.js",
+  "./icons/addiba-192.svg",
+  "./icons/addiba-512.svg",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_FILES))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  const url = new URL(request.url);
+
+  // Ne jamais mettre en cache les API, l'authentification ou les données privées.
+  if (request.method !== "GET" || url.origin !== self.location.origin ||
+      url.pathname.includes("/rest/") || url.pathname.includes("/auth/") ||
+      url.pathname.includes("/storage/")) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      }).catch(async () => {
+        const cached = await caches.match(request);
+        return cached || await caches.match("./index.html") ||
+          new Response("ADDIBA est temporairement hors connexion. Reconnectez-vous pour actualiser les informations.", {
+            status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
+          });
+      })
+    );
+    return;
+  }
+
+  if (["style", "script", "image", "font"].includes(request.destination)) {
+    event.respondWith(
+      caches.match(request).then((cached) => cached || fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      }))
+    );
+  }
+});
