@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="ZAAMARKET, un projet de marketplace du groupe ADDIBA pensé au Burkina Faso avec une ambition pour l'Afrique de l'Ouest. Vêtements, chaussures, cosmétiques et accessoires téléphone.">
+  <title>ZAAMARKET | Le commerce sans frontières | Notre approche</title>
+  <style>
+    :root {
+      --black: #111111;
+      --black-soft: #1d1d1d;
+      --orange: #f5a623;
+      --white: #ffffff;
+      --text: #202020;
+      --muted: #666666;
+      --surface: #f6f6f6;
+      --line: #e9e9e9;
+      --content: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .container { width: min(var(--content), 90%); margin: 0 auto; }
+
+    .site-header {
+      background: var(--black);
+      color: var(--white);
+      padding: 16px 0;
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    .logo span { color: var(--orange); }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .main-nav a {
+      color: #f2f2f2;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color .2s ease;
+    }
+    .main-nav a:hover,
+    .main-nav a:focus-visible { color: var(--orange); }
+    .market-menu-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff10;color:#fff;font-size:21px;cursor:pointer}
+    .market-menu-toggle:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+    .hero {
+      color: var(--white);
+      text-align: center;
+      padding: 100px 0;
+      background: linear-gradient(135deg, #111111 0%, #30291f 100%);
+    }
+    .eyebrow {
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 850px;
+      margin: 16px auto;
+      font-size: clamp(37px, 6vw, 62px);
+      line-height: 1.12;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero-copy {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #ededed;
+      font-size: 18px;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 13px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+    .seller-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 760px;
+      margin: 28px auto 0;
+    }
+    .seller-action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 112px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      text-align: center;
+      text-decoration: none;
+      gap: 6px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .seller-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0,0,0,.08);
+    }
+    .seller-action strong { font-size: 16px; }
+    .seller-action span { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .seller-action.primary {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--black);
+    }
+    .seller-action.primary span { color: #38280d; }
+    .seller-action.secondary {
+      background: var(--black-soft);
+      border-color: var(--black-soft);
+      color: var(--white);
+    }
+    .seller-action.secondary span { color: #e5e5e5; }
+    .button {
+      display: inline-block;
+      padding: 12px 23px;
+      border: 2px solid var(--orange);
+      border-radius: 6px;
+      background: var(--orange);
+      color: var(--black);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-secondary {
+      background: transparent;
+      border-color: #aaaaaa;
+      color: var(--white);
+    }
+
+    section { padding: 74px 0; }
+    .section-heading {
+      margin-bottom: 34px;
+      text-align: center;
+    }
+    .section-heading h2 {
+      font-size: clamp(27px, 4vw, 36px);
+      line-height: 1.25;
+    }
+    .section-heading::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 4px;
+      margin: 13px auto 0;
+      border-radius: 5px;
+      background: var(--orange);
+    }
+    .section-subtitle {
+      margin-top: 10px;
+      color: var(--muted);
+    }
+    .intro {
+      max-width: 850px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 17px;
+      text-align: center;
+    }
+    .project-status {
+      max-width: 850px;
+      margin: 30px auto 0;
+      padding: 18px 20px;
+      border-left: 4px solid var(--orange);
+      border-radius: 0 8px 8px 0;
+      background: #fff7e9;
+      color: #554323;
+    }
+    .soft-section { background: var(--surface); }
+    .category-grid,
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .category-card,
+    .feature-card {
+      padding: 26px 22px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, .045);
+    }
+    .category-card { border-bottom: 4px solid var(--orange); }
+    .category-card h3,
+    .feature-card h3 { margin-bottom: 8px; font-size: 18px; }
+    .category-card p,
+    .feature-card p { color: var(--muted); font-size: 14px; }
+    .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .cta {
+      background: var(--black-soft);
+      color: var(--white);
+      text-align: center;
+    }
+    .cta p {
+      max-width: 720px;
+      margin: 12px auto 0;
+      color: #dddddd;
+    }
+    .site-footer {
+      padding: 26px 0;
+      background: #090909;
+      color: #dddddd;
+      text-align: center;
+      font-size: 14px;
+    }
+    .site-footer a { color: var(--orange); text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+
+    @media (max-width: 850px) {
+      .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .header-inner { justify-content: space-between; gap:12px; }
+      .market-menu-toggle{display:inline-flex}
+      .main-nav { display:none; flex:0 0 100%; width:100%; flex-direction:column; align-items:stretch; gap:0; padding-top:8px; }
+      .main-nav.is-open{display:flex}
+      .main-nav a{min-height:44px;display:flex;align-items:center;padding:9px 12px;border-radius:8px}
+      .main-nav a:hover{background:#ffffff12}
+      .hero { padding: 72px 0; }
+      .hero-copy { font-size: 16px; }
+      section { padding: 56px 0; }
+    }
+    @media (max-width: 650px) {
+      .seller-actions { grid-template-columns: 1fr; gap: 12px; }
+      .seller-action { min-height: 96px; }
+    }
+    @media (max-width: 420px) {
+      .category-grid { grid-template-columns: 1fr; }
+      .logo { font-size: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+      .actions .button-secondary{color:#fff;border-color:#777}
+    @media(max-width:650px){.actions .button{width:100%;text-align:center}}
+  </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#accueil" aria-label="ZAAMARKET, accueil">ZAA<span>MARKET</span></a>
+      <button class="market-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="zaamarket-navigation">☰</button>
+      <nav class="main-nav" id="zaamarket-navigation" aria-label="Navigation principale"><a href="zaamarket.html">Accueil</a><a href="zaamarket-apropos.html">À propos</a><a href="zaamarket-categories.html">Catégories</a><a href="zaamarket-approche.html">Notre approche</a><a href="zaamarket-services.html">Services</a><a href="zaamarket-vendeurs.html">Vendeurs</a><a href="index.html">Groupe ADDIBA</a></nav>
+    </div>
+  </header>
+
+  <main>
+    
+
+    
+
+    
+
+    <section id="approche">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Une marketplace pensée pour les usages locaux</h2>
+          <p class="section-subtitle">Des orientations envisagées pour le futur service.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Vendeurs et acheteurs</h3>
+            <p>Créer un espace destiné à faciliter la présentation des produits et leur découverte par les acheteurs.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Solutions de paiement</h3>
+            <p>Le Mobile Money et le paiement à la livraison sont des options envisagées, sous réserve de leur intégration et de la validation des partenaires.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Développement progressif</h3>
+            <p>Construire le service par étapes, avec une attention particulière portée à la simplicité, à la confiance et à l'expérience utilisateur.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    
+    
+
+    <section class="cta">
+      <div class="container">
+        <h2>Une ambition qui commence au Burkina Faso.</h2>
+        <p>ZAAMARKET, le commerce sans frontières. Un projet développé au sein du groupe ADDIBA, avec une vision tournée vers l'Afrique de l'Ouest.</p>
+        <div class="actions">
+          <a class="button" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=Demande%20d'information%20-%20ZAAMARKET">Contacter ADDIBA</a>
+          <a class="button button-secondary" href="index.html">Retour au groupe ADDIBA</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 ZAAMARKET. Une marque du groupe <a href="index.html">ADDIBA</a>.</p>
+    </div>
+  </footer>
+<script>(()=>{const b=document.querySelector(".market-menu-toggle"),n=document.querySelector("#zaamarket-navigation");if(!b||!n)return;const close=()=>{n.classList.remove("is-open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Ouvrir le menu");b.textContent="☰"};b.addEventListener("click",()=>{const open=n.classList.toggle("is-open");b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");b.textContent=open?"×":"☰"});n.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape")close()})})();</script>
+<script src="./src/pwa/addiba-pwa.js" defer></script>
+  <script src="./src/pwa/addiba-navigation.js" defer></script>
+</body>
+</html>
