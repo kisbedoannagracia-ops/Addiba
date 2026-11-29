@@ -23,7 +23,7 @@ function bindNav(){
  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMobileMenu();});
  document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{openView(b.dataset.view);closeMobileMenu();}));
  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>openView(b.dataset.go)));
- document.querySelectorAll("[data-refresh]").forEach(b=>b.addEventListener("click",()=>loadView(b.dataset.refresh)));
+ document.querySelectorAll("[data-refresh]").forEach(b=>b.addEventListener("click",async()=>{const view=b.dataset.refresh;const original=b.textContent;b.disabled=true;b.textContent="Actualisation…";try{await loadView(view);say("Données actualisées.",true);}catch(e){console.error("Actualisation ADDIBA :",e);fail(e);}finally{b.disabled=false;b.textContent=original;}}));
  $("#logout-button").addEventListener("click",async()=>{await supabase.auth.signOut();location.href="connexion.html";});
 }
 async function openView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#view-title").textContent=({overview:"Vue générale",companies:"Gestion des entreprises",brands:"Gestion des marques",projects:"Gestion des projets",finance:"Suivi financier",documents:"Documents",messages:"Messages reçus",login:"Connexion",reports:"Rapports",security:"Sécurité",direction:"Direction du groupe",rh:"Ressources humaines"})[name]||name;await loadView(name);}
