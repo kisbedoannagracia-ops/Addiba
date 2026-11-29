@@ -15,6 +15,7 @@ function render(){
   const card=el("article",null,"request"),details=el("div"),controls=el("div",null,"controls");
   details.append(el("h3",item.reference+" · "+item.full_name));
   details.append(el("p",item.email+" · "+(item.phone||"Téléphone non fourni")));
+  if(item.organization)details.append(el("p","Organisation : "+item.organization));
   details.append(el("p",[item.country,item.city,item.service_type,item.request_type].filter(Boolean).join(" · ")));
   details.append(el("p","Trajet / parcours : "+[item.origin,item.destination].filter(Boolean).join(" → ")));
   if(item.requested_date)details.append(el("p","Date souhaitée : "+item.requested_date));
