@@ -6,6 +6,7 @@ const statusOptions = [
   ["nouvelle","Nouvelle"],["en_examen","En examen"],["besoin_precision","Précisions requises"],
   ["acceptee","Acceptée"],["en_cours","En cours"],["terminee","Terminée"],["refusee","Refusée"]
 ];
+const serviceLabels={developpement_web:"Développement web",applications_mobiles:"Applications mobiles",intelligence_artificielle:"Intelligence artificielle",cybersecurite:"Cybersécurité",transformation_numerique:"Transformation numérique",recherche_innovation:"Recherche & innovation",autre:"Autre besoin"};
 let allRequests = [];
 let allClients = [];
 
@@ -108,7 +109,7 @@ function render() {
     const main = node("div");
     main.append(node("strong",item.reference+" · "+item.full_name));
     main.append(node("p",item.email+" · "+(item.phone||"Téléphone non fourni")+" · "+item.country));
-    main.append(node("p",(item.organization||"Sans organisation")+" · "+item.service_type+" · "+item.request_type));
+    main.append(node("p",(item.organization||"Sans organisation")+" · "+(serviceLabels[item.service_type]||item.service_type)+" · "+item.request_type));
     main.append(node("p",item.description));
     main.append(node("small",new Date(item.created_at).toLocaleString("fr-FR")+" · Urgence : "+item.urgency));
     const controls = node("div");
