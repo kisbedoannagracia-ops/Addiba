@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v9";
+const CACHE_NAME = "addiba-shell-v10";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -19,6 +19,7 @@ const CORE_FILES = [
   "./zaamarket-approche.html",
   "./zaamarket-services.html",
   "./zaamarket-vendeurs.html",
+  "./zaamarket-gestion.html",
   "./alteva-apropos.html",
   "./alteva-domaines.html",
   "./alteva-vision.html",
