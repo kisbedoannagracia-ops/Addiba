@@ -161,7 +161,7 @@ $("#company-profile-form").addEventListener("submit", async event => {
   const payload = {};
   for (const key of ["nom","secteur","pays","email","telephone"]) {
     const value = String(values.get(key) || "").trim();
-    payload[key] = value || (["secteur","ville","adresse","email","telephone","description"].includes(key) ? null : "");
+    payload[key] = value || (["secteur","email","telephone"].includes(key) ? null : "");
   }
   if (payload.nom.length < 2 || !payload.pays) return say("Le nom de l’entreprise et le pays sont obligatoires.");
   const button = form.querySelector('button[type="submit"]');
@@ -224,10 +224,10 @@ $("#company-project-form").addEventListener("submit",async event=>{
 async function loadEmployees() {
   $("#company-employee-form").hidden = !canManage;
   if(!canManage)return showRestricted("#company-employees-list");
-  const {data,error}=await supabase.from("employes").select("id,nom_complet,poste,email,telephone,date_embauche,statut,created_at")
+  const {data,error}=await supabase.from("employes").select("id,nom_complet,poste,email,telephone,date_recrutement,statut,created_at")
     .eq("entreprise_id",currentCompany.id).order("created_at",{ascending:false});
   if(error)throw error;
-  $("#company-employees-list").innerHTML=data.length?'<table><thead><tr><th>Employé</th><th>Fonction</th><th>Contact</th><th>Statut</th></tr></thead><tbody>'+data.map(row=>'<tr><td><strong>'+esc(row.nom_complet)+'</strong><br><small>'+date(row.date_recrutement)+'</small></td><td>'+esc(row.poste||"—")+'<br>'+esc(row.departement||"")+'</td><td>'+esc(row.email||"—")+'<br>'+esc(row.telephone||"")+'</td><td>'+esc(row.statut)+'</td></tr>').join("")+'</tbody></table>':'<div class="company-empty">Aucun employé enregistré.</div>';
+  $("#company-employees-list").innerHTML=data.length?'<table><thead><tr><th>Employé</th><th>Fonction</th><th>Contact</th><th>Statut</th></tr></thead><tbody>'+data.map(row=>'<tr><td><strong>'+esc(row.nom_complet)+'</strong><br><small>'+date(row.date_recrutement)+'</small></td><td>'+esc(row.poste||"—")+'<br>'+esc("")+'</td><td>'+esc(row.email||"—")+'<br>'+esc(row.telephone||"")+'</td><td>'+esc(row.statut)+'</td></tr>').join("")+'</tbody></table>':'<div class="company-empty">Aucun employé enregistré.</div>';
 }
 $("#company-employee-form").addEventListener("submit",async event=>{
   event.preventDefault();if(!canManage)return say("Vous n’avez pas les droits pour gérer le personnel.");
