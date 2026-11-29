@@ -17,6 +17,7 @@ function updateServiceFields(){
  }
 }
 serviceField?.addEventListener("change",updateServiceFields);
+form?.addEventListener("reset",()=>setTimeout(updateServiceFields,0));
 updateServiceFields();
 if(dateField){const now=new Date();dateField.min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");}
 
