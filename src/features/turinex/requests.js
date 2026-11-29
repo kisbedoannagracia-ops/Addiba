@@ -4,6 +4,20 @@ const form=document.querySelector("#turinex-request-form");
 const feedback=document.querySelector("#turinex-request-feedback");
 const submit=form?.querySelector('[type="submit"]');
 const dateField=form?.querySelector('[name="requested_date"]');
+const serviceField=form?.querySelector('[name="service_type"]');
+const requestedService=new URLSearchParams(window.location.search).get("service_type");
+const allowedServices=new Set(["transport_personnes","location_vehicule","livraison_colis","transport_marchandises","logistique","mobilite_intelligente","partenariat"]);
+if(serviceField&&allowedServices.has(requestedService))serviceField.value=requestedService;
+function updateServiceFields(){
+ const type=serviceField?.value||"";
+ const visible={passengers:type==="transport_personnes",vehicle:["transport_personnes","location_vehicule","transport_marchandises"].includes(type),parcel:type==="livraison_colis",cargo:["transport_marchandises","logistique"].includes(type)};
+ for(const [key,show] of Object.entries(visible)){
+  const field=form?.querySelector('[data-service-field="'+key+'"]');
+  if(field){field.hidden=!show;const input=field.querySelector("input");if(!show&&input)input.value="";}
+ }
+}
+serviceField?.addEventListener("change",updateServiceFields);
+updateServiceFields();
 if(dateField){const now=new Date();dateField.min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");}
 
 function show(text,type="error"){
