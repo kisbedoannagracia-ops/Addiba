@@ -1,4 +1,4 @@
-import { supabase } from "../../../supabase.js";
+import { supabase } from "../../lib/supabase-client.js";
 
 const form = document.querySelector("#alteva-request-form");
 const feedback = document.querySelector("#request-feedback");
