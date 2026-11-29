@@ -55,7 +55,7 @@ footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font
 <div class="section-head"><span class="eyebrow">Demande de service</span><h2>Décrivez votre besoin de mobilité ou de logistique</h2><p>Notre équipe pourra examiner votre demande et vous contacter pour préciser la faisabilité, les disponibilités et le tarif.</p></div>
 <form id="turinex-request-form" class="service-form">
 <div class="service-fields">
-<label>Type de service *<select name="service_type" required><option value="">Choisir</option><option value="transport_personnes">Transport de personnes</option><option value="location_vehicule">Location de véhicule</option><option value="livraison_colis">Livraison / colis</option><option value="transport_marchandises">Transport de marchandises</option><option value="logistique">Logistique / entreposage</option><option value="partenariat">Partenariat transporteur</option></select></label>
+<label>Type de service *<select name="service_type" required><option value="">Choisir</option><option value="transport_personnes">Transport de personnes</option><option value="location_vehicule">Location de véhicule</option><option value="livraison_colis">Livraison / colis</option><option value="transport_marchandises">Transport de marchandises</option><option value="logistique">Logistique / entreposage</option><option value="mobilite_intelligente">Mobilité intelligente / solution numérique</option><option value="partenariat">Partenariat transporteur</option></select></label>
 <label>Type de demande<select name="request_type"><option value="devis">Demande de devis</option><option value="information">Demande d'information</option><option value="partenariat">Partenariat</option></select></label>
 <label>Nom complet *<input name="full_name" maxlength="120" autocomplete="name" required></label>
 <label>E-mail *<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
@@ -67,10 +67,10 @@ footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font
 <label>Date souhaitée<input name="requested_date" type="date" ></label>
 <label>Lieu de départ / enlèvement<input name="origin" maxlength="180"></label>
 <label>Destination / livraison<input name="destination" maxlength="180"></label>
-<label>Nombre de passagers<input name="passengers" type="number" min="1" max="1000"></label>
-<label>Type de véhicule souhaité<input name="vehicle_type" maxlength="100" placeholder="Ex. berline, minibus, camion"></label>
-<label class="wide">Description du colis<input name="parcel_description" maxlength="500" placeholder="Nature, dimensions ou poids approximatif"></label>
-<label class="wide">Description des marchandises<input name="cargo_description" maxlength="1000" placeholder="Nature, volume, poids et contraintes"></label>
+<label data-service-field="passengers">Nombre de passagers<input name="passengers" type="number" min="1" max="1000"></label>
+<label data-service-field="vehicle">Type de véhicule souhaité<input name="vehicle_type" maxlength="100" placeholder="Ex. berline, minibus, camion"></label>
+<label class="wide" data-service-field="parcel">Description du colis<input name="parcel_description" maxlength="500" placeholder="Nature, dimensions ou poids approximatif"></label>
+<label class="wide" data-service-field="cargo">Description des marchandises<input name="cargo_description" maxlength="1000" placeholder="Nature, volume, poids et contraintes"></label>
 <label class="wide">Décrivez votre besoin *<textarea name="description" rows="4" minlength="10" maxlength="5000" required></textarea></label>
 </div>
 <p class="form-privacy">N'indiquez aucun mot de passe ni donnée bancaire. L'envoi de ce formulaire ne confirme pas une réservation et ne déclenche aucun paiement.</p>
