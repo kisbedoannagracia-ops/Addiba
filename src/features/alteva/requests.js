@@ -3,6 +3,10 @@ import { supabase } from "../../../supabase.js";
 const form = document.querySelector("#alteva-request-form");
 const feedback = document.querySelector("#request-feedback");
 const submit = form?.querySelector('[type="submit"]');
+const requestedDomain = new URLSearchParams(window.location.search).get("domaine");
+const allowedDomains = new Set(["developpement_web","applications_mobiles","intelligence_artificielle","cybersecurite","transformation_numerique","recherche_innovation","autre"]);
+const domainField = form?.querySelector('[name="domaine"]');
+if (domainField && allowedDomains.has(requestedDomain)) domainField.value = requestedDomain;
 
 function show(message, type = "error") {
   if (!feedback) return;
