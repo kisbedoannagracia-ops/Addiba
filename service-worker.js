@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v24";
+const CACHE_NAME = "addiba-shell-v25";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -35,6 +35,10 @@ const CORE_FILES = [
   "./turinex-espace-client.html",
   "./turinex-gestion.html",
   "./alteva-espace-client.html",
+  "./alteva-espace-travail.html",
+  "./turinex-operations.html",
+  "./src/features/alteva/workspace.js",
+  "./src/features/turinex/operations.js",
   "./alteva-gestion.html",
   "./manifest.webmanifest",
   "./src/pwa/addiba-mobile.css",
