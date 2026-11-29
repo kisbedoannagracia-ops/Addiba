@@ -7,6 +7,7 @@ const statusOptions = [
   ["acceptee","Acceptée"],["en_cours","En cours"],["terminee","Terminée"],["refusee","Refusée"]
 ];
 let allRequests = [];
+let allClients = [];
 
 function notice(text, error = false) {
   const node = $("#notice");
@@ -32,30 +33,38 @@ function renderClients(rows) {
   host.replaceChildren();
   const clients = new Map();
   for (const item of rows) {
-    const key = item.email.toLowerCase();
-    if (!clients.has(key)) clients.set(key, { name:item.full_name,email:item.email,country:item.country,count:0,last:item.created_at });
+    const key = item.created_by || ("anonymous:" + item.id);
+    if (!clients.has(key)) clients.set(key, { name:item.full_name,email:item.email,country:item.country,count:0,hasAccount:!!item.created_by });
     clients.get(key).count++;
   }
-  const list = [...clients.values()];
+  allClients = [...clients.values()];
+  const countries = [...new Set(allClients.map(x=>x.country).filter(Boolean))].sort();
+  const countrySelect = $("#client-country-filter");
+  if (countrySelect) {
+    const selected = countrySelect.value;
+    countrySelect.replaceChildren(new Option("Tous les pays",""));
+    countries.forEach(country=>countrySelect.add(new Option(country,country)));
+    countrySelect.value = countries.includes(selected) ? selected : "";
+  }
+  const query = ($("#client-search")?.value || "").trim().toLowerCase();
+  const country = countrySelect?.value || "";
+  const type = $("#client-status-filter")?.value || "";
+  const list = allClients.filter(x =>
+    (!country || x.country === country) &&
+    (!type || (type === "compte" ? x.hasAccount : !x.hasAccount)) &&
+    (!query || [x.name,x.email,x.country].join(" ").toLowerCase().includes(query))
+  );
   $("#client-count").textContent = list.length;
   if (!list.length) {
-    host.append(node("p","Aucun client enregistré pour le moment.","empty"));
+    host.append(node("p","Aucun contact ne correspond aux filtres.","empty"));
     return;
   }
   for (const client of list) {
     const card = node("article",null,"client-row");
     const info = node("div");
-    info.append(node("strong",client.name),node("p",client.email),node("small",client.country+" · "+client.count+" demande(s)"));
+    info.append(node("strong",client.name),node("p",client.email),node("small",client.country+" · "+client.count+" demande(s) · "+(client.hasAccount?"Compte client":"Sans compte")));
     card.append(info);
     host.append(card);
-  }
-  const countries = [...new Set(list.map(x=>x.country).filter(Boolean))].sort();
-  const select = $("#client-country-filter");
-  if (select) {
-    const selected = select.value;
-    select.replaceChildren(new Option("Tous les pays",""));
-    countries.forEach(country=>select.add(new Option(country,country)));
-    select.value = countries.includes(selected) ? selected : "";
   }
 }
 async function loadRequests() {
@@ -65,6 +74,18 @@ async function loadRequests() {
     .eq("brand","ALTEVA").order("created_at",{ascending:false}).limit(500);
   if (error) throw error;
   allRequests = data || [];
+  const ids = allRequests.map(x=>x.id);
+  if (ids.length) {
+    const { data: notes, error: notesError } = await supabase.from("addiba_service_request_notes")
+      .select("id,request_id,note,created_at").in("request_id", ids).order("created_at",{ascending:true});
+    if (notesError) throw notesError;
+    const byRequest = new Map();
+    for (const note of notes || []) {
+      if (!byRequest.has(note.request_id)) byRequest.set(note.request_id, []);
+      byRequest.get(note.request_id).push(note);
+    }
+    allRequests.forEach(item => item.internalNotes = byRequest.get(item.id) || []);
+  }
   updateStats(allRequests);
   renderClients(allRequests);
   render();
@@ -102,6 +123,16 @@ function render() {
       if(error){notice("Modification du statut impossible.",true);select.value=item.status;return}
       item.status=select.value;updateStats(allRequests);notice("Statut mis à jour pour "+item.reference+".");
     });
+    if (item.internalNotes?.length) {
+      const notesBox = node("div", null, "history-messages");
+      notesBox.append(node("strong", "Notes internes"));
+      for (const savedNote of item.internalNotes) {
+        const noteItem = node("div", null, "history-message");
+        noteItem.append(node("p", savedNote.note), node("small", new Date(savedNote.created_at).toLocaleString("fr-FR")));
+        notesBox.append(noteItem);
+      }
+      main.append(notesBox);
+    }
     const note = document.createElement("textarea");
     note.rows=2;note.maxLength=3000;note.placeholder="Note interne (visible uniquement par le fondateur)";
     const addNote = node("button","Ajouter une note");
@@ -113,13 +144,20 @@ function render() {
       const {error}=await supabase.from("addiba_service_request_notes").insert({request_id:item.id,author_id:userData.user.id,note:value});
       addNote.disabled=false;
       if(error){notice("Impossible d'ajouter la note interne.",true);return}
-      note.value="";notice("Note interne ajoutée à "+item.reference+".");
+      note.value="";
+      if (!item.internalNotes) item.internalNotes=[];
+      item.internalNotes.push({note:value,created_at:new Date().toISOString()});
+      notice("Note interne ajoutée à "+item.reference+".");
+      render();
     });
     controls.append(select,note,addNote);
     card.append(main,controls);
     root.append(card);
   }
 }
+$("#client-search")?.addEventListener("input",()=>renderClients(allRequests));
+$("#client-status-filter")?.addEventListener("change",()=>renderClients(allRequests));
+$("#client-country-filter")?.addEventListener("change",()=>renderClients(allRequests));
 $("#refresh")?.addEventListener("click",()=>loadRequests().catch(e=>{console.error(e);notice("Impossible de charger les demandes.",true)}));
 $("#search")?.addEventListener("input",render);
 $("#filter")?.addEventListener("change",render);
