@@ -43,7 +43,7 @@ form?.addEventListener("submit", async (event) => {
     const country = form.querySelector('[name="pays"]');
     if (country) country.value = "Burkina Faso";
     show("Votre demande ALTEVA a bien été enregistrée. Référence : " + data.reference + ". Conservez cette référence. " +
-      (authData.user ? "Elle est associée à votre compte client." : "Créez un compte avec la même adresse e-mail pour la retrouver dans votre espace client."), "success");
+      (authData.user ? "Elle est associée à votre compte client." : "Cette demande n’est pas associée à un compte. Conservez sa référence ; elle ne sera pas automatiquement ajoutée à un espace client créé ultérieurement."), "success");
   } catch (error) {
     console.error("ALTEVA request:", error);
     show(error?.code === "42P01" || error?.message?.includes("addiba_service_requests")
