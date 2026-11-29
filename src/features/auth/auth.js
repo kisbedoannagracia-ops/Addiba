@@ -238,6 +238,35 @@ if (registerForm) {
 }
 
 const loginForm = $("#login-form");
+
+function requestedNextPage() {
+  const requested = new URLSearchParams(window.location.search).get("next");
+  return requested === "alteva-outils.html" ? "alteva-outils.html" : null;
+}
+
+// Reconnaître une session déjà ouverte avant d'afficher le formulaire.
+if (loginForm && requestedNextPage()) {
+  try {
+    const { data: { user }, error } = await supabase.auth.getUser();
+    if (error) throw error;
+    if (user) {
+      const state = await getAccountState(user.id);
+      if (["founder", "company_approved", "no_company"].includes(state.kind)) {
+        window.location.replace(requestedNextPage());
+      } else if (state.kind === "company_pending") {
+        window.location.replace("demande-attente.html");
+      } else if (state.kind === "profile_missing") {
+        showNotice("Votre compte est connecté, mais son profil ADDIBA n'est pas encore disponible. Contactez l'administration.");
+      } else {
+        showNotice("Votre compte est connecté, mais son accès professionnel n'est pas actif. Contactez l'administration ADDIBA.");
+      }
+    }
+  } catch (error) {
+    console.error("Vérification de la session ADDIBA avant retour ALTEVA", error);
+    showNotice("Impossible de vérifier votre session ADDIBA. Actualisez la page puis réessayez.");
+  }
+}
+
 if (loginForm) {
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -255,11 +284,11 @@ if (loginForm) {
 
       const state = await getAccountState(data.user.id);
       if (state.kind === "company_pending") window.location.href = "demande-attente.html";
-      else if (state.kind === "founder") { const next = new URLSearchParams(window.location.search).get("next"); window.location.href = next === "alteva-outils.html" ? "alteva-outils.html" : "espace-fondateur.html"; }
-      else if (state.kind === "company_approved") { const next = new URLSearchParams(window.location.search).get("next"); window.location.href = next === "alteva-outils.html" ? "alteva-outils.html" : "espace-entreprise.html"; }
+      else if (state.kind === "founder") window.location.href = requestedNextPage() || "espace-fondateur.html";
+      else if (state.kind === "company_approved") window.location.href = requestedNextPage() || "espace-entreprise.html";
       else if (state.kind === "company_refused") showNotice("La demande de votre entreprise a été refusée. Contactez l’administration ADDIBA.");
       else if (state.kind === "company_suspended" || state.kind === "company_unavailable") showNotice("L’accès professionnel de votre entreprise n’est pas actif. Contactez l’administration ADDIBA.");
-      else if (state.kind === "no_company") { const next = new URLSearchParams(window.location.search).get("next"); if (next === "alteva-outils.html") window.location.href = "alteva-outils.html"; else showNotice("Compte connecté. Aucun dossier entreprise n'est associé à ce compte.", "success"); }
+      else if (state.kind === "no_company") { if (requestedNextPage()) window.location.href = requestedNextPage(); else showNotice("Compte connecté. Aucun dossier entreprise n'est associé à ce compte.", "success"); }
       else showNotice("Compte connecté, mais le profil n'est pas encore disponible. Contactez l'administration ADDIBA.");
     } catch (error) {
       console.error("Erreur de connexion ADDIBA", error);
