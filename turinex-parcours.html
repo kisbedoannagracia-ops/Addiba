@@ -59,9 +59,11 @@ footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font
 <label>Nom complet *<input name="full_name" maxlength="120" autocomplete="name" required></label>
 <label>E-mail *<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
 <label>Téléphone<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+<label>Organisation / entreprise<input name="organization" maxlength="160" autocomplete="organization"></label>
+<label>Urgence<select name="urgency"><option value="faible">Faible</option><option value="normale" selected>Normale</option><option value="haute">Élevée</option></select></label>
 <label>Pays *<input name="country" maxlength="100" value="Burkina Faso" required></label>
 <label>Ville<input name="city" maxlength="120"></label>
-<label>Date souhaitée<input name="requested_date" type="date" min="2026-11-29"></label>
+<label>Date souhaitée<input name="requested_date" type="date" ></label>
 <label>Lieu de départ / enlèvement<input name="origin" maxlength="180"></label>
 <label>Destination / livraison<input name="destination" maxlength="180"></label>
 <label>Nombre de passagers<input name="passengers" type="number" min="1" max="1000"></label>
