@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111"><meta name="description" content="Espace vendeur ZAAMARKET : demande de partenariat, gestion du catalogue et suivi des produits.">
+<title>Espace vendeur ZAAMARKET | ADDIBA</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
+<style>
+:root{--black:#111;--orange:#f5a623;--bg:#f6f7f9;--ink:#202b38;--muted:#64748b;--line:#e4e8ee;--green:#16865d;--red:#a93226}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Arial,sans-serif}header{background:var(--black);color:#fff;padding:16px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}header a{color:#fff;text-decoration:none;font-weight:700}main{width:min(1050px,92%);margin:28px auto 60px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 8px 25px #1111}h1,h2{margin-top:0;color:#151d29}.muted,.hint{color:var(--muted)}.notice{display:none;padding:12px 14px;border-radius:9px;margin:12px 0}.notice.show{display:block}.notice.error{background:#fff0ef;color:var(--red)}.notice.success{background:#e9f8f1;color:#126b4a}.notice.info{background:#edf4ff;color:#244b7a}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{margin-bottom:12px}label{display:block;font-weight:700;font-size:13px;margin-bottom:5px}input,select,textarea{width:100%;padding:11px;border:1px solid #ccd5df;border-radius:8px;font:inherit}textarea{min-height:90px}button,.button{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border:0;border-radius:8px;background:var(--orange);color:#241b0c;font-weight:800;text-decoration:none;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.secondary{background:#edf1f5;color:#26364b}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.card{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}.pill{display:inline-block;border-radius:20px;padding:3px 9px;background:#fff4db;color:#785000;font-size:12px;font-weight:700}.pill.publie{background:#e8f7ef;color:#126b4a}.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><a href="./zaamarket.html">ZAAMARKET / Espace vendeur</a><nav class="row"><a href="./zaamarket-vendeurs.html">Devenir vendeur</a><a href="./index.html">ADDIBA</a></nav></header>
+<main>
+<section class="panel"><h1>Espace vendeur ZAAMARKET</h1><p class="muted">Gérez votre demande de partenariat et préparez votre catalogue. Les produits soumis restent en attente de validation. La marque est encore en phase de préparation : aucune vente ni aucun paiement n'est ouvert.</p><div id="notice" class="notice" role="status" aria-live="polite"></div><div id="session"><p>Vérification de votre session…</p></div></section>
+<section id="partnership" class="panel hidden"><h2>Entreprise et partenariat</h2><p class="hint">Seuls le propriétaire ou un gestionnaire autorisé de l'entreprise peuvent demander un partenariat. ADDIBA doit approuver la demande avant l'ajout de produits.</p><div class="field"><label for="company">Entreprise</label><select id="company"></select></div><div id="partnershipState" class="small"></div><div class="row"><button id="requestPartnership" type="button">Demander le partenariat ZAAMARKET</button><button id="refresh" type="button" class="secondary">Actualiser</button></div></section>
+<section id="catalogue" class="panel hidden"><h2>Ajouter un produit</h2><form id="productForm"><div class="grid">
+<div class="field"><label for="productName">Nom du produit *</label><input id="productName" maxlength="140" required></div>
+<div class="field"><label for="category">Catégorie *</label><select id="category" required><option value="">Chargement…</option></select></div>
+<div class="field"><label for="price">Prix en FCFA (XOF) *</label><input id="price" type="number" min="1" max="1000000000" step="1" required></div>
+<div class="field"><label for="stock">Stock disponible *</label><input id="stock" type="number" min="0" max="1000000" step="1" value="0" required></div>
+<div class="field"><label for="condition">État</label><select id="condition"><option value="neuf">Neuf</option><option value="occasion">Occasion</option></select></div>
+<div class="field"><label for="photo">Photo principale (JPG, PNG, WebP — 5 Mo max.)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></div>
+</div><div class="field"><label for="description">Description</label><textarea id="description" maxlength="4000"></textarea></div><p class="small">Chaque produit est envoyé à ADDIBA pour validation. Une photo éventuelle est conservée dans le stockage privé ZAAMARKET.</p><button id="saveProduct" type="submit">Soumettre le produit</button></form></section>
+<section id="products" class="panel hidden"><h2>Mes produits</h2><div id="productList" class="muted">Chargement…</div></section>
+</main>
+<script type="module">
+import { supabase } from "./supabase.js";
+const $=id=>document.getElementById(id);
+let user=null, companies=[], partnerships=[], brandId=null;
+const say=(text,type="info")=>{const n=$("notice");n.textContent=text;n.className="notice show "+type};
+const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=value=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,90)||"produit";
+function selectedCompany(){return companies.find(x=>x.id===$("company").value)||null}
+function selectedPartnership(){const c=selectedCompany();return c&&partnerships.find(x=>x.entreprise_id===c.id)||null}
+function renderCompanyState(){
+ const c=selectedCompany(),p=selectedPartnership(),state=$("partnershipState"),approved=p?.statut==="approuvee";
+ state.textContent=!c?"Aucune entreprise sélectionnée.":approved?"Partenariat approuvé : vous pouvez soumettre des produits.":p?"Demande de partenariat : "+p.statut+". Attendez la décision du fondateur.":"Aucune demande de partenariat enregistrée pour cette entreprise.";
+ $("catalogue").classList.toggle("hidden",!approved);
+ $("products").classList.toggle("hidden",!approved);
+ $("requestPartnership").disabled=!c||!!p;
+ $("requestPartnership").textContent=p?"Demande déjà enregistrée":"Demander le partenariat ZAAMARKET";
+ if(approved)loadProducts().catch(e=>{console.error(e);$("productList").textContent="Impossible de charger les produits."});
+}
+async function loadProducts(){
+ const c=selectedCompany();if(!c)return;
+ const {data,error}=await supabase.from("za_products").select("id,nom,prix,devise,stock_disponible,statut,created_at").eq("created_by",user.id).eq("seller_company_id",c.id).order("created_at",{ascending:false}).limit(200);
+ if(error)throw error;
+ const host=$("productList");host.replaceChildren();
+ if(!data?.length){host.textContent="Aucun produit soumis pour cette entreprise.";return}
+ for(const p of data){const card=document.createElement("article");card.className="card";const title=document.createElement("strong");title.textContent=p.nom;const detail=document.createElement("p");detail.textContent=Number(p.prix).toLocaleString("fr-FR")+" "+p.devise+" · Stock : "+p.stock_disponible;const status=document.createElement("span");status.className="pill "+(p.statut==="publie"?"publie":"");status.textContent=p.statut;card.append(title,detail,status);host.append(card)}
+}
+async function load(){
+ const {data:brand,error:brandError}=await supabase.from("marques").select("id,statut").ilike("nom","ZAAMARKET").maybeSingle();
+ if(brandError||!brand)throw brandError||new Error("Marque ZAAMARKET introuvable");
+ brandId=brand.id;
+ const {data:members,error:memberError}=await supabase.from("membres_entreprises").select("entreprise_id,role,statut,archived_at").eq("utilisateur_id",user.id).eq("statut","actif").is("archived_at",null);
+ if(memberError)throw memberError;
+ const ids=[...new Set((members||[]).map(x=>x.entreprise_id))];
+ if(!ids.length){$("partnership").classList.remove("hidden");$("company").innerHTML='<option value="">Aucune entreprise liée à votre compte</option>';$("requestPartnership").disabled=true;$("partnershipState").textContent="Créez d'abord votre compte entreprise depuis l'inscription ADDIBA, puis faites-vous ajouter comme membre autorisé.";return}
+ const {data:orgs,error:orgError}=await supabase.from("entreprises").select("id,nom,statut").in("id",ids).order("nom");
+ if(orgError)throw orgError;
+ companies=orgs||[];
+ const {data:requests,error:requestError}=await supabase.from("demandes_partenariat_marques").select("id,entreprise_id,statut,message,created_at").eq("marque_id",brandId).in("entreprise_id",ids).order("created_at",{ascending:false});
+ if(requestError)throw requestError;
+ partnerships=requests||[];
+ $("company").innerHTML=companies.map(c=>'<option value="'+safe(c.id)+'">'+safe(c.nom)+' — '+safe(c.statut)+'</option>').join("");
+ $("partnership").classList.remove("hidden");
+ $("company").addEventListener("change",renderCompanyState);
+ renderCompanyState();
+}
+$("requestPartnership").addEventListener("click",async()=>{
+ const c=selectedCompany();if(!c)return;
+ const btn=$("requestPartnership");btn.disabled=true;
+ try{
+  const {error}=await supabase.from("demandes_partenariat_marques").insert({marque_id:brandId,entreprise_id:c.id,demandeur_id:user.id,statut:"en_attente",message:"Demande de partenariat vendeur ZAAMARKET."});
+  if(error)throw error;
+  say("Demande envoyée à ADDIBA. Elle restera en attente jusqu'à la décision du fondateur.","success");
+  await load();
+ }catch(e){console.error(e);say("Demande impossible. Vérifiez que vous êtes propriétaire ou gestionnaire autorisé de cette entreprise et qu'aucune demande identique n'existe déjà.","error");btn.disabled=false}
+});
+$("refresh").addEventListener("click",()=>load().then(()=>say("Informations actualisées.","success")).catch(e=>{console.error(e);say("Actualisation impossible.","error")}));
+$("productForm").addEventListener("submit",async event=>{
+ event.preventDefault();const c=selectedCompany(),part=selectedPartnership();
+ if(!c||part?.statut!=="approuvee"){say("Un partenariat approuvé est nécessaire.","error");return}
+ const btn=$("saveProduct");btn.disabled=true;
+ let productId=null,uploadedPath=null;
+ try{
+  const name=$("productName").value.trim(),price=Number($("price").value),stock=Number($("stock").value),category=$("category").value,file=$("photo").files[0];
+  if(!name||!Number.isFinite(price)||price<=0||!Number.isInteger(stock)||stock<0||!category)throw new Error("Vérifiez les champs obligatoires.");
+  if(file&&(file.size>5*1024*1024||!["image/jpeg","image/png","image/webp"].includes(file.type)))throw new Error("La photo doit être JPG, PNG ou WebP et ne pas dépasser 5 Mo.");
+  const {data:created,error}=await supabase.from("za_products").insert({brand_id:brandId,category_id:category,seller_company_id:c.id,created_by:user.id,nom:name,slug:slug(name)+"-"+crypto.randomUUID().slice(0,8),description:$("description").value.trim()||null,prix:price,devise:"XOF",etat:$("condition").value,stock_disponible:stock,statut:"en_attente"}).select("id").single();
+  if(error)throw error;productId=created.id;
+  if(file){
+   const ext=file.type==="image/jpeg"?"jpg":file.type==="image/png"?"png":"webp";
+   const filename=crypto.randomUUID().toLowerCase()+"."+ext;
+   uploadedPath="products/"+productId+"/"+filename;
+   const {error:uploadError}=await supabase.storage.from("zaamarket-media").upload(uploadedPath,file,{contentType:file.type,upsert:false});
+   if(uploadError)throw uploadError;
+   const {error:imageError}=await supabase.from("za_product_images").insert({product_id:productId,storage_path:uploadedPath,texte_alternatif:name,ordre:0,created_by:user.id});
+   if(imageError)throw imageError;
+  }
+  $("productForm").reset();say("Produit soumis à ADDIBA avec succès. Il est en attente de validation et n'est pas encore visible publiquement.","success");await loadProducts();
+ }catch(e){
+  console.error(e);
+  if(uploadedPath)await supabase.storage.from("zaamarket-media").remove([uploadedPath]).catch(()=>{});
+  say(productId?"Le produit a été créé, mais sa photo ou ses métadonnées n'ont pas pu être enregistrées. Le produit reste en attente ; actualisez la liste.":"Impossible de soumettre le produit. Vérifiez vos autorisations, la catégorie et le partenariat approuvé.","error");
+ }finally{btn.disabled=false}
+});
+$("category").add(new Option("Chargement…",""));
+const {data:auth,error:authError}=await supabase.auth.getUser();
+if(authError||!auth.user){$("session").innerHTML='<p>Connectez-vous avec votre compte entreprise pour continuer.</p><a class="button" href="./connexion.html">Se connecter</a> <a class="button secondary" href="./inscription.html">Créer un compte</a>';}
+else{
+ user=auth.user;$("session").textContent="Connecté : "+(user.email||"compte authentifié");
+ try{
+  const {data:categories,error}=await supabase.from("za_categories").select("id,nom").eq("active",true).order("ordre").order("nom");
+  if(error)throw error;
+  $("category").replaceChildren(new Option("Choisir une catégorie",""));
+  for(const c of categories||[])$("category").add(new Option(c.nom,c.id));
+  await load();
+ }catch(e){console.error(e);say("Chargement de l'espace vendeur impossible. Vérifiez les droits de votre compte et réessayez.","error")}
+}
+</script>
+<script src="./src/pwa/addiba-pwa.js" defer></script>
+</body></html>
