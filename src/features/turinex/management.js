@@ -1,4 +1,4 @@
-import { supabase } from "../../supabase.js";
+import { supabase } from "../../../supabase.js";
 const $=s=>document.querySelector(s);
 const root=$("#requests");
 const statuses=[["nouvelle","Nouvelle"],["en_examen","En examen"],["besoin_precision","Précisions requises"],["acceptee","Acceptée"],["en_cours","En cours"],["terminee","Terminée"],["refusee","Refusée"]];
