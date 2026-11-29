@@ -1,5 +1,4 @@
 import { supabase } from "../../lib/supabase-client.js";
-window.__altevaDiagnostic?.("Module ALTEVA chargé. Vérification de la session ADDIBA…");
 const $=s=>document.querySelector(s);
 const domains=[
  {key:"developpement_web",name:"Développement web",desc:"Studio Web : éditeur HTML/CSS/JavaScript, aperçu réel isolé, sauvegarde du projet et export HTML."},
