@@ -1,4 +1,4 @@
-import { supabase } from "../../../supabase.js";
+import { supabase } from "../../lib/supabase-client.js";
 const $=s=>document.querySelector(s);
 const domains=[
  {key:"developpement_web",name:"Développement web",desc:"Studio Web : éditeur HTML/CSS/JavaScript, aperçu réel isolé, sauvegarde du projet et export HTML."},
@@ -77,4 +77,14 @@ function openSavedRecord(r){
 }
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name.toLowerCase().replace(/[^a-z0-9-_]+/g,"-")+".html";a.click();URL.revokeObjectURL(url);}
 $("#refresh").addEventListener("click",()=>loadRecords().catch(e=>msg(e.message,true)));
-const {data,error}=await supabase.auth.getUser();if(error||!data.user){$("#auth").classList.remove("hide");}else{user=data.user;$("#auth").classList.add("hide");$("#app").classList.remove("hide");const wanted=new URLSearchParams(location.search).get("outil");selectDomain(domains.some(d=>d.key===wanted)?wanted:domains[0].key);}
+async function enterTools(authUser){
+ if(!authUser){$("#auth").classList.remove("hide");$("#app").classList.add("hide");return;}
+ user=authUser;$("#auth").classList.add("hide");$("#app").classList.remove("hide");
+ const wanted=new URLSearchParams(location.search).get("outil");
+ selectDomain(domains.some(d=>d.key===wanted)?wanted:domains[0].key);
+}
+const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+if(sessionError){console.error("ALTEVA auth session:",sessionError);$("#auth").classList.remove("hide");}
+else await enterTools(sessionData.session?.user||null);
+supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user)enterTools(session.user);else{user=null;$("#app").classList.add("hide");$("#auth").classList.remove("hide");}});
+
