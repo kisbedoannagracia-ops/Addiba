@@ -24,14 +24,32 @@ function render(){
   if(item.cargo_description)details.append(el("p","Marchandises : "+item.cargo_description));
   details.append(el("p",item.description));
   details.append(el("small",new Date(item.created_at).toLocaleString("fr-FR")+" · Urgence : "+item.urgency));
+  if(item.internalNotes?.length){
+   const notesBox=el("div",null,"history-messages");
+   notesBox.append(el("strong","Notes internes"));
+   for(const saved of item.internalNotes){const note=el("div",null,"history-message");note.append(el("p",saved.note),el("small",new Date(saved.created_at).toLocaleString("fr-FR")));details.append(note)}
+  }
   const select=document.createElement("select");select.setAttribute("aria-label","Statut "+item.reference);statuses.forEach(([v,l])=>select.add(new Option(l,v)));select.value=item.status;
   select.addEventListener("change",async()=>{const next=select.value;select.disabled=true;const {error}=await supabase.from("addiba_service_requests").update({status:next}).eq("id",item.id);select.disabled=false;if(error){say("Mise à jour impossible.",true);select.value=item.status;return}item.status=next;stats();say("Statut de "+item.reference+" mis à jour.")});
   const note=document.createElement("textarea");note.rows=2;note.maxLength=3000;note.placeholder="Note interne privée…";
-  const add=el("button","Ajouter une note");add.type="button";add.addEventListener("click",async()=>{const value=note.value.trim();if(!value)return;add.disabled=true;const {data}=await supabase.auth.getUser();const {error}=await supabase.from("addiba_service_request_notes").insert({request_id:item.id,author_id:data.user.id,note:value});add.disabled=false;if(error){say("Ajout de note impossible.",true);return}note.value="";say("Note interne ajoutée.")});
+  const add=el("button","Ajouter une note");add.type="button";add.addEventListener("click",async()=>{const value=note.value.trim();if(!value)return;add.disabled=true;const {data}=await supabase.auth.getUser();const {error}=await supabase.from("addiba_service_request_notes").insert({request_id:item.id,author_id:data.user.id,note:value});add.disabled=false;if(error){say("Ajout de note impossible.",true);return}note.value="";if(!item.internalNotes)item.internalNotes=[];item.internalNotes.push({note:value,created_at:new Date().toISOString()});say("Note interne ajoutée.");render()});
   controls.append(select,note,add);card.append(details,controls);root.append(card);
  }
 }
-async function load(){root.replaceChildren(el("p","Chargement…","empty"));const {data,error}=await supabase.from("addiba_service_requests").select("*").eq("brand","TURINEX").order("created_at",{ascending:false}).limit(500);if(error)throw error;rows=data||[];stats();render()}
+async function load(){
+ root.replaceChildren(el("p","Chargement…","empty"));
+ const {data,error}=await supabase.from("addiba_service_requests").select("*").eq("brand","TURINEX").order("created_at",{ascending:false}).limit(500);
+ if(error)throw error;
+ rows=data||[];
+ if(rows.length){
+  const {data:notes,error:notesError}=await supabase.from("addiba_service_request_notes").select("id,request_id,note,created_at").in("request_id",rows.map(x=>x.id)).order("created_at",{ascending:true});
+  if(notesError)throw notesError;
+  const grouped=new Map();
+  for(const note of notes||[]){if(!grouped.has(note.request_id))grouped.set(note.request_id,[]);grouped.get(note.request_id).push(note)}
+  rows.forEach(item=>item.internalNotes=grouped.get(item.id)||[]);
+ }
+ stats();render();
+}
 const {data,error}=await supabase.auth.getUser();
 if(error||!data.user){say("Connexion requise. Cette page est réservée au fondateur ADDIBA.",true);root.replaceChildren(el("p","Accès non autorisé.","empty"))}
 else{
