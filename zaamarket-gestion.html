@@ -13,6 +13,14 @@
 <main>
 <section class="intro"><h1>Gestion du catalogue ZAAMARKET</h1><p>Ajoute plusieurs produits, leurs prix, catégories, stocks et photos. Les nouveaux produits sont enregistrés avec le statut « en attente » et ne deviennent pas visibles au public automatiquement.</p><div class="note"><strong>Publication contrôlée :</strong> la marque ZAAMARKET est actuellement en préparation. Les fiches pourront être préparées ici, mais leur visibilité publique dépendra de l'activation officielle de la marque et de leur publication.</div></section>
 <div id="message" class="message" role="status" aria-live="polite"></div>
+<section class="panel">
+<h2>Ajouter plusieurs produits en une seule importation</h2>
+<p class="hint">Importe un fichier CSV UTF-8 séparé par des points-virgules. Les catégories doivent correspondre exactement aux catégories actives. Les produits seront tous créés en attente de validation.</p>
+<div class="field"><label for="bulkFile">Fichier CSV de produits</label><input id="bulkFile" type="file" accept=".csv,text/csv"></div>
+<div class="field"><label for="bulkText">Ou colle les lignes CSV ici</label><textarea id="bulkText" placeholder="nom;categorie;prix;stock;etat;description&#10;T-shirt coton;Vêtements;5000;20;neuf;T-shirt coton disponible en plusieurs tailles&#10;Chaussures sport;Chaussures;15000;8;neuf;Chaussures de sport"></textarea></div>
+<div class="actions"><button id="bulkImportButton" type="button">Importer les produits</button><button id="bulkTemplateButton" type="button" class="secondary">Copier le modèle CSV</button></div>
+<p class="small">L'importation en lot ne téléverse pas de photos. Tu pourras ajouter les photos individuellement après l'importation, lors d'une prochaine étape du catalogue.</p>
+</section>
 <section class="panel"><h2>Ajouter un produit</h2>
 <form id="productForm">
 <div class="grid">
@@ -35,7 +43,7 @@ const $=id=>document.getElementById(id);
 const message=(text,type="info")=>{const el=$("message");el.textContent=text;el.className="message show "+type};
 const slugify=value=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,100);
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let founderId=null,brandId=null;
+let founderId=null,brandId=null,categoryRows=[];
 async function authorize(){
  const {data:{user},error}=await supabase.auth.getUser();
  if(error||!user){location.replace("./connexion.html");return false}
@@ -90,6 +98,48 @@ $("productForm").addEventListener("submit",async event=>{
   if(createdProduct?.id){await supabase.from("za_products").delete().eq("id",createdProduct.id).eq("created_by",founderId);}
   message(error?.message||"Impossible d'enregistrer le produit. Vérifie tes autorisations et réessaie.","error");
  }finally{button.disabled=false;button.textContent="Enregistrer le produit"}
+});
+
+function parseCsvLine(line){
+ const out=[];let value="",quoted=false;
+ for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'&&line[i+1]==='"'&&quoted){value+='"';i++}else if(ch==='"'){quoted=!quoted}else if(ch===";"&&!quoted){out.push(value.trim());value=""}else{value+=ch}}
+ out.push(value.trim());return out;
+}
+$("bulkTemplateButton").addEventListener("click",()=>{const template="nom;categorie;prix;stock;etat;description\\nT-shirt coton;Vêtements;5000;20;neuf;T-shirt coton disponible en plusieurs tailles\\nChaussures sport;Chaussures;15000;8;neuf;Chaussures de sport";navigator.clipboard?.writeText(template).then(()=>message("Modèle CSV copié. Tu peux le coller et le modifier.","success")).catch(()=>{$("bulkText").value=template;message("Modèle ajouté dans la zone de texte.","info")})});
+$("bulkFile").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>2*1024*1024){message("Le fichier CSV dépasse 2 Mo.","error");e.target.value="";return}$("bulkText").value=await f.text()});
+$("bulkImportButton").addEventListener("click",async()=>{
+ const btn=$("bulkImportButton");btn.disabled=true;btn.textContent="Importation…";
+ try{
+  const lines=$("bulkText").value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+  if(lines.length<2)throw new Error("Ajoute une ligne d'en-tête et au moins un produit.");
+  if(lines.length>501)throw new Error("Limite de 500 produits par importation.");
+  const header=parseCsvLine(lines[0]).map(x=>x.toLocaleLowerCase("fr"));
+  const required=["nom","categorie","prix","stock","etat","description"];
+  if(required.some(x=>!header.includes(x)))throw new Error("En-têtes requis : nom;categorie;prix;stock;etat;description");
+  const index=Object.fromEntries(required.map(x=>[x,header.indexOf(x)]));
+  const categoryLookup=new Map(categoryRows.map(c=>[String(c.nom).trim().toLocaleLowerCase("fr"),c.id]));
+  const rows=lines.slice(1).map((line,i)=>{
+   const c=parseCsvLine(line),get=k=>c[index[k]]??"";
+   const nom=get("nom"),cat=get("categorie"),prix=Number(get("prix")),stock=Number(get("stock")),etat=(get("etat")||"neuf").toLowerCase();
+   if(!nom||nom.length>140)throw new Error("Ligne "+(i+2)+" : nom manquant ou trop long.");
+   if(!categoryLookup.has(cat.toLocaleLowerCase("fr")))throw new Error("Ligne "+(i+2)+" : catégorie inconnue (« "+cat+" »).");
+   if(!Number.isSafeInteger(prix)||prix<1||prix>1000000000)throw new Error("Ligne "+(i+2)+" : prix invalide.");
+   if(!Number.isSafeInteger(stock)||stock<0||stock>1000000)throw new Error("Ligne "+(i+2)+" : stock invalide.");
+   if(!["neuf","occasion"].includes(etat))throw new Error("Ligne "+(i+2)+" : état doit être neuf ou occasion.");
+   return {brand_id:brandId,category_id:categoryLookup.get(cat.toLocaleLowerCase("fr")),created_by:founderId,nom,slug:slugify(nom)+"-"+crypto.randomUUID().slice(0,8),description:get("description")||null,prix,devise:"XOF",etat,stock_disponible:stock,statut:"en_attente"};
+  });
+  const {data:existing,error:checkError}=await supabase.from("za_products").select("slug").eq("brand_id",brandId);
+  if(checkError)throw checkError;
+  const existingSlugs=new Set((existing||[]).map(x=>x.slug));
+  const unique=new Set();
+  for(const row of rows){if(existingSlugs.has(row.slug)||unique.has(row.slug))throw new Error("Une référence produit est déjà utilisée. Relance l'importation pour générer de nouvelles références.");unique.add(row.slug)}
+  const {data,error}=await supabase.from("za_products").insert(rows).select("id");
+  if(error)throw error;
+  $("bulkText").value="";$("bulkFile").value="";
+  message(data.length+" produit(s) enregistré(s) en attente de validation. Aucun n'est publié automatiquement.","success");
+  await loadProducts();
+ }catch(error){console.error("Import en lot ZAAMARKET:",error);message(error.message||"Importation impossible. Aucune confirmation n'est affichée sans réponse de Supabase.","error")}
+ finally{btn.disabled=false;btn.textContent="Importer les produits"}
 });
 $("refreshButton").addEventListener("click",async()=>{const b=$("refreshButton");b.disabled=true;b.textContent="Actualisation…";try{await loadProducts();message("Catalogue actualisé.","success")}catch(e){message(e.message||"Erreur de chargement.","error")}finally{b.disabled=false;b.textContent="Actualiser"}});
 try{if(await authorize()){await loadCategories();await loadProducts()}}catch(e){console.error(e);message(e.message||"Initialisation impossible.","error")}
