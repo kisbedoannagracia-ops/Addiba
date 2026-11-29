@@ -23,7 +23,7 @@ footer{background:#090909;color:#ddd;text-align:center;padding:25px 12px;font-si
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="./zaamarket.html">ZAA<span>MARKET</span></a><button class="toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Ouvrir le menu">☰</button><nav id="mainNav" aria-label="Navigation ZAAMARKET"><a href="./zaamarket.html">Accueil</a><a href="./zaamarket-apropos.html">À propos</a><a href="./zaamarket-categories.html" aria-current="page">Catégories</a><a href="./zaamarket-approche.html">Notre approche</a><a href="./zaamarket-services.html">Services</a><a href="./zaamarket-vendeurs.html">Vendeurs</a><a href="./index.html">Groupe ADDIBA</a></nav></div></header>
+<header><div class="wrap nav"><a class="logo" href="./zaamarket.html">ZAA<span>MARKET</span></a><button class="toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Ouvrir le menu">☰</button><nav id="mainNav" aria-label="Navigation ZAAMARKET"><a href="./zaamarket.html">Accueil</a><a href="./zaamarket-apropos.html">À propos</a><a href="./zaamarket-categories.html" aria-current="page">Catégories</a><a href="./zaamarket-approche.html">Notre approche</a><a href="./zaamarket-services.html">Services</a><a href="./zaamarket-vendeurs.html">Vendeurs</a><a href="./zaamarket-panier.html">Mon panier</a><a href="./index.html">Groupe ADDIBA</a></nav></div></header>
 <section class="hero"><div class="wrap"><span class="eyebrow">Catalogue ZAAMARKET</span><h1>Explorez les univers de la boutique</h1><p>Les catégories sont chargées depuis le catalogue ZAAMARKET. Seuls les produits réellement publiés par une marque active peuvent apparaître ici.</p></div></section>
 <main class="wrap">
 <div class="notice" id="launchNotice"><strong>Pré-lancement :</strong> les achats et paiements ne sont pas ouverts. Les produits ne seront présentés que lorsqu'ils auront été publiés et que ZAAMARKET sera activée.</div>
@@ -49,7 +49,7 @@ function renderProducts(){
  const term=$("search").value.trim().toLocaleLowerCase("fr");
  const shown=products.filter(p=>(activeCategory==="all"||String(p.category_id)===activeCategory)&&(!term||(p.nom+" "+(p.description||"")).toLocaleLowerCase("fr").includes(term)));
  $("resultCount").textContent=shown.length+" produit(s) publié(s)";
- $("products").innerHTML=shown.length?shown.map(p=>'<article class="product">'+(p.images?.[0]?'<img class="product-image" src="'+safe(p.images[0].url)+'" alt="'+safe(p.images[0].alt||p.nom)+'" loading="lazy" decoding="async">':'')+'<h3>'+safe(p.nom)+'</h3><p>'+safe(p.description||"Description non renseignée.")+'</p><div class="price">'+Number(p.prix).toLocaleString("fr-FR")+' '+safe(p.devise||"XOF")+'</div><div class="meta">'+(p.stock_disponible>0?"Stock déclaré : "+Number(p.stock_disponible):"Disponibilité à confirmer")+' · '+safe(p.etat||"")+'</div></article>').join(""):'<div class="empty">Aucun produit publié ne correspond à cette recherche. Les fiches en attente ou en préparation ne sont jamais affichées au public.</div>';
+ $("products").innerHTML=shown.length?shown.map(p=>'<article class="product">'+(p.images?.[0]?'<img class="product-image" src="'+safe(p.images[0].url)+'" alt="'+safe(p.images[0].alt||p.nom)+'" loading="lazy" decoding="async">':'')+'<h3>'+safe(p.nom)+'</h3><p>'+safe(p.description||"Description non renseignée.")+'</p><div class="price">'+Number(p.prix).toLocaleString("fr-FR")+' '+safe(p.devise||"XOF")+'</div><div class="meta">'+(p.stock_disponible>0?"Stock déclaré : "+Number(p.stock_disponible):"Disponibilité à confirmer")+' · '+safe(p.etat||"")+'</div><button class="add-cart" type="button" data-add-cart="'+safe(p.id)+'" '+(p.stock_disponible>0?"":"disabled")+'>Ajouter au panier</button></article>').join(""):'<div class="empty">Aucun produit publié ne correspond à cette recherche. Les fiches en attente ou en préparation ne sont jamais affichées au public.</div>';
  $("productState").classList.toggle("hidden",shown.length>0);
 }
 async function load(){
@@ -86,6 +86,18 @@ async function load(){
 $("categories").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;renderCategories();renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"})});
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeCategory=b.dataset.filter;renderCategories();renderProducts()});
 $("search").addEventListener("input",renderProducts);
+$("products").addEventListener("click",event=>{
+ const button=event.target.closest("[data-add-cart]");if(!button)return;
+ const product=products.find(item=>item.id===button.dataset.addCart);if(!product)return;
+ if(!Number.isInteger(product.stock_disponible)||product.stock_disponible<1)return;
+ let cart=[];try{const saved=JSON.parse(localStorage.getItem("za_cart_v1")||"[]");if(Array.isArray(saved))cart=saved;}catch{}
+ const item=cart.find(row=>row.id===product.id);
+ if(item){if(item.quantity>=Math.min(20,product.stock_disponible)){button.textContent="Limite de stock atteinte";setTimeout(()=>button.textContent="Ajouter au panier",1800);return;}item.quantity++;}
+ else cart.push({id:product.id,quantity:1});
+ localStorage.setItem("za_cart_v1",JSON.stringify(cart));
+ button.textContent="Ajouté au panier ✓";setTimeout(()=>button.textContent="Ajouter au panier",1800);
+});
+
 $("menuToggle").addEventListener("click",()=>{const open=$("mainNav").classList.toggle("open");$("menuToggle").setAttribute("aria-expanded",String(open));$("menuToggle").textContent=open?"×":"☰"});
 try{await load()}catch(error){console.error("ZAAMARKET catalogue:",error);$("categoryState").textContent="Impossible de charger les catégories. Vérifie ta connexion puis réessaie.";$("productState").textContent="Le catalogue n’a pas pu être chargé. Aucun produit local ou fictif n’a été utilisé."}
 </script>
