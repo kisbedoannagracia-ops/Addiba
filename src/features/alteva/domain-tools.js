@@ -1,5 +1,8 @@
 import { supabase } from "../../lib/supabase-client.js";
 const $=s=>document.querySelector(s);
+const diag=(label,detail="")=>{try{window.__altevaDiagnostic?.(label,detail);}catch{}};
+diag("Module Studio Web chargé");
+
 const domains=[
  {key:"developpement_web",name:"Développement web",desc:"Studio Web : éditeur HTML/CSS/JavaScript, aperçu réel isolé, sauvegarde du projet et export HTML."},
  {key:"applications_mobiles",name:"Applications mobiles",desc:"Atelier de prototypage : crée des écrans, définis les contenus et teste la navigation entre les écrans sur une maquette mobile."},
@@ -86,13 +89,28 @@ function openSavedRecord(r){
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name.toLowerCase().replace(/[^a-z0-9-_]+/g,"-")+".html";a.click();URL.revokeObjectURL(url);}
 $("#refresh").addEventListener("click",()=>loadRecords().catch(e=>msg(e.message,true)));
 async function enterTools(authUser){
+ diag("Contrôle de session",authUser?"utilisateur présent":"aucun utilisateur");
  if(!authUser){$("#auth").classList.remove("hide");$("#app").classList.add("hide");return;}
  user=authUser;$("#auth").classList.add("hide");$("#app").classList.remove("hide");
  const wanted=new URLSearchParams(location.search).get("outil");
  selectDomain(domains.some(d=>d.key===wanted)?wanted:domains[0].key);
 }
-const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
-if(sessionError){console.error("ALTEVA auth session:",sessionError);$("#auth").classList.remove("hide");}
-else await enterTools(sessionData.session?.user||null);
-supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user){Promise.resolve().then(()=>enterTools(session.user));}else{user=null;$("#app").classList.add("hide");$("#auth").classList.remove("hide");}});
+try {
+ diag("Lecture de session", "appel getSession()");
+ const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+ if(sessionError){diag("Erreur getSession",sessionError.message||"erreur sans détail");console.error("ALTEVA auth session:",sessionError);$("#auth").classList.remove("hide");}
+ else {
+   diag("Résultat getSession",sessionData.session?.user?"session et utilisateur présents":"aucune session");
+   await enterTools(sessionData.session?.user||null);
+ }
+} catch(error) {
+ diag("Exception au démarrage",error?.message||String(error));
+ console.error("ALTEVA startup:",error);
+ $("#auth").classList.remove("hide");
+}
+supabase.auth.onAuthStateChange((event,session)=>{
+ diag("Événement Supabase",event+"; "+(session?.user?"session présente":"session absente"));
+ if(session?.user){Promise.resolve().then(()=>enterTools(session.user));}
+ else{user=null;$("#app").classList.add("hide");$("#auth").classList.remove("hide");}
+});
 
