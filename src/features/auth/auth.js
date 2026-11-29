@@ -275,7 +275,14 @@ if (loginForm) {
       // Les outils ALTEVA vérifient eux-mêmes la session Supabase.
       // Éviter une dépendance inutile à la lecture du profil avant le retour.
       if (requestedNextPage()) {
-        window.location.replace(requestedNextPage());
+        // Confirmer que Supabase a bien persisté la session avant de quitter la page.
+        const { data: persisted, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!persisted.session || persisted.session.user.id !== data.user.id) {
+          throw new Error("La connexion a réussi, mais la session n'a pas été conservée sur cet appareil. Réessayez après avoir actualisé la page.");
+        }
+        const destination = new URL(requestedNextPage(), window.location.href);
+        window.location.assign(destination.href);
         return;
       }
 
