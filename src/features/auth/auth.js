@@ -244,23 +244,13 @@ function requestedNextPage() {
   return requested === "alteva-outils.html" ? "alteva-outils.html" : null;
 }
 
-// Reconnaître une session déjà ouverte avant d'afficher le formulaire.
+// ALTEVA applique son propre contrôle de session sur la page des outils.
+// Ici, on vérifie uniquement que Supabase reconnaît bien l'utilisateur.
 if (loginForm && requestedNextPage()) {
   try {
     const { data: { user }, error } = await supabase.auth.getUser();
     if (error) throw error;
-    if (user) {
-      const state = await getAccountState(user.id);
-      if (["founder", "company_approved", "no_company"].includes(state.kind)) {
-        window.location.replace(requestedNextPage());
-      } else if (state.kind === "company_pending") {
-        window.location.replace("demande-attente.html");
-      } else if (state.kind === "profile_missing") {
-        showNotice("Votre compte est connecté, mais son profil ADDIBA n'est pas encore disponible. Contactez l'administration.");
-      } else {
-        showNotice("Votre compte est connecté, mais son accès professionnel n'est pas actif. Contactez l'administration ADDIBA.");
-      }
-    }
+    if (user) window.location.replace(requestedNextPage());
   } catch (error) {
     console.error("Vérification de la session ADDIBA avant retour ALTEVA", error);
     showNotice("Impossible de vérifier votre session ADDIBA. Actualisez la page puis réessayez.");
@@ -281,6 +271,13 @@ if (loginForm) {
         password: String(form.get("password") || "")
       });
       if (error) throw error;
+
+      // Les outils ALTEVA vérifient eux-mêmes la session Supabase.
+      // Éviter une dépendance inutile à la lecture du profil avant le retour.
+      if (requestedNextPage()) {
+        window.location.replace(requestedNextPage());
+        return;
+      }
 
       const state = await getAccountState(data.user.id);
       if (state.kind === "company_pending") window.location.href = "demande-attente.html";
