@@ -65,25 +65,30 @@ async function loadRequests(userId) {
   if (error) throw error;
   renderRequests(data);
 }
-function showDashboard(user) {
+async function showDashboard(user) {
   if (authPanel) authPanel.hidden = true;
   if (dashboard) dashboard.style.display = "block";
-  $("#client-name").textContent = "Bonjour, " + (user.user_metadata?.nom_complet || user.email || "client") + ".";
-  const meta = user.user_metadata || {};
-  const fields = {
-    "profile-name": "nom_complet", "profile-phone": "telephone",
-    "profile-type": "type_client", "profile-org": "organisation",
-    "profile-country": "pays", "profile-language": "langue_preferee",
-    "profile-timezone": "fuseau_horaire", "profile-site": "site_web",
-    "profile-address": "adresse", "profile-city": "ville",
-    "profile-region": "region", "profile-postal": "code_postal"
-  };
-  for (const [id, key] of Object.entries(fields)) {
-    const field = $("#" + id);
-    if (field && meta[key] != null) field.value = meta[key];
+  try {
+    const { data: profile, error } = await supabase.from("alteva_client_profiles")
+      .select("*").eq("user_id", user.id).maybeSingle();
+    if (error) throw error;
+    const fields = {
+      "profile-name": "nom_complet", "profile-phone": "telephone",
+      "profile-type": "type_client", "profile-org": "organisation",
+      "profile-country": "pays", "profile-language": "langue_preferee",
+      "profile-timezone": "fuseau_horaire", "profile-site": "site_web",
+      "profile-address": "adresse", "profile-city": "ville",
+      "profile-region": "region", "profile-postal": "code_postal"
+    };
+    for (const [id, key] of Object.entries(fields)) {
+      const field = $("#" + id);
+      if (field) field.value = profile?.[key] ?? (key === "nom_complet" ? user.email?.split("@")[0] || "" : key === "pays" ? "Burkina Faso" : "");
+    }
+    $("#client-name").textContent = "Bonjour, " + ($("#profile-name").value || user.email || "client") + ".";
+  } catch (error) {
+    console.error("ALTEVA profile:", error);
+    message("#profile-message", "Impossible de charger le profil pour le moment.");
   }
-  const profileName = $("#profile-name");
-  if (profileName && !profileName.value) profileName.value = user.email?.split("@")[0] || "";
   loadRequests(user.id).catch((error) => {
     console.error("ALTEVA load requests:", error);
     message("#client-message", "Impossible de charger les demandes. Réessayez plus tard.");
@@ -148,9 +153,14 @@ $("#profile-form")?.addEventListener("submit", async (event) => {
   button.disabled = true;
   try {
     const values = Object.fromEntries(new FormData(form).entries());
-    const { data, error } = await supabase.auth.updateUser({ data: values });
+    const { data: authData, error: authError } = await supabase.auth.getUser();
+    if (authError || !authData.user) throw authError || new Error("Session expirée");
+    const { error } = await supabase.from("alteva_client_profiles").upsert(
+      { user_id: authData.user.id, ...values, updated_at: new Date().toISOString() },
+      { onConflict: "user_id" }
+    );
     if (error) throw error;
-    $("#client-name").textContent = "Bonjour, " + (data.user.user_metadata?.nom_complet || "client") + ".";
+    $("#client-name").textContent = "Bonjour, " + values.nom_complet + ".";
     message("#profile-message", "Votre profil a été enregistré.", "success");
   } catch (error) {
     console.error(error);
