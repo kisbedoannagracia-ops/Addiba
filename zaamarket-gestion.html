@@ -60,6 +60,7 @@ async function authorize(){
 async function loadCategories(){
  const {data,error}=await supabase.from("za_categories").select("id,nom").eq("active",true).order("ordre");
  if(error)throw error;
+ categoryRows=data||[];
  $("category").innerHTML='<option value="">Choisir une catégorie</option>'+data.map(c=>'<option value="'+escapeHtml(c.id)+'">'+escapeHtml(c.nom)+'</option>').join("");
 }
 async function loadProducts(){
@@ -110,7 +111,7 @@ $("bulkFile").addEventListener("change",async e=>{const f=e.target.files?.[0];if
 $("bulkImportButton").addEventListener("click",async()=>{
  const btn=$("bulkImportButton");btn.disabled=true;btn.textContent="Importation…";
  try{
-  const lines=$("bulkText").value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+  const lines=$("bulkText").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   if(lines.length<2)throw new Error("Ajoute une ligne d'en-tête et au moins un produit.");
   if(lines.length>501)throw new Error("Limite de 500 produits par importation.");
   const header=parseCsvLine(lines[0]).map(x=>x.toLocaleLowerCase("fr"));
