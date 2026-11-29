@@ -14,7 +14,7 @@ header{background:var(--black);color:#fff;position:sticky;top:0;z-index:10}.nav{
 .hero{background:linear-gradient(125deg,#111,#33291c);color:#fff;padding:66px 0}.eyebrow{color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:12px 0}.hero p{max-width:720px;color:#eee;margin:0}
 main{padding:42px 0 70px}.notice{padding:15px 18px;border-left:4px solid var(--orange);background:#fff7e9;color:#60481f;border-radius:0 9px 9px 0;margin-bottom:28px;font-size:14px}
 .toolbar{display:grid;grid-template-columns:1fr minmax(220px,320px);gap:14px;align-items:center;margin:22px 0}.search{width:100%;padding:13px 15px;border:1px solid #d6d9df;border-radius:9px;font:inherit}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 25px}.filter{border:1px solid #d8dbe1;background:#fff;border-radius:30px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}.filter[aria-pressed=true]{background:var(--black);color:#fff;border-color:var(--black)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.category,.product{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;box-shadow:0 6px 20px #10182808}.category{border-top:4px solid var(--orange)}.category h3,.product h3{margin:0 0 7px;font-size:18px}.category p,.product p{margin:0;color:var(--muted);font-size:14px}.category button{margin-top:14px;border:0;background:#fff0d6;color:#533700;padding:8px 12px;border-radius:7px;font-weight:800;cursor:pointer}.product .price{font-size:19px;font-weight:900;color:#111;margin:12px 0 4px}.product .meta{font-size:12px;color:var(--muted);margin-top:10px}.empty,.state{padding:22px;border:1px dashed #cfd4dc;border-radius:12px;text-align:center;color:var(--muted);background:var(--soft)}.section-title{margin:34px 0 8px;font-size:25px}.section-copy{color:var(--muted);margin:0 0 18px}.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.category,.product{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;box-shadow:0 6px 20px #10182808}.category{border-top:4px solid var(--orange)}.category h3,.product h3{margin:0 0 7px;font-size:18px}.category p,.product p{margin:0;color:var(--muted);font-size:14px}.category button{margin-top:14px;border:0;background:#fff0d6;color:#533700;padding:8px 12px;border-radius:7px;font-weight:800;cursor:pointer}.product .product-image{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#f2f2f2;margin-bottom:13px}.product .price{font-size:19px;font-weight:900;color:#111;margin:12px 0 4px}.product .meta{font-size:12px;color:var(--muted);margin-top:10px}.empty,.state{padding:22px;border:1px dashed #cfd4dc;border-radius:12px;text-align:center;color:var(--muted);background:var(--soft)}.section-title{margin:34px 0 8px;font-size:25px}.section-copy{color:var(--muted);margin:0 0 18px}.hidden{display:none!important}
 footer{background:#090909;color:#ddd;text-align:center;padding:25px 12px;font-size:13px}footer a{color:var(--orange);text-decoration:none}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.nav{padding:12px 0}.toggle{display:block;margin-left:auto}nav{display:none;flex:0 0 100%;flex-direction:column;align-items:stretch;gap:0;padding-bottom:10px}nav.open{display:flex}nav a{padding:10px;border-radius:7px}.toolbar{grid-template-columns:1fr}.hero{padding:50px 0}main{padding-top:25px}}
@@ -49,7 +49,7 @@ function renderProducts(){
  const term=$("search").value.trim().toLocaleLowerCase("fr");
  const shown=products.filter(p=>(activeCategory==="all"||String(p.category_id)===activeCategory)&&(!term||(p.nom+" "+(p.description||"")).toLocaleLowerCase("fr").includes(term)));
  $("resultCount").textContent=shown.length+" produit(s) publié(s)";
- $("products").innerHTML=shown.length?shown.map(p=>'<article class="product"><h3>'+safe(p.nom)+'</h3><p>'+safe(p.description||"Description non renseignée.")+'</p><div class="price">'+Number(p.prix).toLocaleString("fr-FR")+' '+safe(p.devise||"XOF")+'</div><div class="meta">'+(p.stock_disponible>0?"Stock déclaré : "+Number(p.stock_disponible):"Disponibilité à confirmer")+' · '+safe(p.etat||"")+'</div></article>').join(""):'<div class="empty">Aucun produit publié ne correspond à cette recherche. Les fiches en attente ou en préparation ne sont jamais affichées au public.</div>';
+ $("products").innerHTML=shown.length?shown.map(p=>'<article class="product">'+(p.images?.[0]?'<img class="product-image" src="'+safe(p.images[0].url)+'" alt="'+safe(p.images[0].alt||p.nom)+'" loading="lazy" decoding="async">':'')+'<h3>'+safe(p.nom)+'</h3><p>'+safe(p.description||"Description non renseignée.")+'</p><div class="price">'+Number(p.prix).toLocaleString("fr-FR")+' '+safe(p.devise||"XOF")+'</div><div class="meta">'+(p.stock_disponible>0?"Stock déclaré : "+Number(p.stock_disponible):"Disponibilité à confirmer")+' · '+safe(p.etat||"")+'</div></article>').join(""):'<div class="empty">Aucun produit publié ne correspond à cette recherche. Les fiches en attente ou en préparation ne sont jamais affichées au public.</div>';
  $("productState").classList.toggle("hidden",shown.length>0);
 }
 async function load(){
@@ -71,6 +71,16 @@ async function load(){
  const p=await supabase.from("za_products").select("id,category_id,nom,description,prix,devise,etat,stock_disponible").eq("brand_id",brand.data.id).eq("statut","publie").order("created_at",{ascending:false});
  if(p.error) throw p.error;
  products=p.data||[];
+ await Promise.all(products.map(async product=>{
+  try{
+   const response=await fetch(supabase.supabaseUrl+"/functions/v1/zaamarket-public-images?product_id="+encodeURIComponent(product.id),{
+    method:"GET",headers:{apikey:supabase.supabaseKey},cache:"no-store"
+   });
+   if(!response.ok)return;
+   const payload=await response.json();
+   product.images=Array.isArray(payload.images)?payload.images.filter(item=>item&&typeof item.url==="string"&&/^https:\/\//i.test(item.url)).slice(0,8):[];
+  }catch(imageError){console.warn("Image produit indisponible:",product.id,imageError)}
+ }));
  renderProducts();
 }
 $("categories").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;renderCategories();renderProducts();$("products").scrollIntoView({behavior:"smooth",block:"start"})});
