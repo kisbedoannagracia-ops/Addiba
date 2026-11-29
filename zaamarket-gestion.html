@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c"><title>Catalogue ZAAMARKET | ADDIBA</title>
+<style>
+:root{--navy:#101f3c;--blue:#1b365c;--green:#20bd83;--bg:#f4f7fb;--ink:#243247;--muted:#69778b;--line:#e2e8f0;--red:#a93226}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,Arial,sans-serif}header{background:var(--navy);color:white;padding:18px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header a{color:#fff;text-decoration:none;font-weight:800}main{width:min(1120px,92%);margin:28px auto 60px}.intro,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px;margin-bottom:18px;box-shadow:0 8px 28px #10213b0a}h1,h2,h3{color:var(--navy);margin-top:0}.intro p,.hint{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{margin-bottom:13px}label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cfd8e3;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:100px;resize:vertical}button,.btn{border:0;border-radius:9px;padding:12px 17px;background:var(--green);color:#08243a;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button:disabled{opacity:.55;cursor:wait}.secondary{background:#edf2f7;color:var(--navy)}.danger{background:#fff0ef;color:var(--red)}.actions{display:flex;gap:10px;flex-wrap:wrap}.message{display:none;padding:12px 14px;border-radius:9px;margin:14px 0}.message.show{display:block}.message.error{background:#fff0ef;color:var(--red)}.message.success{background:#e9f8f1;color:#126b4a}.message.info{background:#edf4ff;color:#244b7a}.list{display:grid;gap:12px}.product{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px;border:1px solid var(--line);border-radius:12px}.product p{margin:4px 0;color:var(--muted)}.status{display:inline-block;padding:4px 9px;border-radius:20px;background:#fff5df;color:#805500;font-size:12px;font-weight:800}.status.publie{background:#e9f8f1;color:#126b4a}.status.archive,.status.refuse{background:#fff0ef;color:#a93226}.empty{padding:18px;text-align:center;color:var(--muted);background:#f8fafc;border-radius:10px}.note{border-left:4px solid var(--green);padding:12px 15px;background:#eefaf4;color:#285b47;border-radius:0 8px 8px 0;font-size:13px}.small{font-size:12px;color:var(--muted)}@media(max-width:680px){.grid{grid-template-columns:1fr}.intro,.panel{padding:17px}.product{grid-template-columns:1fr}header{padding:16px 4%}}
+</style>
+</head>
+<body>
+<header><a href="./zaamarket.html">ZAAMARKET <span style="color:#f5a623">/</span> Gestion du catalogue</a><a href="./espace-fondateur.html">← Espace fondateur ADDIBA</a></header>
+<main>
+<section class="intro"><h1>Gestion du catalogue ZAAMARKET</h1><p>Ajoute plusieurs produits, leurs prix, catégories, stocks et photos. Les nouveaux produits sont enregistrés en brouillon et ne deviennent pas visibles au public automatiquement.</p><div class="note"><strong>Publication contrôlée :</strong> la marque ZAAMARKET est actuellement en préparation. Les fiches pourront être préparées ici, mais leur visibilité publique dépendra de l'activation officielle de la marque et de leur publication.</div></section>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+<section class="panel"><h2>Ajouter un produit</h2>
+<form id="productForm">
+<div class="grid">
+<div class="field"><label for="name">Nom du produit *</label><input id="name" maxlength="140" required placeholder="Ex. Sac à main élégant"></div>
+<div class="field"><label for="category">Catégorie *</label><select id="category" required><option value="">Chargement des catégories…</option></select></div>
+<div class="field"><label for="price">Prix (FCFA) *</label><input id="price" type="number" min="1" max="1000000000" step="1" required></div>
+<div class="field"><label for="stock">Stock disponible *</label><input id="stock" type="number" min="0" max="1000000" step="1" value="0" required></div>
+<div class="field"><label for="condition">État</label><select id="condition"><option value="neuf">Neuf</option><option value="occasion">Occasion</option></select></div>
+<div class="field"><label for="photo">Photo principale (JPG, PNG ou WebP, 5 Mo max.)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></div>
+</div>
+<div class="field"><label for="description">Description du produit</label><textarea id="description" maxlength="4000" placeholder="Décris les caractéristiques, tailles, couleurs et informations utiles."></textarea></div>
+<p class="small">Devise enregistrée : FCFA (XOF). Les images sont stockées dans le bucket privé ZAAMARKET et ne sont pas exposées directement.</p>
+<div class="actions"><button id="saveButton" type="submit">Enregistrer le produit</button><button class="secondary" type="reset">Effacer le formulaire</button></div>
+</form></section>
+<section class="panel"><div class="actions" style="justify-content:space-between;align-items:center"><div><h2 style="margin-bottom:3px">Produits enregistrés</h2><p class="hint" style="margin-top:0">Consultation et suivi des fiches créées.</p></div><button class="secondary" id="refreshButton" type="button">Actualiser</button></div><div id="productList" class="list"><div class="empty">Chargement…</div></div></section>
+</main>
+<script type="module">
+import { supabase } from "./supabase.js";
+const $=id=>document.getElementById(id);
+const message=(text,type="info")=>{const el=$("message");el.textContent=text;el.className="message show "+type};
+const slugify=value=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,100);
+const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let founderId=null,brandId=null;
+async function authorize(){
+ const {data:{user},error}=await supabase.auth.getUser();
+ if(error||!user){location.replace("./connexion.html");return false}
+ const {data:profile,error:pe}=await supabase.from("profils").select("role").eq("id",user.id).single();
+ if(pe||profile?.role!=="fondateur"){await supabase.auth.signOut();location.replace("./connexion.html");return false}
+ founderId=user.id;
+ const {data:brands,error:be}=await supabase.from("marques").select("id,nom,statut").ilike("nom","ZAAMARKET");
+ if(be||!brands?.length){message("La marque ZAAMARKET est introuvable. Aucune modification n'a été effectuée.","error");return false}
+ if(brands.length!==1){message("Plusieurs marques ZAAMARKET ont été trouvées. Intervention requise avant toute création.","error");return false}
+ brandId=brands[0].id;
+ if(brands[0].statut!=="active")message("Mode préparation : les produits seront enregistrés en brouillon jusqu'à l'activation officielle de ZAAMARKET.","info");
+ return true;
+}
+async function loadCategories(){
+ const {data,error}=await supabase.from("za_categories").select("id,nom").eq("active",true).order("ordre");
+ if(error)throw error;
+ $("category").innerHTML='<option value="">Choisir une catégorie</option>'+data.map(c=>'<option value="'+escapeHtml(c.id)+'">'+escapeHtml(c.nom)+'</option>').join("");
+}
+async function loadProducts(){
+ $("productList").innerHTML='<div class="empty">Chargement du catalogue…</div>';
+ const {data,error}=await supabase.from("za_products").select("id,nom,prix,devise,stock_disponible,statut,created_at,za_categories(nom)").eq("brand_id",brandId).order("created_at",{ascending:false}).limit(100);
+ if(error)throw error;
+ if(!data?.length){$("productList").innerHTML='<div class="empty">Aucun produit enregistré pour le moment.</div>';return}
+ $("productList").innerHTML=data.map(p=>'<article class="product"><div><strong>'+escapeHtml(p.nom)+'</strong><p>'+escapeHtml(p.za_categories?.nom||"Catégorie")+' · '+Number(p.prix).toLocaleString("fr-FR")+' FCFA · Stock : '+Number(p.stock_disponible)+'</p><span class="status '+escapeHtml(p.statut)+'">'+escapeHtml(p.statut.replaceAll("_"," "))+'</span></div><div class="small">'+new Date(p.created_at).toLocaleDateString("fr-FR")+'</div></article>').join("");
+}
+$("productForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=$("saveButton");button.disabled=true;button.textContent="Enregistrement…";
+ let createdProduct=null,uploadedPath=null;
+ try{
+  const name=$("name").value.trim(),categoryId=$("category").value,price=Number($("price").value),stock=Number($("stock").value),file=$("photo").files[0];
+  if(name.length<2||!categoryId||!Number.isSafeInteger(price)||price<1||!Number.isSafeInteger(stock)||stock<0)throw new Error("Vérifie le nom, la catégorie, le prix et le stock.");
+  if(file&&(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024))throw new Error("La photo doit être au format JPG, PNG ou WebP et ne pas dépasser 5 Mo.");
+  const baseSlug=slugify(name);if(!baseSlug)throw new Error("Le nom du produit ne permet pas de créer une référence valide.");
+  const {data:existing,error:existingError}=await supabase.from("za_products").select("id").eq("brand_id",brandId).eq("slug",baseSlug).maybeSingle();
+  if(existingError)throw existingError;
+  const slug=existing?baseSlug+"-"+crypto.randomUUID().slice(0,8):baseSlug;
+  const {data,error}=await supabase.from("za_products").insert({brand_id:brandId,category_id:categoryId,created_by:founderId,nom:name,slug,description:$("description").value.trim()||null,prix:price,devise:"XOF",etat:$("condition").value,stock_disponible:stock,statut:"brouillon"}).select("id").single();
+  if(error)throw error;createdProduct=data;
+  if(file){
+   const ext=file.type==="image/jpeg"?"jpg":file.type==="image/png"?"png":"webp";
+   const path="products/"+data.id+"/"+crypto.randomUUID()+"."+ext;
+   const {error:uploadError}=await supabase.storage.from("zaamarket-media").upload(path,file,{contentType:file.type,upsert:false});
+   if(uploadError)throw uploadError;uploadedPath=path;
+   const {error:imageError}=await supabase.from("za_product_images").insert({product_id:data.id,storage_path:path,texte_alternatif:name,ordre:0,created_by:founderId});
+   if(imageError)throw imageError;
+  }
+  $("productForm").reset();message("Produit enregistré en brouillon. Il n'est pas encore visible publiquement.","success");await loadProducts();
+ }catch(error){
+  console.error("ZAAMARKET catalogue:",error);
+  if(createdProduct?.id){
+   await supabase.from("za_products").delete().eq("id",createdProduct.id).eq("created_by",founderId);
+  }
+  message(error?.message||"Impossible d'enregistrer le produit. Vérifie tes autorisations et réessaie.","error");
+ }finally{button.disabled=false;button.textContent="Enregistrer le produit"}
+});
+$("refreshButton").addEventListener("click",async()=>{const b=$("refreshButton");b.disabled=true;b.textContent="Actualisation…";try{await loadProducts();message("Catalogue actualisé.","success")}catch(e){message(e.message||"Erreur de chargement.","error")}finally{b.disabled=false;b.textContent="Actualiser"}});
+try{if(await authorize()){await loadCategories();await loadProducts()}}catch(e){console.error(e);message(e.message||"Initialisation impossible.","error")}
+</script>
+</body></html>
