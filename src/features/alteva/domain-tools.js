@@ -11,7 +11,7 @@ const domains=[
  {key:"transformation_numerique",name:"Transformation numérique",desc:"Cartographie de processus : documente l'existant, conçoit le parcours cible et suit les étapes de transformation."},
  {key:"recherche_innovation",name:"Recherche & innovation",desc:"Carnet d'expérimentation : formalise hypothèse, méthode, observations, résultats et décision."}
 ];
-let user=null,active=domains[0].key,records=[],mobileScreens=[],editingRecordId=null;
+let user=null,initializedUserId=null,active=domains[0].key,records=[],mobileScreens=[],editingRecordId=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function msg(text,error=false){const box=$("#tool-message");if(!box)return;box.textContent=text;box.className="feedback"+(error?" error":"");}
 function button(label,fn,kind=""){const b=document.createElement("button");b.className="btn "+kind;b.type="button";b.textContent=label;b.addEventListener("click",fn);return b;}
@@ -91,8 +91,16 @@ function download(name,content,type){const blob=new Blob([content],{type}),url=U
 $("#refresh").addEventListener("click",()=>loadRecords().catch(e=>msg(e.message,true)));
 async function enterTools(authUser){
  diag("Contrôle de session",authUser?"utilisateur présent":"aucun utilisateur");
- if(!authUser){$("#auth").classList.remove("hide");$("#app").classList.add("hide");return;}
- user=authUser;$("#auth").classList.add("hide");$("#app").classList.remove("hide");
+ if(!authUser){initializedUserId=null;user=null;$("#auth").classList.remove("hide");$("#app").classList.add("hide");return;}
+ // Supabase peut réémettre SIGNED_IN (par exemple lors d'un retour sur l'onglet).
+ // Ne pas reconstruire l'interface si le même compte est déjà initialisé :
+ // cela effacerait les modifications encore présentes dans l'éditeur.
+ if(initializedUserId===authUser.id && !$("#app").classList.contains("hide")){
+   user=authUser;
+   diag("Session déjà initialisée","interface conservée");
+   return;
+ }
+ user=authUser;initializedUserId=authUser.id;$("#auth").classList.add("hide");$("#app").classList.remove("hide");
  const wanted=new URLSearchParams(location.search).get("outil");
  selectDomain(domains.some(d=>d.key===wanted)?wanted:domains[0].key);
 }
@@ -112,6 +120,6 @@ try {
 supabase.auth.onAuthStateChange((event,session)=>{
  diag("Événement Supabase",event+"; "+(session?.user?"session présente":"session absente"));
  if(session?.user){Promise.resolve().then(()=>enterTools(session.user));}
- else{user=null;$("#app").classList.add("hide");$("#auth").classList.remove("hide");}
+ else{initializedUserId=null;user=null;$("#app").classList.add("hide");$("#auth").classList.remove("hide");}
 });
 
