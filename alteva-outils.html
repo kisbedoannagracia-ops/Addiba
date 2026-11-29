@@ -16,7 +16,7 @@
   const lines = [];
   const render = () => {
     const out = document.getElementById("alteva-diagnostic-output");
-    if (out) out.textContent = lines.join("\\n");
+    if (out) out.textContent = lines.join("\n");
   };
   window.__altevaDiagnostic = (label, detail = "") => {
     const stamp = new Date().toLocaleTimeString("fr-FR");
