@@ -28,6 +28,7 @@ const labels = {
   acceptee:"Acceptée", en_cours:"En cours", terminee:"Terminée",
   refusee:"Refusée", annulee:"Annulée"
 };
+const serviceLabels={transport_personnes:"Transport de personnes",location_vehicule:"Location de véhicules",livraison_colis:"Livraison & distribution",transport_marchandises:"Transport de marchandises",logistique:"Logistique & entreposage",mobilite_intelligente:"Mobilité intelligente",partenariat:"Partenariat transporteur"};
 function render(rows) {
   const host = $("#client-requests");
   if (!host) return;
@@ -52,7 +53,7 @@ function render(rows) {
     status.textContent = labels[item.status] || item.status || "Non précisé";
     top.append(ref, status);
     const title = document.createElement("h3");
-    title.textContent = (item.service_type || "Demande").replaceAll("_", " ");
+    title.textContent = serviceLabels[item.service_type] || (item.service_type || "Demande").replaceAll("_", " ");
     const route = document.createElement("p");
     route.textContent = [item.origin, item.destination].filter(Boolean).join(" → ") || "Parcours non précisé";
     const desc = document.createElement("p");
