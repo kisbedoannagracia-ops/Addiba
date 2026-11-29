@@ -86,5 +86,5 @@ async function enterTools(authUser){
 const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
 if(sessionError){console.error("ALTEVA auth session:",sessionError);$("#auth").classList.remove("hide");}
 else await enterTools(sessionData.session?.user||null);
-supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user)enterTools(session.user);else{user=null;$("#app").classList.add("hide");$("#auth").classList.remove("hide");}});
+supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user){Promise.resolve().then(()=>enterTools(session.user));}else{user=null;$("#app").classList.add("hide");$("#auth").classList.remove("hide");}});
 
