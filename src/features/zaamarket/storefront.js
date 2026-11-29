@@ -12,7 +12,7 @@ const readCart = () => {
   } catch { return []; }
 };
 const saveCart = (cart) => localStorage.setItem(CART_KEY,JSON.stringify(cart));
-let cart=readCart(), products=[], user=null, brandActive=false;
+let cart=readCart(), products=[], user=null, brandActive=false, brandId=null;
 
 function notice(text,type="info"){
  const box=$("notice");box.textContent=text;box.className="notice show "+type;
@@ -36,14 +36,15 @@ function renderCart(){
 async function loadProducts(){
  if(!cart.length){products=[];renderCart();return;}
  const ids=cart.map(x=>x.id);
- const {data,error}=await supabase.from("za_products").select("id,nom,prix,devise,stock_disponible,statut").in("id",ids);
+ const {data,error}=await supabase.from("za_products").select("id,brand_id,nom,prix,devise,stock_disponible,statut").in("id",ids);
  if(error)throw error;
- products=(data||[]).filter(p=>p.statut==="publie");
+ products=(data||[]).filter(p=>p.statut==="publie"&&Number(p.brand_id)===Number(brandId));
  renderCart();
 }
 async function loadBrand(){
  const {data,error}=await supabase.from("marques").select("id,nom,statut").ilike("nom","ZAAMARKET").maybeSingle();
  if(error)throw error;
+ brandId=data?.id??null;
  brandActive=!!data&&String(data.statut).toLowerCase()==="active";
  if(!brandActive)notice("Pré-lancement : ZAAMARKET n’est pas encore activée. Les commandes ne peuvent pas être passées pour le moment.","info");
 }
@@ -51,7 +52,9 @@ async function loadUser(){
  const {data,error}=await supabase.auth.getUser();
  if(error)throw error;
  user=data.user||null;
- $("auth-status").textContent=user?"Connecté : "+(user.email||"compte client"):"Connecte-toi ou crée ton compte client pour continuer.";
+ const authText=user?"Connecté : "+(user.email||"compte client"):"Connecte-toi ou crée ton compte client pour continuer.";
+ $("auth-status").textContent=authText;
+ $("checkout-auth-status").textContent=authText;
  $("account-panel").classList.toggle("hidden",!!user);
  $("checkout-panel").classList.toggle("hidden",!user);
  renderCart();
