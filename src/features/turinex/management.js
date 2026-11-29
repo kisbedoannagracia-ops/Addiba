@@ -2,6 +2,7 @@ import { supabase } from "../../../supabase.js";
 const $=s=>document.querySelector(s);
 const root=$("#requests");
 const statuses=[["nouvelle","Nouvelle"],["en_examen","En examen"],["besoin_precision","Précisions requises"],["acceptee","Acceptée"],["en_cours","En cours"],["terminee","Terminée"],["refusee","Refusée"]];
+const serviceLabels={transport_personnes:"Transport de personnes",location_vehicule:"Location de véhicules",livraison_colis:"Livraison & distribution",transport_marchandises:"Transport de marchandises",logistique:"Logistique & entreposage",mobilite_intelligente:"Mobilité intelligente",partenariat:"Partenariat transporteur"};
 let rows=[];
 function say(text,error=false){const n=$("#notice");n.textContent=text;n.classList.toggle("error",error)}
 function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
@@ -16,7 +17,7 @@ function render(){
   details.append(el("h3",item.reference+" · "+item.full_name));
   details.append(el("p",item.email+" · "+(item.phone||"Téléphone non fourni")));
   if(item.organization)details.append(el("p","Organisation : "+item.organization));
-  details.append(el("p",[item.country,item.city,item.service_type,item.request_type].filter(Boolean).join(" · ")));
+  details.append(el("p",[item.country,item.city,serviceLabels[item.service_type]||item.service_type,item.request_type].filter(Boolean).join(" · ")));
   details.append(el("p","Trajet / parcours : "+[item.origin,item.destination].filter(Boolean).join(" → ")));
   if(item.requested_date)details.append(el("p","Date souhaitée : "+item.requested_date));
   if(item.passengers)details.append(el("p","Passagers : "+item.passengers));
