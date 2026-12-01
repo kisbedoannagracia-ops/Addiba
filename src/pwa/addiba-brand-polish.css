@@ -333,3 +333,28 @@ body.addiba-brand-turinex header nav a:is(:hover,:focus,:focus-visible,:active) 
   text-decoration:none!important;
   transition:color .16s ease!important;
 }
+
+/* SURVOL CORRECT DEMANDE — ZAAMARKET, ALTEVA et TURINEX.
+   Le fond du lien devient vert ; le texte reste blanc. Aucun cadre. */
+body.addiba-brand-zaamarket header nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-alteva header nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-turinex header nav a:is(:hover,:focus,:focus-visible,:active),
+body.zaamarket-page header nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-zaamarket #mainNav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-alteva #mainNav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-turinex #mainNav a:is(:hover,:focus,:focus-visible,:active),
+body.zaamarket-page #mainNav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-zaamarket nav.addiba-global-nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-alteva nav.addiba-global-nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-turinex nav.addiba-global-nav a:is(:hover,:focus,:focus-visible,:active) {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#20bd83!important;
+  border:0!important;
+  border-color:transparent!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+  transition:background-color .16s ease!important;
+}
