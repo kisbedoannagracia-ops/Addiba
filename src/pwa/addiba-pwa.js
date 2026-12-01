@@ -59,13 +59,13 @@
     const floatingStyle = {
       position: "fixed", right: "14px", bottom: "14px", left: "auto", top: "auto",
       "z-index": "10020", display: "inline-flex", "align-items": "center",
-      "justify-content": "center", width: "min(200px, calc(100vw - 28px))",
-      "min-width": "184px", height: "58px", "min-height": "58px",
-      padding: "0 16px", "box-sizing": "border-box", "border-radius": "14px",
-      border: "1px solid rgba(16,31,60,.12)", background: "#20bd83",
-      color: "#101f3c", "font-size": "15px", "font-weight": "800",
-      "line-height": "1.2", "white-space": "nowrap",
-      "box-shadow": "0 8px 24px rgba(16,31,60,.28)"
+      "justify-content": "center", width: "auto", "min-width": "0",
+      height: "38px", "min-height": "38px", maxWidth: "calc(100vw - 24px)",
+      padding: "0 12px", "box-sizing": "border-box", "border-radius": "999px",
+      border: "1px solid rgba(16,31,60,.10)", background: "#20bd83",
+      color: "#101f3c", "font-size": "12px", "font-weight": "800",
+      "line-height": "1.1", "white-space": "nowrap",
+      "box-shadow": "0 4px 12px rgba(16,31,60,.18)"
     };
     Object.entries(floatingStyle).forEach(([property, value]) =>
       button.style.setProperty(property, value, "important")
