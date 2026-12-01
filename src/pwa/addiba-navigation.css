@@ -411,13 +411,8 @@
 }
 
 
-/* Règle maîtresse commune : le survol de TOUS les menus partagés ADDIBA reste vert. */
-body header.addiba-global-header nav.addiba-global-nav a:hover,
-body header.addiba-global-header nav.addiba-global-nav a:focus-visible,
-body header.addiba-global-header nav.addiba-global-nav a:active,
-body header.addiba-global-header nav.addiba-global-nav a[aria-current="page"],
-body header.addiba-global-header nav.addiba-global-nav a.is-current {
+/* Survol du menu partagé : seule la couleur du texte change. */
+body header.addiba-global-header nav.addiba-global-nav a:hover:not([href="inscription.html"]) {
   color:#20bd83!important;
   -webkit-text-fill-color:#20bd83!important;
-  background-color:rgba(32,189,131,.12)!important;
 }
