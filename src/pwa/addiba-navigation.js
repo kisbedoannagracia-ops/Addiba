@@ -49,7 +49,7 @@
 
   function loadStyle(path) {
     const versions = {
-      "addiba-navigation.css": "20261201-home-main-navigation-16",
+      "addiba-navigation.css": "20261201-home-main-navigation-17",
       "addiba-mobile.css": "20261201-install-size-fix-4",
       "addiba-brand-polish.css": "20261201-menu-translucent-green-4",
       "zaamarket-addiba-theme.css": "20261201-nav-1"
@@ -63,7 +63,7 @@
       }
       // La feuille de finition est replacée en dernier pour que le survol demandé
       // prime sur les anciens styles propres à chaque marque.
-      if (path === "addiba-brand-polish.css") document.head.append(existing);
+      if (path === "addiba-brand-polish.css" || path === "addiba-navigation.css") document.head.append(existing);
       return;
     }
     const link = document.createElement("link");
@@ -87,6 +87,8 @@
     loadStyle("addiba-navigation.css");
     loadStyle("addiba-mobile.css");
     loadStyle("addiba-brand-polish.css");
+    // La feuille de navigation doit être la dernière afin de neutraliser les anciens styles de l’accueil.
+    loadStyle("addiba-navigation.css");
 
     const header = document.querySelector("body > header, body > .site-header");
     if (!header) return;
