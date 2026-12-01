@@ -317,3 +317,19 @@ body.addiba-brand-turinex header.addiba-global-header nav.addiba-global-nav a,
 body.addiba-brand-group header.addiba-global-header nav.addiba-global-nav a{
  background:transparent!important;border:0!important;box-shadow:none!important;
 }
+
+
+/* SURVOL MENU VERT — effet visible directement sur les liens des trois marques.
+   Aucun fond, encadrement ou surlignage orange : seul le libellé du lien devient vert. */
+body.addiba-brand-zaamarket header nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-alteva header nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-turinex header nav a:is(:hover,:focus,:focus-visible,:active) {
+  color:#20bd83!important;
+  -webkit-text-fill-color:#20bd83!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+  transition:color .16s ease!important;
+}
