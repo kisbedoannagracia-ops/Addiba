@@ -559,3 +559,18 @@ body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a[aria
   color:#20bd83!important;-webkit-text-fill-color:#20bd83!important;
   background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important;
 }
+
+
+/* SURVOL VERT ZAAMARKET — texte vert au survol, au focus et à l'appui, sans fond. */
+body.zaamarket-page header.addiba-global-header nav.addiba-global-nav a:is(:hover,:focus,:focus-visible,:active),
+body.addiba-brand-zaamarket header.addiba-global-header nav.addiba-global-nav a:is(:hover,:focus,:focus-visible,:active),
+body.zaamarket-page header.zaamarket-site-header nav.main-nav a:is(:hover,:focus,:focus-visible,:active),
+body.zaamarket-page header nav.main-nav a:is(:hover,:focus,:focus-visible,:active),
+body.zaamarket-page #mainNav a:is(:hover,:focus,:focus-visible,:active){
+  color:#20bd83!important;
+  -webkit-text-fill-color:#20bd83!important;
+  background:transparent!important;
+  border:0!important;
+  outline:none!important;
+  box-shadow:none!important;
+}
