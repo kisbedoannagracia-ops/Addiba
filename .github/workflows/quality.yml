@@ -1,0 +1,29 @@
+name: ADDIBA quality checks
+# Contrôles statiques sans accès aux secrets ni à la base de production.
+# Le garde-fou SQL ignore les littéraux avant de détecter les commandes mutantes.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier les références HTML locales
+        run: node scripts/audit-static.mjs
+      - name: Vérifier que le script SQL d'audit reste strictement en lecture seule
+        run: node scripts/audit-supabase-sql.mjs
+      - name: Vérifier la syntaxe JavaScript
+        run: node scripts/check-js-syntax.mjs
