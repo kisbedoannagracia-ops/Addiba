@@ -597,3 +597,36 @@ body.addiba-brand-group header nav.addiba-global-nav a:is(:hover,:focus,:focus-v
   outline:none!important;
   box-shadow:none!important;
 }
+
+
+/* REGLE UNIQUE DE SURVOL — ZAAMARKET, ALTEVA et TURINEX.
+   Le texte passe au vert ADDIBA, sans fond orange/bleu, sans encadrement. */
+body.addiba-brand-zaamarket header nav a:not(.nav-register):hover,
+body.addiba-brand-zaamarket header nav a:not(.nav-register):focus,
+body.addiba-brand-zaamarket header nav a:not(.nav-register):focus-visible,
+body.addiba-brand-zaamarket header nav a:not(.nav-register):active,
+body.addiba-brand-alteva header nav a:not(.nav-register):hover,
+body.addiba-brand-alteva header nav a:not(.nav-register):focus,
+body.addiba-brand-alteva header nav a:not(.nav-register):focus-visible,
+body.addiba-brand-alteva header nav a:not(.nav-register):active,
+body.addiba-brand-turinex header nav a:not(.nav-register):hover,
+body.addiba-brand-turinex header nav a:not(.nav-register):focus,
+body.addiba-brand-turinex header nav a:not(.nav-register):focus-visible,
+body.addiba-brand-turinex header nav a:not(.nav-register):active,
+body.addiba-brand-zaamarket header .main-nav a:hover,
+body.addiba-brand-zaamarket header .main-nav a:focus-visible,
+body.addiba-brand-alteva header .main-nav a:hover,
+body.addiba-brand-alteva header .main-nav a:focus-visible,
+body.addiba-brand-turinex header .main-nav a:hover,
+body.addiba-brand-turinex header .main-nav a:focus-visible,
+body.addiba-brand-zaamarket #mainNav a:hover,
+body.addiba-brand-alteva #mainNav a:hover,
+body.addiba-brand-turinex #mainNav a:hover{
+  color:#20bd83!important;
+  -webkit-text-fill-color:#20bd83!important;
+  background:transparent!important;
+  border-color:transparent!important;
+  outline:0!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+}
