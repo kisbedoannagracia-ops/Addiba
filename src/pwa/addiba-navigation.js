@@ -177,6 +177,7 @@
 
     const close = (restoreFocus = false) => {
       nav.classList.remove("is-open", "open");
+      header.classList.remove("menu-open");
       nav.setAttribute("aria-hidden", String(window.innerWidth <= 1100));
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Ouvrir le menu");
@@ -197,6 +198,7 @@
         const opening = toggle.getAttribute("aria-expanded") !== "true";
         if (opening) {
           nav.classList.add("is-open", "open");
+          header.classList.add("menu-open");
           nav.style.setProperty("display", "flex", "important");
           nav.style.setProperty("visibility", "visible", "important");
           nav.style.setProperty("opacity", "1", "important");
