@@ -473,3 +473,30 @@ body.zaamarket-page .addiba-install {
   white-space: nowrap !important;
   box-shadow: 0 2px 7px rgba(16,31,60,.16) !important;
 }
+
+
+/* CORRECTION FINALE — réduire uniquement le bouton Installer ADDIBA.
+   Position conservée : flottant en bas à droite sur toutes les pages. */
+.addiba-install,
+.zaamarket-install-button,
+body.zaamarket-page .addiba-install.addiba-install-in-header {
+  position: fixed !important;
+  inset: auto 10px calc(10px + var(--addiba-safe-bottom, 0px)) auto !important;
+  z-index: 10020 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 20px) !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  font: 800 11px/1 Inter, system-ui, sans-serif !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 7px rgba(16,31,60,.16) !important;
+  transform: none !important;
+}
