@@ -134,6 +134,22 @@ body.zaamarket-page .zaamarket-install-button{
 }
 
 
+
+
+/* Taille compacte commune : le bouton reste lisible sans masquer le pied de page. */
+.addiba-install,
+.zaamarket-install-button {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 24px) !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  line-height: 1.1 !important;
+  box-shadow: 0 4px 12px rgba(16,31,60,.18) !important;
+}
 /* Bouton Installer ADDIBA : finition plus équilibrée, position conservée en bas à droite. */
 .addiba-install,
 .zaamarket-install-button {
