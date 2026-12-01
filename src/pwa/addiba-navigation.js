@@ -50,7 +50,7 @@
 
   function loadStyle(path) {
     const versions = {
-      "addiba-navigation.css": "20261201-home-main-navigation-18",
+      "addiba-navigation.css": "20261202-home-original-menu-1",
       "addiba-mobile.css": "20261201-install-size-fix-4",
       "addiba-brand-polish.css": "20261201-menu-translucent-green-4",
       "zaamarket-addiba-theme.css": "20261201-nav-1"
@@ -134,12 +134,16 @@
 
     // Toutes les pages publiques partagent une navigation cohérente et des liens vérifiés.
     const links = brand ? BRAND[brand] : GLOBAL;
-    nav.replaceChildren(...links.map(([label, href]) => {
-      const link = document.createElement("a");
-      link.href = href;
-      link.textContent = label;
-      return link;
-    }));
+    // Sur l'accueil ADDIBA, conserver exactement les liens déjà présents dans index.html.
+    // Les pages de marque continuent d'utiliser leur navigation dédiée.
+    if (brand !== null) {
+      nav.replaceChildren(...links.map(([label, href]) => {
+        const link = document.createElement("a");
+        link.href = href;
+        link.textContent = label;
+        return link;
+      }));
+    }
     nav.querySelectorAll("a[href]").forEach(link => {
       const target = new URL(link.getAttribute("href"), location.href);
       const samePath = target.pathname.replace(/\/$/, "") === location.pathname.replace(/\/$/, "");
