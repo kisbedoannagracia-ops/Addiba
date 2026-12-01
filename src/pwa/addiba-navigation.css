@@ -749,3 +749,10 @@ body.addiba-brand-turinex #mainNav a:hover{
     margin-top: 4px !important;
   }
 }
+
+
+/* ADDIBA mobile: libérer de la place au menu et éviter le chevauchement du bouton flottant. */
+body.addiba-menu-open .addiba-install,
+body.addiba-menu-open .zaamarket-install-button {
+  display: none !important;
+}
