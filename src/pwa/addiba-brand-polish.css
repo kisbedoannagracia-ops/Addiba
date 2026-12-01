@@ -22,3 +22,65 @@ body.zaamarket-page .site-footer a, body.zaamarket-page footer a { color:#20bd83
 /* Survol uniquement : texte vert, jamais de fond ou de cadre. */
 body.zaamarket-page nav.main-nav a:hover,body.zaamarket-page nav.addiba-global-nav a:hover{color:#20bd83!important;-webkit-text-fill-color:#20bd83!important;background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important}
 body.zaamarket-page nav.main-nav a[aria-current="page"],body.zaamarket-page nav.addiba-global-nav a[aria-current="page"],body.zaamarket-page nav.addiba-global-nav a.is-current{color:#edf3fb!important;-webkit-text-fill-color:#edf3fb!important;background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important}
+
+
+/* FIX MENU MOBILE GLOBAL — panneau compact, intégré à l'en-tête, sur toutes les marques. */
+@media (max-width:1100px){
+  body header.addiba-global-header,
+  body header.zaamarket-site-header,
+  body header.zaamarket-site-header.menu-open{
+    position:sticky!important;top:0!important;inset:auto!important;
+    display:block!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;margin:0!important;
+    padding:8px 0!important;overflow:visible!important;
+  }
+  body header.addiba-global-header nav.addiba-global-nav,
+  body header.addiba-global-header nav.addiba-global-nav.is-open,
+  body header.addiba-global-header nav.addiba-global-nav.open{
+    position:static!important;inset:auto!important;flex:0 0 100%!important;
+    display:none!important;flex-flow:column nowrap!important;
+    align-items:stretch!important;justify-content:flex-start!important;
+    gap:0!important;row-gap:0!important;width:100%!important;
+    height:auto!important;min-height:0!important;max-height:58vh!important;
+    margin:8px 0 0!important;padding:6px 0!important;overflow-y:auto!important;
+    background:transparent!important;border:0!important;
+    border-top:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important;
+  }
+  body header.addiba-global-header nav.addiba-global-nav.is-open,
+  body header.addiba-global-header nav.addiba-global-nav.open{
+    display:flex!important;
+  }
+  body header.addiba-global-header nav.addiba-global-nav a:not([href="inscription.html"]),
+  body header.addiba-global-header nav.addiba-global-nav a:not([href="inscription.html"]):is(:focus,:focus-visible,:active),
+  body header.zaamarket-site-header nav.main-nav a{
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;
+    flex:0 0 auto!important;width:100%!important;min-height:42px!important;height:auto!important;
+    margin:0!important;padding:7px 12px!important;border:0!important;border-radius:0!important;
+    background:transparent!important;color:#edf3fb!important;-webkit-text-fill-color:#edf3fb!important;
+    font-size:15px!important;line-height:1.2!important;text-align:left!important;
+    box-shadow:none!important;outline:none!important;
+  }
+  body header.zaamarket-site-header nav.main-nav{
+    position:static!important;inset:auto!important;display:none!important;
+    flex:0 0 100%!important;flex-flow:column nowrap!important;align-items:stretch!important;
+    justify-content:flex-start!important;gap:0!important;width:100%!important;
+    height:auto!important;min-height:0!important;max-height:58vh!important;
+    margin:8px 0 0!important;padding:6px 0!important;overflow-y:auto!important;
+    background:transparent!important;border-top:1px solid rgba(255,255,255,.16)!important;
+    box-shadow:none!important;
+  }
+  body header.zaamarket-site-header.menu-open nav.main-nav,
+  body header.zaamarket-site-header nav.main-nav.is-open{display:flex!important}
+}
+body header.addiba-global-header nav.addiba-global-nav a:hover:not([href="inscription.html"]),
+body header.zaamarket-site-header nav.main-nav a:hover{
+  color:#20bd83!important;-webkit-text-fill-color:#20bd83!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  outline:none!important;box-shadow:none!important;
+}
+body header.addiba-global-header nav.addiba-global-nav a.is-current,
+body header.addiba-global-header nav.addiba-global-nav a[aria-current="page"],
+body header.zaamarket-site-header nav.main-nav a[aria-current="page"]{
+  color:#edf3fb!important;-webkit-text-fill-color:#edf3fb!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
