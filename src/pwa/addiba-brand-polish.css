@@ -11,11 +11,7 @@ body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a {
   color:#edf3fb!important; background:transparent!important; border:0!important;
   border-radius:0!important; outline:0!important; box-shadow:none!important;
 }
-body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:hover,
-body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:focus,
-body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:focus-visible,
-body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a.is-current,
-body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a[aria-current="page"] {
+body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:hover {
   color:#20bd83!important; -webkit-text-fill-color:#20bd83!important;
   background:transparent!important; border:0!important; outline:0!important; box-shadow:none!important;
 }
