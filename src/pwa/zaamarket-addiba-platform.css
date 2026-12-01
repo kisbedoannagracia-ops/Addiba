@@ -547,3 +547,15 @@ body.addiba-brand-zaamarket > header.addiba-global-header nav.addiba-global-nav 
   font-size:15px!important;line-height:1.25!important;white-space:normal!important;
  }
 }
+
+
+/* Priorité sur les anciens sélecteurs ZAAMARKET : aucun fond au survol ou actif. */
+body.addiba-brand-zaamarket > header.addiba-global-header .addiba-header-inner > nav.addiba-global-nav a:hover,
+body.addiba-brand-zaamarket > header.addiba-global-header .addiba-header-inner > nav.addiba-global-nav a:focus-visible,
+body.addiba-brand-zaamarket > header.addiba-global-header .addiba-header-inner > nav.addiba-global-nav a[aria-current="page"],
+body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a:hover,
+body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a:focus-visible,
+body.zaamarket-page > header.zaamarket-site-header.menu-open nav.main-nav a[aria-current="page"]{
+  color:#20bd83!important;-webkit-text-fill-color:#20bd83!important;
+  background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important;
+}
