@@ -358,3 +358,57 @@ body.addiba-brand-turinex nav.addiba-global-nav a:is(:hover,:focus,:focus-visibl
   text-decoration:none!important;
   transition:background-color .16s ease!important;
 }
+
+/* MENU TACTILE ET SURVOL — les trois marques, toutes leurs pages.
+   Liens au repos : texte blanc. Au survol ou pendant l'appui tactile :
+   fond vert, texte blanc, sans bordure ni encadrement. */
+body.addiba-brand-zaamarket header nav a,
+body.addiba-brand-alteva header nav a,
+body.addiba-brand-turinex header nav a,
+body.zaamarket-page header nav a {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body.addiba-brand-zaamarket header nav a[aria-current="page"],
+body.addiba-brand-alteva header nav a[aria-current="page"],
+body.addiba-brand-turinex header nav a[aria-current="page"],
+body.zaamarket-page header nav a[aria-current="page"] {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:transparent!important;
+}
+body.addiba-brand-zaamarket header nav a:hover,
+body.addiba-brand-zaamarket header nav a:active,
+body.addiba-brand-zaamarket header nav a:focus-visible,
+body.addiba-brand-alteva header nav a:hover,
+body.addiba-brand-alteva header nav a:active,
+body.addiba-brand-alteva header nav a:focus-visible,
+body.addiba-brand-turinex header nav a:hover,
+body.addiba-brand-turinex header nav a:active,
+body.addiba-brand-turinex header nav a:focus-visible,
+body.zaamarket-page header nav a:hover,
+body.zaamarket-page header nav a:active,
+body.zaamarket-page header nav a:focus-visible {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#20bd83!important;
+  border:0!important;
+  border-color:transparent!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+@media (hover:none), (pointer:coarse) {
+  body.addiba-brand-zaamarket header nav a:active,
+  body.addiba-brand-alteva header nav a:active,
+  body.addiba-brand-turinex header nav a:active,
+  body.zaamarket-page header nav a:active {
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    background:#20bd83!important;
+  }
+}
