@@ -50,7 +50,7 @@
 
   function loadStyle(path) {
     const versions = {
-      "addiba-navigation.css": "20261202-home-original-menu-1",
+      "addiba-navigation.css": "20261202-home-menu-fit-2",
       "addiba-mobile.css": "20261201-install-size-fix-4",
       "addiba-brand-polish.css": "20261201-menu-translucent-green-4",
       "zaamarket-addiba-theme.css": "20261201-nav-1"
@@ -188,6 +188,7 @@
     const close = (restoreFocus = false) => {
       nav.classList.remove("is-open", "open");
       header.classList.remove("menu-open");
+      document.body.classList.remove("addiba-menu-open");
       nav.setAttribute("aria-hidden", String(window.innerWidth <= 1100));
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Ouvrir le menu");
@@ -209,12 +210,13 @@
         if (opening) {
           nav.classList.add("is-open", "open");
           header.classList.add("menu-open");
+          document.body.classList.add("addiba-menu-open");
           nav.style.setProperty("display", "flex", "important");
           nav.style.setProperty("visibility", "visible", "important");
           nav.style.setProperty("opacity", "1", "important");
           nav.style.setProperty("pointer-events", "auto", "important");
           if (brand === null) {
-            nav.style.setProperty("max-height", "calc(100dvh - 230px)", "important");
+            nav.style.setProperty("max-height", "calc(100dvh - 105px)", "important");
             nav.style.setProperty("overflow-y", "auto", "important");
             nav.style.setProperty("overscroll-behavior", "contain", "important");
             nav.style.setProperty("-webkit-overflow-scrolling", "touch", "important");
