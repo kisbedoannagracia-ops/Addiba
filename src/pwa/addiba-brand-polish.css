@@ -18,3 +18,7 @@ body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:hover 
 body.zaamarket-page > header.addiba-global-header .addiba-global-toggle { color:#fff!important; }
 body.zaamarket-page .site-footer, body.zaamarket-page footer { background:#101f3c!important; color:#fff!important; }
 body.zaamarket-page .site-footer a, body.zaamarket-page footer a { color:#20bd83!important; }
+
+/* Survol uniquement : texte vert, jamais de fond ou de cadre. */
+body.zaamarket-page nav.main-nav a:hover,body.zaamarket-page nav.addiba-global-nav a:hover{color:#20bd83!important;-webkit-text-fill-color:#20bd83!important;background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important}
+body.zaamarket-page nav.main-nav a[aria-current="page"],body.zaamarket-page nav.addiba-global-nav a[aria-current="page"],body.zaamarket-page nav.addiba-global-nav a.is-current{color:#edf3fb!important;-webkit-text-fill-color:#edf3fb!important;background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important}

@@ -45,7 +45,7 @@
    header.classList.toggle("menu-open",open);nav.classList.toggle("is-open",open);
    toggle.setAttribute("aria-expanded",String(open));
    toggle.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");
-   document.body.style.overflow=open?"hidden":"";
+   document.body.style.overflow="";
   };
   toggle.addEventListener("click",()=>setOpen(toggle.getAttribute("aria-expanded")!=="true"));
   nav.addEventListener("click",event=>{if(event.target.closest("a"))setOpen(false)});
