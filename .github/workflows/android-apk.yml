@@ -1,0 +1,61 @@
+name: ADDIBA Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "capacitor.config.ts"
+      - "scripts/build-mobile.mjs"
+      - "src/**"
+      - "*.html"
+      - "*.css"
+      - "*.js"
+      - ".github/workflows/android-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  android-debug:
+    name: Construire l'APK Android de test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Récupérer ADDIBA
+        uses: actions/checkout@v4
+      - name: Installer Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Installer Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Installer les dépendances
+        run: npm install --no-audit --no-fund
+      - name: Préparer les fichiers web
+        run: npm run build:mobile
+      - name: Générer le projet Android
+        run: npx cap add android
+      - name: Synchroniser Capacitor
+        run: npx cap sync android
+      - name: Installer Android SDK 36
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+      - name: Construire l'APK de test
+        run: |
+          cd android
+          ./gradlew --no-daemon --stacktrace assembleDebug
+      - name: Publier l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ADDIBA-Android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
