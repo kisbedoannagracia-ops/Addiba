@@ -52,7 +52,7 @@
     const versions = {
       "addiba-navigation.css": "20261202-home-menu-fit-2",
       "addiba-mobile.css": "20261201-install-size-fix-4",
-      "addiba-brand-polish.css": "20261201-menu-translucent-green-4",
+      "addiba-brand-polish.css": "20261202-home-menu-fit-2",
       "zaamarket-addiba-theme.css": "20261201-nav-1"
     };
     const versionedHref = "./src/pwa/" + path + (versions[path] ? "?v=" + versions[path] : "");
