@@ -6,7 +6,7 @@
     ["Vision et mission", "mission.html"], ["Nos marques", "nos-marques.html"],
     ["Projets", "projets.html"], ["Domaines", "domaines.html"],
     ["Contact", "contact.html"], ["Espace fondateur", "connexion.html"],
-    ["Espace entreprise", "connexion.html"], ["Inscrire une entreprise", "inscription.html"]
+    ["Espace entreprise", "connexion.html"], ["Inscrire mon entreprise", "inscription.html"]
   ];
 
   const BRAND = {
@@ -49,7 +49,7 @@
 
   function loadStyle(path) {
     const versions = {
-      "addiba-navigation.css": "20261201-home-main-navigation-17",
+      "addiba-navigation.css": "20261201-home-main-navigation-18",
       "addiba-mobile.css": "20261201-install-size-fix-4",
       "addiba-brand-polish.css": "20261201-menu-translucent-green-4",
       "zaamarket-addiba-theme.css": "20261201-nav-1"
@@ -208,6 +208,12 @@
           nav.style.setProperty("visibility", "visible", "important");
           nav.style.setProperty("opacity", "1", "important");
           nav.style.setProperty("pointer-events", "auto", "important");
+          if (brand === null) {
+            nav.style.setProperty("max-height", "calc(100dvh - 230px)", "important");
+            nav.style.setProperty("overflow-y", "auto", "important");
+            nav.style.setProperty("overscroll-behavior", "contain", "important");
+            nav.style.setProperty("-webkit-overflow-scrolling", "touch", "important");
+          }
           toggle.setAttribute("aria-expanded", "true");
           nav.setAttribute("aria-hidden", "false");
           toggle.setAttribute("aria-label", "Fermer le menu");
