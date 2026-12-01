@@ -409,3 +409,15 @@
   .addiba-global-header .addiba-global-toggle{display:none!important}
   .addiba-global-header nav.addiba-global-nav{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 }
+
+
+/* Règle maîtresse commune : le survol de TOUS les menus partagés ADDIBA reste vert. */
+body header.addiba-global-header nav.addiba-global-nav a:hover,
+body header.addiba-global-header nav.addiba-global-nav a:focus-visible,
+body header.addiba-global-header nav.addiba-global-nav a:active,
+body header.addiba-global-header nav.addiba-global-nav a[aria-current="page"],
+body header.addiba-global-header nav.addiba-global-nav a.is-current {
+  color:#20bd83!important;
+  -webkit-text-fill-color:#20bd83!important;
+  background-color:rgba(32,189,131,.12)!important;
+}
