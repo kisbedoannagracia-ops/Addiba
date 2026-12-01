@@ -545,7 +545,7 @@ body .addiba-global-header nav.addiba-global-nav a:not([href="inscription.html"]
 }
 @media(max-width:1100px){
   body .addiba-global-header nav.addiba-global-nav{
-    display:flex!important;
+    display:none!important;
     flex-direction:column!important;
     align-items:stretch!important;
     justify-content:flex-start!important;
