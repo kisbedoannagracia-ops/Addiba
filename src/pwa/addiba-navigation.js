@@ -49,9 +49,9 @@
 
   function loadStyle(path) {
     const versions = {
-      "addiba-navigation.css": "20261201-nav-1",
-      "addiba-mobile.css": "20261201-nav-1",
-      "addiba-brand-polish.css": "20261201-nav-1",
+      "addiba-navigation.css": "20261201-nav-2",
+      "addiba-mobile.css": "20261201-zaamarket-shared-mobile-2",
+      "addiba-brand-polish.css": "20261201-zaamarket-shared-brand-2",
       "zaamarket-addiba-theme.css": "20261201-nav-1"
     };
     const versionedHref = "./src/pwa/" + path + (versions[path] ? "?v=" + versions[path] : "");
@@ -79,12 +79,11 @@
     document.body.classList.toggle("zaamarket-page", brand === "ZAAMARKET");
     document.body.classList.toggle("addiba-brand-alteva", brand === "ALTEVA");
     document.body.classList.toggle("addiba-brand-turinex", brand === "TURINEX");
+    // Charger les mêmes couches de présentation et d'adaptation mobile que les autres marques.
+    // Le CSS commun conserve explicitement Installer ADDIBA fixé en bas à droite.
     loadStyle("addiba-navigation.css");
-    // Préserver les styles existants du bouton flottant Installer ADDIBA.
-    if (brand !== "ZAAMARKET") {
-      loadStyle("addiba-mobile.css");
-      loadStyle("addiba-brand-polish.css");
-    }
+    loadStyle("addiba-mobile.css");
+    loadStyle("addiba-brand-polish.css");
 
     const header = document.querySelector("body > header, body > .site-header");
     if (!header) return;
