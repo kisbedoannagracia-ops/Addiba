@@ -26,7 +26,7 @@ jobs:
           path: source
           persist-credentials: false
       - name: Copier toutes les pages et ressources
-        run: rsync -a --exclude='.git' source/ target/
+        run: rsync -a --exclude='.git' --exclude='.github/workflows/**' source/ target/
       - name: Enregistrer le transfert
         env:
           BRANCH: ${{ github.ref_name }}
