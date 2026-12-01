@@ -1,12 +1,13 @@
 (() => {
   "use strict";
 
+  // Navigation d'origine de l'accueil ADDIBA : conserver les dix liens et leurs destinations.
   const GLOBAL = [
-    ["Accueil", "index.html"], ["À propos", "a-propos.html"],
-    ["Vision et mission", "mission.html"], ["Nos marques", "nos-marques.html"],
-    ["Projets", "projets.html"], ["Domaines", "domaines.html"],
-    ["Contact", "contact.html"], ["Espace fondateur", "connexion.html"],
-    ["Espace entreprise", "connexion.html"], ["Inscrire mon entreprise", "inscription.html"]
+    ["Accueil", "#accueil"], ["À propos", "a-propos.html"],
+    ["Nos marques", "#marques"], ["Tous les domaines", "domaines.html"],
+    ["Notre mission", "mission.html"], ["Projets", "projets.html"],
+    ["Espace fondateur", "#fondateur"], ["Espace entreprise", "connexion.html"],
+    ["Contact", "contact.html"], ["Inscrire mon entreprise", "inscription.html"]
   ];
 
   const BRAND = {
