@@ -574,26 +574,3 @@ body.zaamarket-page #mainNav a:is(:hover,:focus,:focus-visible,:active){
   outline:none!important;
   box-shadow:none!important;
 }
-
-
-/* Priorité finale ZAAMARKET : libellé blanc permanent et survol vert translucide. */
-body.zaamarket-page header nav.main-nav a,
-body.zaamarket-page header.addiba-global-header nav.addiba-global-nav a{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-body.zaamarket-page header nav.main-nav a:is(:hover,:focus,:focus-visible,:active),
-body.zaamarket-page header.addiba-global-header nav.addiba-global-nav a:is(:hover,:focus,:focus-visible,:active){
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-  background:rgba(32,189,131,.28)!important;
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-}
-body.zaamarket-page header nav.main-nav a[aria-current="page"],
-body.zaamarket-page header.addiba-global-header nav.addiba-global-nav a[aria-current="page"]{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-  background:transparent!important;
-}

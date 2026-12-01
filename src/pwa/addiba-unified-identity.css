@@ -21,21 +21,3 @@ body.zaamarket-page footer,body.zaamarket-page .site-footer,body.turinex-page fo
 body.zaamarket-page footer a,body.turinex-page footer a,body.addiba-alteva-layout footer a{color:#20bd83!important}
 body.zaamarket-page input:focus,body.zaamarket-page select:focus,body.zaamarket-page textarea:focus,body.turinex-page input:focus,body.turinex-page select:focus,body.turinex-page textarea:focus{border-color:#20bd83!important;outline-color:#20bd83!important}
 @media(max-width:1050px){body.zaamarket-page header nav,body.turinex-page header nav{background:#101f3c!important}}
-
-
-/* État neutre des liens de navigation : aucun changement de couleur du texte. */
-body.addiba-alteva-layout header.site-header nav[aria-label="Navigation ALTEVA"] a,
-body.turinex-page header.site-header nav[aria-label="Navigation TURINEX"] a{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-  background:transparent!important;
-}
-body.addiba-alteva-layout header.site-header nav[aria-label="Navigation ALTEVA"] a:is(:hover,:focus,:focus-visible,:active),
-body.turinex-page header.site-header nav[aria-label="Navigation TURINEX"] a:is(:hover,:focus,:focus-visible,:active){
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-  background:rgba(32,189,131,.28)!important;
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-}
