@@ -154,6 +154,27 @@ header nav a.nav-register:hover{background:#48dba5;color:#08213a}
 
 /* Réserve un espace sous le pied de page pour que le flottant Installer ADDIBA ne recouvre aucun lien, notamment Contact. */
 body.addiba-home-page footer { padding-bottom: 82px !important; }
+
+/* CORRECTION MOBILE ACCUEIL ADDIBA : supprimer le grand vide du visuel héro */
+@media(max-width:600px){
+  body.addiba-home-page main#contenu-principal{margin:0!important;padding:0!important}
+  body.addiba-home-page #accueil.home-hero{
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:flex-start!important;gap:0!important;
+    min-height:0!important;height:auto!important;
+    padding:34px 6% 42px!important;margin:0!important;
+  }
+  body.addiba-home-page #accueil.home-hero .hero-copy{
+    order:0!important;display:block!important;position:relative!important;
+    width:100%!important;max-width:850px!important;margin:0 auto!important;
+    padding:0!important;transform:none!important;
+  }
+  body.addiba-home-page #accueil.home-hero .hero-visual{
+    display:none!important;width:0!important;height:0!important;
+    min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;
+    border:0!important;overflow:hidden!important;
+  }
+}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
