@@ -12,47 +12,9 @@
 </style>
       <link rel="stylesheet" href="./src/pwa/zaamarket-addiba-platform.css?v=20261201-install-size-4">
 
-  <style>
-  /* Ajustements strictement réservés au menu de la page panier ZAAMARKET. */
-  @media(max-width:1050px){
-    body.zaamarket-cart-page > header.zaamarket-site-header .addiba-header-inner{
-      row-gap:0!important;
-    }
-    body.zaamarket-cart-page > header.zaamarket-site-header.menu-open .addiba-header-inner > nav.addiba-global-nav{
-      margin-top:28px!important;
-      padding-top:20px!important;
-    }
-    body.zaamarket-cart-page > header.zaamarket-site-header.menu-open .addiba-header-inner > nav.addiba-global-nav a:hover,
-    body.zaamarket-cart-page > header.zaamarket-site-header.menu-open .addiba-header-inner > nav.addiba-global-nav a:focus-visible,
-    body.zaamarket-cart-page > header.zaamarket-site-header.menu-open .addiba-header-inner > nav.addiba-global-nav a[aria-current="page"]{
-      background:rgba(32,189,131,.14)!important;
-      color:#20bd83!important;
-      -webkit-text-fill-color:#20bd83!important;
-    }
-    body.zaamarket-cart-page > header.zaamarket-site-header .addiba-global-toggle{
-      position:relative!important;
-      z-index:12005!important;
-      background:#20bd83!important;
-    }
-    body.zaamarket-cart-page > header.zaamarket-site-header .addiba-global-toggle span{
-      display:block!important;
-      width:22px!important;height:2px!important;
-      background:#101f3c!important;
-      transition:transform .18s ease,opacity .18s ease!important;
-    }
-    body.zaamarket-cart-page > header.zaamarket-site-header.menu-open .addiba-global-toggle span:first-child{
-      transform:translateY(7px) rotate(45deg)!important;
-    }
-    body.zaamarket-cart-page > header.zaamarket-site-header.menu-open .addiba-global-toggle span:nth-child(2){
-      opacity:0!important;
-    }
-    body.zaamarket-cart-page > header.zaamarket-site-header.menu-open .addiba-global-toggle span:last-child{
-      transform:translateY(-7px) rotate(-45deg)!important;
-    }
-  }
-  </style>
+
 </head>
-<body class="zaamarket-page zaamarket-cart-page">
+<body class="zaamarket-page">
 <header class="site-header zaamarket-site-header" aria-label="En-tête ZAAMARKET"></header>
 <main class="wrap">
 <h1>Mon panier</h1><p class="lead">Vérifie tes articles et renseigne l'adresse de livraison. Le paiement à la livraison est proposé pendant le pré-lancement contrôlé. Aucun paiement en ligne n'est activé.</p>
@@ -83,7 +45,7 @@
 <script src="./src/pwa/addiba-pwa.js?v=20261201-install-compact-1" defer></script>
 
   
-  <script src="./src/pwa/addiba-navigation.js?v=20261201-cart-menu-fix-1" defer></script>
+  <script src="./src/pwa/addiba-navigation.js?v=20261201-zaamarket-shared-menu-2" defer></script>
 
 <script src="./src/pwa/zaamarket-install.js?v=20261201-install-compact-1" defer></script>
 </body></html>
