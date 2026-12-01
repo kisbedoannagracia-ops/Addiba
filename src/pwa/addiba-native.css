@@ -1,0 +1,14 @@
+/* ADDIBA — ajustements réservés à l'application native Capacitor */
+:root {
+  --addiba-safe-top: env(safe-area-inset-top, 0px);
+  --addiba-safe-right: env(safe-area-inset-right, 0px);
+  --addiba-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --addiba-safe-left: env(safe-area-inset-left, 0px);
+}
+html { min-height: 100%; -webkit-text-size-adjust: 100%; overscroll-behavior-y: contain; }
+body { min-height: 100%; -webkit-tap-highlight-color: transparent; }
+button, a, input, select, textarea { touch-action: manipulation; }
+.addiba-install, .zaamarket-install-button {
+  bottom: calc(18px + var(--addiba-safe-bottom)) !important;
+  right: calc(18px + var(--addiba-safe-right)) !important;
+}
