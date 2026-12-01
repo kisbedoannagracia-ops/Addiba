@@ -37,9 +37,9 @@ async function prepareHtml(directory) {
     if (!html.includes('href="./src/pwa/addiba-native.css"') &&
         !html.includes('href="src/pwa/addiba-native.css"')) {
       html = html.replace(/<\/head>/i,
-        '  <link rel="stylesheet" href="./src/pwa/addiba-native.css">\\n</head>');
+        '  <link rel="stylesheet" href="./src/pwa/addiba-native.css">\n</head>');
     }
-    html = html.replace(/<meta\\s+name=["']viewport["']\\s+content=["']([^"']*)["']\\s*\\/?>/i,
+    html = html.replace(/<meta\s+name=["']viewport["']\s+content=["']([^"']*)["']\s*\/?>/i,
       (match, content) => match.replace(content,
         content.includes("viewport-fit=") ? content : content + ", viewport-fit=cover"));
     await writeFile(target, html, "utf8");
