@@ -61,6 +61,9 @@
       if (versions[path] && !existing.getAttribute("href")?.includes("v=" + versions[path])) {
         existing.setAttribute("href", versionedHref);
       }
+      // La feuille de finition est replacée en dernier pour que le survol demandé
+      // prime sur les anciens styles propres à chaque marque.
+      if (path === "addiba-brand-polish.css") document.head.append(existing);
       return;
     }
     const link = document.createElement("link");
