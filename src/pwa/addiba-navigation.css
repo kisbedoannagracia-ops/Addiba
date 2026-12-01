@@ -16,7 +16,8 @@
 .addiba-global-header > .nav,
 .addiba-global-header > .container,
 .addiba-global-header > .header-inner,
-.addiba-global-header > .bar {
+.addiba-global-header > .bar,
+  .addiba-global-header > .addiba-header-inner {
   width: min(1160px, 90%);
   min-height: 76px;
   margin: 0 auto;
@@ -130,7 +131,8 @@
   .addiba-global-header > .nav,
   .addiba-global-header > .container,
   .addiba-global-header > .header-inner,
-  .addiba-global-header > .bar {
+  .addiba-global-header > .bar,
+  .addiba-global-header > .addiba-header-inner {
     min-height: 68px;
     flex-wrap: wrap;
     justify-content: space-between;
