@@ -75,6 +75,8 @@
 
     document.body.classList.toggle("addiba-brand-group", brand === null);
     document.body.classList.toggle("addiba-brand-zaamarket", brand === "ZAAMARKET");
+    // Conserver la classe attendue par le bouton flottant et les styles propres à ZAAMARKET.
+    document.body.classList.toggle("zaamarket-page", brand === "ZAAMARKET");
     document.body.classList.toggle("addiba-brand-alteva", brand === "ALTEVA");
     document.body.classList.toggle("addiba-brand-turinex", brand === "TURINEX");
     loadStyle("addiba-navigation.css");
