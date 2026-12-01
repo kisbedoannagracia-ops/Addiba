@@ -468,3 +468,39 @@ body.zaamarket-page header nav a[aria-current="page"] {
     -webkit-tap-highlight-color:transparent!important;
   }
 }
+
+/* CORRECTION DES CLASSES REELLES DES PAGES ALTEVA ET TURINEX.
+   Voile vert translucide uniquement pendant le survol / l'appui.
+   Le texte garde exactement sa couleur habituelle (blanc dans le menu). */
+body.addiba-alteva-layout header.site-header nav[aria-label="Navigation ALTEVA"] a,
+body.turinex-page header.site-header nav[aria-label="Navigation TURINEX"] a {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+@media (hover:hover) and (pointer:fine) {
+  body.addiba-alteva-layout header.site-header nav[aria-label="Navigation ALTEVA"] a:hover,
+  body.addiba-alteva-layout header.site-header nav[aria-label="Navigation ALTEVA"] a:focus-visible,
+  body.turinex-page header.site-header nav[aria-label="Navigation TURINEX"] a:hover,
+  body.turinex-page header.site-header nav[aria-label="Navigation TURINEX"] a:focus-visible {
+    background-color:rgba(32,189,131,.28)!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    text-decoration:none!important;
+  }
+}
+@media (pointer:coarse) {
+  body.addiba-alteva-layout header.site-header nav[aria-label="Navigation ALTEVA"] a:active,
+  body.turinex-page header.site-header nav[aria-label="Navigation TURINEX"] a:active {
+    background-color:rgba(32,189,131,.28)!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    text-decoration:none!important;
+    -webkit-tap-highlight-color:transparent!important;
+  }
+}
