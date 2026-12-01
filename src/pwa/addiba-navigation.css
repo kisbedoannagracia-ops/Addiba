@@ -756,3 +756,31 @@ body.addiba-menu-open .addiba-install,
 body.addiba-menu-open .zaamarket-install-button {
   display: none !important;
 }
+
+
+/* Accueil ADDIBA : conserver le bouton d'inscription vert dans le menu mobile. */
+@media (max-width: 1100px) {
+  body.addiba-home-page #main-navigation a.nav-register,
+  body.addiba-home-page #main-navigation a[href="inscription.html"].nav-register {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: calc(100% - 26px) !important;
+    min-height: 48px !important;
+    margin: 8px 13px 4px !important;
+    padding: 12px 16px !important;
+    color: #08213a !important;
+    -webkit-text-fill-color: #08213a !important;
+    background: #20bd83 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    text-align: center !important;
+    font-weight: 800 !important;
+  }
+  body.addiba-home-page #main-navigation a.nav-register:is(:hover,:focus,:focus-visible,:active) {
+    color: #08213a !important;
+    -webkit-text-fill-color: #08213a !important;
+    background: #48dba5 !important;
+  }
+}
