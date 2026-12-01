@@ -33,6 +33,27 @@ footer{text-align:center;background:#081529;color:#dce5f3;padding:25px;font-size
 
 <link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
   <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
+<style>
+/* Introduction de la page : aucun panneau, cadre ou fond décoratif. */
+body.addiba-alteva-layout section.domains-intro,
+body.addiba-alteva-layout .domains-intro{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  color:#17243c!important;
+}
+body.addiba-alteva-layout .domains-intro::before,
+body.addiba-alteva-layout .domains-intro::after{
+  content:none!important;
+  display:none!important;
+}
+body.addiba-alteva-layout .domains-intro .eyebrow{color:#20bd83!important}
+body.addiba-alteva-layout .domains-intro h1{color:#101f3c!important}
+body.addiba-alteva-layout .domains-intro p{color:#637087!important}
+</style>
 </head>
 <body class="addiba-alteva-layout">
 <header><a class="logo" href="./index.html">ADDI<span>BA</span></a><nav aria-label="Navigation principale"><a href="./index.html">Accueil</a><a href="./a-propos.html">À propos</a><a href="./projets.html">Projets</a><a href="./connexion.html">Connexion</a><a href="./contact.html">Contact</a></nav></header>
