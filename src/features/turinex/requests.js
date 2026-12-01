@@ -8,6 +8,9 @@ const serviceField=form?.querySelector('[name="service_type"]');
 const requestedService=new URLSearchParams(window.location.search).get("service_type");
 const allowedServices=new Set(["transport_personnes","location_vehicule","livraison_colis","transport_marchandises","logistique","mobilite_intelligente","partenariat"]);
 if(serviceField&&allowedServices.has(requestedService))serviceField.value=requestedService;
+const requestTypeField=form?.querySelector('[name="request_type"]');
+if(requestTypeField&&requestedService==="partenariat")requestTypeField.value="partenariat";
+else if(requestTypeField&&requestedService)requestTypeField.value="devis";
 function updateServiceFields(){
  const type=serviceField?.value||"";
  const visible={passengers:type==="transport_personnes",vehicle:["transport_personnes","location_vehicule","transport_marchandises"].includes(type),parcel:type==="livraison_colis",cargo:["transport_marchandises","logistique"].includes(type)};
@@ -33,6 +36,17 @@ form?.addEventListener("submit",async event=>{
  show("Enregistrement de votre demande…","success");
  try{
   const values=Object.fromEntries(new FormData(form).entries());
+  const requiredByService={
+   transport_personnes:["origin","destination","requested_date","passengers"],
+   location_vehicule:["requested_date","vehicle_type"],
+   livraison_colis:["origin","destination","requested_date","parcel_description"],
+   transport_marchandises:["origin","destination","requested_date","cargo_description"],
+   logistique:["organization"],
+   partenariat:["organization","phone"]
+  };
+  const labels={origin:"lieu de départ",destination:"destination",requested_date:"date souhaitée",passengers:"nombre de passagers",vehicle_type:"type de véhicule",parcel_description:"description du colis",cargo_description:"description des marchandises",organization:"nom de l’entreprise ou de l’organisation",phone:"téléphone"};
+  const missing=(requiredByService[values.service_type]||[]).filter(key=>!String(values[key]||"").trim());
+  if(missing.length){show("Pour ce service, veuillez renseigner : "+missing.map(key=>labels[key]).join(", ")+".");return;}
   const {data:auth}=await supabase.auth.getUser();
   const passengers=values.passengers?Number(values.passengers):null;
   const payload={

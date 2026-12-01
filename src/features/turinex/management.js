@@ -40,18 +40,30 @@ function render(){
  }
 }
 async function load(){
- root.replaceChildren(el("p","Chargement…","empty"));
- const {data,error}=await supabase.from("addiba_service_requests").select("*").eq("brand","TURINEX").order("created_at",{ascending:false}).limit(500);
- if(error)throw error;
- rows=data||[];
+ root.replaceChildren(el("p","Chargement de toutes les demandes…","empty"));
+ const pageSize=200;rows=[];
+ for(let from=0;;from+=pageSize){
+  const {data:page,error}=await supabase.from("addiba_service_requests").select("*")
+   .eq("brand","TURINEX").order("created_at",{ascending:false})
+   .range(from,from+pageSize-1);
+  if(error)throw error;
+  rows.push(...(page||[]));
+  if(!page||page.length<pageSize)break;
+ }
  if(rows.length){
-  const {data:notes,error:notesError}=await supabase.from("addiba_service_request_notes").select("id,request_id,note,created_at").in("request_id",rows.map(x=>x.id)).order("created_at",{ascending:true});
-  if(notesError)throw notesError;
-  const grouped=new Map();
-  for(const note of notes||[]){if(!grouped.has(note.request_id))grouped.set(note.request_id,[]);grouped.get(note.request_id).push(note)}
+  const grouped=new Map();const ids=rows.map(x=>x.id);
+  for(let i=0;i<ids.length;i+=100){
+   const batch=ids.slice(i,i+100);
+   const {data:notes,error:notesError}=await supabase.from("addiba_service_request_notes")
+    .select("id,request_id,note,created_at").in("request_id",batch)
+    .order("created_at",{ascending:true});
+   if(notesError)throw notesError;
+   for(const note of notes||[]){if(!grouped.has(note.request_id))grouped.set(note.request_id,[]);grouped.get(note.request_id).push(note);}
+  }
   rows.forEach(item=>item.internalNotes=grouped.get(item.id)||[]);
  }
  stats();render();
+ say(rows.length.toLocaleString("fr-FR")+" demande(s) chargée(s) — historique complet.");
 }
 const {data,error}=await supabase.auth.getUser();
 if(error||!data.user){say("Connexion requise. Cette page est réservée au fondateur ADDIBA.",true);root.replaceChildren(el("p","Accès non autorisé.","empty"))}

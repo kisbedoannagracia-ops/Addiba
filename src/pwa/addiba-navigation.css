@@ -1,11 +1,411 @@
-/* Navigation commune ADDIBA pour les pages sans menu hamburger natif */
-.addiba-mobile-nav-header{position:relative;flex-wrap:wrap}
-.addiba-mobile-nav-toggle{display:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px 13px;border:1px solid rgba(255,255,255,.32);border-radius:9px;background:rgba(255,255,255,.08);color:#fff;font-size:20px;font-weight:800;cursor:pointer}
-.addiba-mobile-nav-toggle:focus-visible{outline:3px solid #20bd83;outline-offset:3px}
-@media(max-width:760px){
- .addiba-mobile-nav-header{justify-content:space-between;gap:12px}
- .addiba-mobile-nav-toggle{display:inline-flex;margin-left:auto}
- .addiba-mobile-nav-header>nav.addiba-mobile-nav-menu{display:none;flex:0 0 100%;width:100%;flex-direction:column;align-items:stretch;gap:3px;padding:8px 0 4px}
- .addiba-mobile-nav-header>nav.addiba-mobile-nav-menu.is-open{display:flex}
- .addiba-mobile-nav-header>nav.addiba-mobile-nav-menu a{display:flex;align-items:center;min-height:44px;padding:9px 12px;border-radius:8px}
+/* ADDIBA — navigation commune ALTEVA / TURINEX / groupe */
+.addiba-global-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: #101f3c;
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 8px 24px rgba(7,20,42,.12);
+}
+.addiba-global-header,
+.addiba-global-header * { box-sizing: border-box; }
+
+.addiba-global-header > .wrap.nav,
+.addiba-global-header > .nav,
+.addiba-global-header > .container,
+.addiba-global-header > .header-inner,
+.addiba-global-header > .bar {
+  width: min(1160px, 90%);
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: nowrap;
+}
+
+.addiba-global-header .logo,
+.addiba-global-header .addiba-global-logo {
+  flex: 0 0 auto;
+  color: #fff;
+  text-decoration: none;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+.addiba-global-header .logo span,
+.addiba-global-header .addiba-global-logo span { color: #20bd83; }
+
+.addiba-global-header nav.addiba-global-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: clamp(8px, 1.2vw, 18px);
+}
+.addiba-global-header nav.addiba-global-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 7px 5px;
+  color: #edf3fb;
+  text-decoration: none;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 750;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+.addiba-global-header nav.addiba-global-nav a.is-current,
+.addiba-global-header nav.addiba-global-nav a[aria-current="page"] {
+  color: #20bd83;
+}
+@media (hover: hover) and (pointer: fine) {
+  .addiba-global-header nav.addiba-global-nav a:hover:not([href="inscription.html"]) {
+    color: #20bd83;
+  }
+}
+.addiba-global-header nav.addiba-global-nav a:focus-visible,
+.addiba-global-header .addiba-global-toggle:focus-visible {
+  outline: 3px solid #20bd83;
+  outline-offset: 3px;
+}
+.addiba-global-header nav.addiba-global-nav a[href="inscription.html"] {
+  padding: 9px 12px;
+  background: #20bd83;
+  color: #08213a;
+}
+
+/* Bouton mobile : les trois traits sont de vrais éléments CSS, pas une icône externe. */
+.addiba-global-header .addiba-global-toggle {
+  display: none;
+  position: relative;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 0 0 auto;
+  padding: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 10px;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.addiba-global-header .addiba-global-toggle span {
+  display: block;
+  width: 21px;
+  height: 2px;
+  flex: 0 0 2px;
+  border-radius: 2px;
+  background: #fff;
+  opacity: 1;
+  transform: none;
+  transition: transform .18s ease, opacity .18s ease;
+}
+.addiba-global-header .addiba-global-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+.addiba-global-header .addiba-global-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.addiba-global-header .addiba-global-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 1100px) {
+  .addiba-global-header > .wrap.nav,
+  .addiba-global-header > .nav,
+  .addiba-global-header > .container,
+  .addiba-global-header > .header-inner,
+  .addiba-global-header > .bar {
+    min-height: 68px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .addiba-global-header .addiba-global-toggle {
+    display: inline-flex;
+    order: 2;
+  }
+  .addiba-global-header nav.addiba-global-nav {
+    display: none;
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    max-height: min(72vh, 620px);
+    margin: 10px 0 0;
+    padding: 8px 0 4px;
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 3px;
+    border-top: 1px solid rgba(255,255,255,.14);
+  }
+  .addiba-global-header nav.addiba-global-nav.is-open {
+    display: flex;
+  }
+  .addiba-global-header nav.addiba-global-nav a {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    white-space: normal;
+    font-size: 14px;
+  }
+  .addiba-global-header nav.addiba-global-nav a[href="inscription.html"] {
+    justify-content: center;
+    margin-top: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .addiba-global-header .addiba-global-toggle span { transition: none; }
+}
+
+/* Correctif global : hamburger et croix alignés, sans dépendre des styles locaux. */
+.addiba-global-header .addiba-global-toggle {
+  position: relative !important;
+  display: inline-flex !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 10px !important;
+  margin: 0 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  border: 1px solid rgba(255,255,255,.32) !important;
+  border-radius: 10px !important;
+  background: rgba(255,255,255,.08) !important;
+  color: #fff !important;
+  line-height: 1 !important;
+  font-size: 0 !important;
+  transform: none !important;
+}
+.addiba-global-header .addiba-global-toggle span {
+  display: block !important;
+  width: 21px !important;
+  height: 2px !important;
+  min-height: 2px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  background: #fff !important;
+  transform-origin: center !important;
+}
+.addiba-global-header .addiba-global-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(7px) rotate(45deg) !important;
+}
+.addiba-global-header .addiba-global-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0 !important;
+}
+.addiba-global-header .addiba-global-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-7px) rotate(-45deg) !important;
+}
+@media (max-width: 1100px) {
+  .addiba-global-header .addiba-global-toggle { display: inline-flex !important; }
+}
+@media (min-width: 1101px) {
+  .addiba-global-header .addiba-global-toggle { display: none !important; }
+}
+
+
+/* En-têtes compacts qui ne possèdent pas de conteneur interne (espaces client/travail/gestion). */
+@media (max-width: 1100px) {
+  .addiba-global-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+  }
+  .addiba-global-header > .addiba-global-toggle {
+    display: inline-flex !important;
+    order: 2;
+    margin-left: auto !important;
+  }
+  .addiba-global-header > nav.addiba-global-nav {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+  }
+}
+@media (min-width: 1101px) {
+  .addiba-global-header > .addiba-global-toggle {
+    display: none !important;
+  }
+}
+
+
+/* Correctif de fonctionnement mobile : le menu ouvert doit rester visible
+   malgré les règles CSS propres aux pages ALTEVA et TURINEX. */
+@media (max-width: 1100px) {
+  .addiba-global-header .addiba-global-toggle {
+    display: inline-flex !important;
+    align-self: flex-start !important;
+    position: relative !important;
+    top: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    z-index: 1002 !important;
+  }
+  .addiba-global-header nav.addiba-global-nav {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  .addiba-global-header nav.addiba-global-nav.is-open,
+  .addiba-global-header nav.addiba-global-nav.open {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
+@media (min-width: 1101px) {
+  .addiba-global-header .addiba-global-toggle { display: none !important; }
+  .addiba-global-header nav.addiba-global-nav {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* Harmonisation finale des menus : tailles identiques et état Accueil lisible. */
+.addiba-brand-group .addiba-global-header nav.addiba-global-nav a.is-current,
+.addiba-brand-group .addiba-global-header nav.addiba-global-nav a[aria-current="page"] { color:#fff !important; background:transparent !important; }
+/* TURINEX : seul le lien Accueil reste vert, même lorsque l'utilisateur est sur une autre page. */
+.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[href="turinex.html"] { color:#20bd83 !important; }
+.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a.is-current:not([href="turinex.html"]),
+.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[aria-current="page"]:not([href="turinex.html"]) { color:#fff !important; }
+.addiba-global-header nav.addiba-global-nav a { min-height:44px; padding:10px 9px; }
+.addiba-global-header .addiba-global-toggle { width:44px !important; min-width:44px !important; height:44px !important; min-height:44px !important; }
+@media(max-width:1100px){
+ .addiba-global-header nav.addiba-global-nav a { min-height:48px !important; padding:11px 14px !important; font-size:16px !important; }
+ .addiba-brand-group .addiba-global-header nav.addiba-global-nav a.is-current,
+ .addiba-brand-group .addiba-global-header nav.addiba-global-nav a[aria-current="page"] { color:#fff !important; background:transparent !important; }
+ .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[href="turinex.html"] { color:#20bd83 !important; }
+ .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a.is-current:not([href="turinex.html"]),
+ .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[aria-current="page"]:not([href="turinex.html"]) { color:#fff !important; }
+}
+
+
+/* ADDIBA — état actif homogène : les libellés restent blancs sur toutes les pages. */
+.addiba-global-header nav.addiba-global-nav a.is-current,
+.addiba-global-header nav.addiba-global-nav a[aria-current="page"]{
+  color:#fff!important;background:transparent!important;
+}
+.addiba-global-header nav.addiba-global-nav a:hover:not([href="inscription.html"]),
+.addiba-global-header nav.addiba-global-nav a:focus-visible{
+  color:#20bd83!important;
+}
+@media(max-width:1100px){
+  .addiba-global-header nav.addiba-global-nav a.is-current,
+  .addiba-global-header nav.addiba-global-nav a[aria-current="page"]{
+    color:#fff!important;background:transparent!important;
+  }
+}
+
+
+/* Gabarit réellement commun ADDIBA : structure, alignement et navigation identiques. */
+.addiba-global-header{
+  display:block!important;width:100%!important;min-height:0!important;
+  margin:0!important;padding:0!important;position:sticky!important;top:0!important;
+  z-index:12000!important;background:#101f3c!important;color:#fff!important;
+  border:0!important;border-bottom:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 8px 24px rgba(7,20,42,.14)!important;
+}
+.addiba-global-header .addiba-header-inner{
+  width:min(1160px,90%)!important;min-height:76px!important;margin:0 auto!important;
+  padding:0!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:18px!important;flex-wrap:nowrap!important;
+}
+.addiba-global-header .addiba-header-inner>.logo,
+.addiba-global-header .addiba-header-inner>.addiba-global-logo{
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+  margin:0!important;padding:0!important;background:transparent!important;
+  color:#fff!important;text-decoration:none!important;font-weight:900!important;
+  font-size:clamp(23px,2.5vw,29px)!important;letter-spacing:.04em!important;
+  line-height:1.1!important;white-space:nowrap!important;
+}
+.addiba-global-header .addiba-header-inner>.logo span,
+.addiba-global-header .addiba-header-inner>.addiba-global-logo span{color:#20bd83!important}
+.addiba-global-header nav.addiba-global-nav{
+  display:flex!important;flex:1 1 auto!important;min-width:0!important;
+  align-items:center!important;justify-content:flex-end!important;
+  gap:clamp(6px,1vw,15px)!important;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;
+}
+.addiba-global-header nav.addiba-global-nav a{
+  display:inline-flex!important;min-height:44px!important;align-items:center!important;
+  justify-content:center!important;padding:10px 9px!important;border:0!important;
+  border-radius:8px!important;background:transparent!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;text-decoration:none!important;
+  font:700 12px/1.4 Inter,Arial,sans-serif!important;white-space:nowrap!important;
+}
+.addiba-global-header nav.addiba-global-nav a.is-current,
+.addiba-global-header nav.addiba-global-nav a[aria-current="page"]{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;background:rgba(255,255,255,.10)!important;
+}
+.addiba-global-header nav.addiba-global-nav a[href="inscription.html"]{
+  background:#20bd83!important;color:#08213a!important;-webkit-text-fill-color:#08213a!important;
+}
+.addiba-global-header .addiba-global-toggle{display:none!important}
+@media(max-width:1100px){
+  .addiba-global-header .addiba-header-inner{
+    min-height:68px!important;flex-wrap:wrap!important;gap:0 12px!important;
+    padding:10px 0!important;
+  }
+  .addiba-global-header .addiba-global-toggle{
+    display:inline-flex!important;order:2!important;flex:0 0 44px!important;
+    width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+    margin-left:auto!important;align-items:center!important;justify-content:center!important;
+    flex-direction:column!important;gap:5px!important;padding:10px!important;
+    border:1px solid rgba(255,255,255,.32)!important;border-radius:10px!important;
+    background:rgba(255,255,255,.08)!important;color:#fff!important;
+  }
+  .addiba-global-header .addiba-global-toggle span{
+    display:block!important;width:21px!important;height:2px!important;min-height:2px!important;
+    margin:0!important;padding:0!important;border:0!important;border-radius:2px!important;background:#fff!important;
+  }
+  .addiba-global-header nav.addiba-global-nav{
+    display:none!important;order:3!important;flex:0 0 100%!important;width:100%!important;
+    max-height:min(70vh,620px)!important;margin:10px 0 0!important;padding:8px 0 4px!important;
+    overflow-y:auto!important;flex-direction:column!important;align-items:stretch!important;
+    justify-content:flex-start!important;gap:3px!important;border-top:1px solid rgba(255,255,255,.14)!important;
+  }
+  .addiba-global-header nav.addiba-global-nav.is-open,
+  .addiba-global-header nav.addiba-global-nav.open{
+    display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  }
+  .addiba-global-header nav.addiba-global-nav a{
+    display:flex!important;width:100%!important;min-height:48px!important;
+    justify-content:flex-start!important;padding:11px 14px!important;
+    white-space:normal!important;font-size:16px!important;
+  }
+  .addiba-global-header nav.addiba-global-nav a[href="inscription.html"]{justify-content:center!important}
+}
+@media(min-width:1101px){
+  .addiba-global-header .addiba-global-toggle{display:none!important}
+  .addiba-global-header nav.addiba-global-nav{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 }

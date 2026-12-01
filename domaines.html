@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c">
+<title>Tous les domaines | ADDIBA</title>
+<meta name="description" content="Le portail central des domaines et espaces de travail ADDIBA.">
+<link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
+<link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261130-menu-4">
+<style>
+:root{--navy:#101f3c;--navy2:#1b365c;--green:#20bd83;--paper:#f5f7fb;--muted:#637087}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#17243c;font:16px/1.6 Inter,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+header a{color:white;text-decoration:none;font-weight:800}.logo{font-size:23px;letter-spacing:1px}.logo span{color:var(--green)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:14px}
+main{max-width:1180px;margin:auto;padding:56px 22px 80px}
+.hero{text-align:center;padding:32px 12px 42px}.eyebrow{color:#07865d;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.1;color:var(--navy);margin:12px 0}
+.hero p{max-width:760px;margin:0 auto;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e3e9f1;border-radius:15px;padding:23px;box-shadow:0 8px 24px #101f3c0b;display:flex;flex-direction:column;min-height:230px}
+.card h2{font-size:21px;color:var(--navy);margin:12px 0 6px}.card p{color:var(--muted);font-size:14px;margin:0 0 18px}
+.symbol{width:44px;height:44px;border-radius:12px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:900;font-size:20px}
+.status{font-size:11px;text-transform:uppercase;letter-spacing:.7px;font-weight:800;color:#087a56;margin-top:auto;padding-bottom:8px}
+.status.pending{color:#946200}
+.card a{color:#087a56;font-weight:800;text-decoration:none;font-size:14px}
+.note{margin:28px 0 0;padding:18px 20px;background:#eaf7f1;border-left:4px solid var(--green);border-radius:8px;color:#244b3b;font-size:14px}
+footer{text-align:center;background:#081529;color:#dce5f3;padding:25px;font-size:13px}footer a{color:var(--green)}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}.card{min-height:0}}
+</style>
+<link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css">
+
+<link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
+</head>
+<body class="addiba-alteva-layout">
+<header><a class="logo" href="./index.html">ADDI<span>BA</span></a><nav aria-label="Navigation principale"><a href="./index.html">Accueil</a><a href="./a-propos.html">À propos</a><a href="./projets.html">Projets</a><a href="./connexion.html">Connexion</a><a href="./contact.html">Contact</a></nav></header>
+<main>
+<section class="hero"><span class="eyebrow">Portail central des activités</span><h1>Tous les domaines ADDIBA</h1><p>Un point d’entrée commun pour découvrir les domaines, retrouver les outils déjà disponibles et identifier clairement les espaces qui restent à construire. Les marques et les services partagent la même plateforme, sans confondre leurs responsabilités.</p></section>
+<section class="grid" aria-label="Domaines ADDIBA">
+<article class="card"><div class="symbol">⌘</div><h2>Développement web</h2><p>Création de sites, applications web, interfaces SaaS, éditeur de code, aperçu, vérification et export de projets.</p><span class="status">Outil disponible</span><a href="./alteva-studio-web.html">Ouvrir le studio web →</a></article>
+<article class="card"><div class="symbol">▣</div><h2>Applications mobiles</h2><p>Conception de parcours mobiles, écrans et prototypes adaptés aux appareils mobiles.</p><span class="status">Atelier disponible</span><a href="./alteva-atelier-mobile.html">Ouvrir l’atelier mobile →</a></article>
+<article class="card"><div class="symbol">✧</div><h2>Intelligence artificielle</h2><p>Laboratoire de préparation, d’expérimentation et de conservation de travaux autour de l’IA.</p><span class="status">Laboratoire disponible</span><a href="./alteva-laboratoire-ia.html">Ouvrir le laboratoire IA →</a></article>
+<article class="card"><div class="symbol">◇</div><h2>Cybersécurité</h2><p>Sensibilisation, bonnes pratiques et espace de préparation de rapports de sécurité autorisés.</p><span class="status">Atelier disponible</span><a href="./alteva-audit-cybersecurite.html">Ouvrir l’atelier cybersécurité →</a></article>
+<article class="card"><div class="symbol">↗</div><h2>Transformation numérique</h2><p>Cartographie de processus, diagnostic organisationnel et préparation de pistes d’amélioration.</p><span class="status">Atelier disponible</span><a href="./alteva-atelier-processus.html">Ouvrir l’atelier processus →</a></article>
+<article class="card"><div class="symbol">◎</div><h2>Recherche & innovation</h2><p>Carnet de recherche, veille, idées et expérimentation de prototypes.</p><span class="status">Carnet disponible</span><a href="./alteva-carnet-recherche.html">Ouvrir le carnet de recherche →</a></article>
+<article class="card"><div class="symbol">₿</div><h2>Web3 & technologies émergentes</h2><p>Veille et exploration de blockchain, identités décentralisées et nouveaux usages numériques. Aucun service financier Web3 n’est présenté comme actif.</p><span class="status pending">À intégrer au laboratoire</span><a href="./alteva-carnet-recherche.html">Consulter le carnet de recherche →</a></article>
+<article class="card"><div class="symbol">▤</div><h2>Commerce & marketplace</h2><p>Univers ZAAMARKET : catalogue, vendeurs, panier et commandes. L’ouverture commerciale et les paiements restent soumis à la mise en service complète.</p><span class="status pending">Pré-lancement</span><a href="./zaamarket.html">Découvrir ZAAMARKET →</a></article>
+<article class="card"><div class="symbol">◫</div><h2>Finance & gestion</h2><p>Suivi interne des revenus, dépenses et opérations du groupe. ADDIBA n’est ni une banque ni un émetteur de cartes.</p><span class="status">Espace de gestion disponible</span><a href="./espace-fondateur.html">Ouvrir l’espace fondateur →</a></article>
+<article class="card"><div class="symbol">▦</div><h2>Entreprises, RH & administration</h2><p>Onboarding des entreprises, gestion des membres, projets, documents, équipes et pilotage du groupe selon les droits d’accès.</p><span class="status">Espaces disponibles, tests à compléter</span><a href="./inscription.html">Inscrire une entreprise →</a></article>
+<article class="card"><div class="symbol">▣</div><h2>Éducation & formation</h2><p>Le domaine est inscrit dans la vision globale ADDIBA. Les cours, parcours d’apprentissage et outils pédagogiques dédiés restent à développer.</p><span class="status pending">À développer</span><a href="./contact.html?objet=Education%20et%20formation">Proposer un besoin →</a></article>
+<article class="card"><div class="symbol">✚</div><h2>Services professionnels</h2><p>Espaces de travail, demandes de services, collaboration et accompagnement numérique via les marques du groupe.</p><span class="status">Demandes disponibles, offres à étendre</span><a href="./alteva.html">Explorer les services ALTEVA →</a></article>
+<article class="card"><div class="symbol">⇄</div><h2>Transport & logistique</h2><p>Univers TURINEX : demandes de transport, opérations, flotte et suivi logistique selon les accès accordés.</p><span class="status">Modules de gestion disponibles, tests à compléter</span><a href="./turinex-operations.html">Accéder aux opérations →</a></article>
+</section>
+<p class="note"><strong>Transparence sur l’état réel :</strong> cette page rassemble les portes d’entrée des domaines. Elle ne signifie pas que chaque service est déjà prêt pour une exploitation commerciale. Les fonctions marquées « à développer » ou « pré-lancement » ne doivent pas être présentées comme actives. Les comptes, autorisations et données restent gérés par ADDIBA et Supabase.</p>
+</main>
+<footer>© 2026 ADDIBA · <a href="./index.html">Un groupe. Plusieurs marques. Une vision commune.</a></footer>
+<script src="./src/pwa/addiba-pwa.js" defer></script><script src="./src/pwa/addiba-navigation.js?v=20261130-menu-4" defer></script>
+</body></html>

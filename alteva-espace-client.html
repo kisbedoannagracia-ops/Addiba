@@ -51,9 +51,12 @@ footer{text-align:center;padding:0 15px 28px;color:var(--muted);font-size:12px}
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
-  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
-<link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css?v=20261129a">
-</head><body>
+  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261130-menu-4">
+<link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css">
+
+<link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
+</head><body class="addiba-alteva-layout">
 <header><a class="brand" href="index.html">ADDIBA / ALTEVA</a><nav class="client-top-links" aria-label="Navigation client"><a href="index.html">← Groupe ADDIBA</a><a href="alteva.html">← ALTEVA</a></nav></header>
 <main><div class="shell">
 <aside class="side"><div><span class="eyebrow">VOTRE ESPACE PERSONNEL</span><h1>Votre projet, en toute clarté.</h1><p>Créez votre compte client ALTEVA pour retrouver vos demandes et consulter leur avancement depuis un seul espace.</p><ul><li>Historique des demandes</li><li>Suivi des statuts</li><li>Références de dossier</li><li>Accès sécurisé</li></ul></div><small>Une marque du groupe ADDIBA · ALTEVA</small></aside>
@@ -85,9 +88,9 @@ footer{text-align:center;padding:0 15px 28px;color:var(--muted);font-size:12px}
     <button class="primary profile-save" type="submit">Enregistrer mon profil</button>
   </form>
 </section>
-<h3 style="color:#101f3c">Mes demandes</h3><div id="client-message" class="message" role="status" aria-live="polite"></div><div id="client-requests" class="requests"><p class="intro">Chargement…</p></div><a class="primary" style="display:block;text-align:center;text-decoration:none" href="alteva-demande.html">Présenter un nouveau besoin</a></div>
+<h3 style="color:#101f3c">Mes demandes</h3><div id="client-message" class="message" role="status" aria-live="polite"></div><div id="client-requests" class="requests"><p class="intro">Chargement…</p></div><a class="primary" style="display:block;text-align:center;text-decoration:none" href="alteva.html#demande">Présenter un nouveau besoin</a></div>
 </section></div></main><footer>ADDIBA — Un groupe. Plusieurs marques. Une vision commune.</footer>
-<script type="module" src="src/features/alteva/client-account.js?v=client-requests-20261129c"></script><script src="./src/pwa/addiba-pwa.js" defer></script>
-  <script src="./src/pwa/addiba-navigation.js" defer></script>
+<script type="module" src="src/features/alteva/client-account.js?v=20261130-alteva-pagination-11"></script><script src="./src/pwa/addiba-pwa.js" defer></script>
+  <script src="./src/pwa/addiba-navigation.js?v=20261130-menu-4" defer></script>
 </body></html>
 <style>.client-top-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.client-top-links a{font-size:13px;color:#dce8f5;text-decoration:none;border:1px solid #ffffff45;border-radius:8px;padding:8px 11px}.client-top-links a:hover{background:#ffffff15;color:#fff}@media(max-width:560px){header{gap:10px;flex-wrap:wrap}.client-top-links{width:100%}.client-top-links a{flex:1;text-align:center}}</style>

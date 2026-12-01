@@ -3,12 +3,15 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
-  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261130-menu-4">
+
+<link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
 </head>
-<body><main class="auth-shell"><p class="brand">ADDIBA</p><a class="auth-back-link" href="index.html">← Retour au groupe ADDIBA</a><section class="auth-card"><h1>Connexion</h1><p class="intro">Accédez à votre compte ADDIBA.</p><form id="login-form">
+<body class="addiba-alteva-layout"><main class="auth-shell"><p class="brand">ADDIBA</p><a class="auth-back-link" href="index.html">← Retour au groupe ADDIBA</a><section class="auth-card"><h1>Connexion</h1><p class="intro">Accédez à votre compte ADDIBA.</p><form id="login-form">
 <label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" required>
 <label for="password">Mot de passe</label><input id="password" name="password" type="password" autocomplete="current-password" required>
 <div id="notice" class="notice" role="status" aria-live="polite"></div><button type="submit">Se connecter</button></form>
-<p class="links">Vous représentez une entreprise ? <a href="inscription.html">Inscrire mon entreprise</a></p></section><p class="foot">ADDIBA — Un groupe. Plusieurs marques. Une vision commune.</p></main><script type="module" src="src/features/auth/auth.js?v=20261129e"></script><script src="./src/pwa/addiba-pwa.js" defer></script>
-  <script src="./src/pwa/addiba-navigation.js" defer></script>
+<p class="links">Vous représentez une entreprise ? <a href="inscription.html">Inscrire mon entreprise</a></p></section><p class="foot">ADDIBA — Un groupe. Plusieurs marques. Une vision commune.</p></main><script type="module" src="src/features/auth/auth.js"></script><script src="./src/pwa/addiba-pwa.js?v=20261201-bottom-right-visible" defer></script>
+  <script src="./src/pwa/addiba-navigation.js?v=20261130-menu-4" defer></script>
 </body></html>

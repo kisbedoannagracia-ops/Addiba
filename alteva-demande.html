@@ -54,14 +54,17 @@ footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
-  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261130-menu-4">
 <link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css?v=20261129a">
+
+<link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
 </head>
-<body>
+<body class="addiba-alteva-layout">
 <header><div class="wrap nav">
 <a class="logo" href="#accueil">ALT<span>EVA</span></a>
 <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav aria-label="Navigation ALTEVA"><a href="alteva.html">Accueil</a><a href="alteva-apropos.html">À propos</a><a href="alteva-domaines.html">Domaines</a><a href="alteva-vision.html">Vision</a><a href="alteva-demande.html">Faire une demande</a><a href="alteva-espace-client.html">Espace client</a><a class="nav-back" href="index.html">← Groupe ADDIBA</a></nav>
+<nav aria-label="Navigation ALTEVA"><a href="alteva.html">Accueil</a><a href="alteva-apropos.html">À propos</a><a href="alteva.html">Domaines</a><a href="alteva-vision.html">Vision</a><a href="alteva-demande.html">Faire une demande</a><a href="alteva-espace-client.html">Espace client</a><a class="nav-back" href="index.html">← Groupe ADDIBA</a></nav>
 </div></header>
 <main>
 
@@ -101,7 +104,7 @@ footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font
 <section class="contact"><div class="wrap"><div class="section-head"><span class="eyebrow">Entrons en contact</span><h2>Une idée, une question, un partenariat ?</h2></div><p>Pour toute demande d'information ou proposition concernant ALTEVA, prenez contact avec le groupe ADDIBA.</p><a class="btn" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=ALTEVA%20-%20Prise%20de%20contact">Contacter ADDIBA&nbsp; →</a></div></section>
 </main>
 <footer><p>© 2026 <strong>ALTEVA</strong>. Une marque du groupe ADDIBA.</p><p>Un groupe. Plusieurs marques. Une vision commune.</p></footer>
-<script>(()=>{const b=document.querySelector('.menu-toggle'),n=document.querySelector('.nav nav');if(!b||!n)return;b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));b.setAttribute('aria-label',o?'Ouvrir le menu':'Fermer le menu');n.classList.toggle('open',!o)});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{b.setAttribute('aria-expanded','false');n.classList.remove('open')}))})();</script>
+
 <script type="module" src="src/features/alteva/requests.js?v=20261129c"></script><script src="./src/pwa/addiba-pwa.js" defer></script>
-  <script src="./src/pwa/addiba-navigation.js" defer></script>
+  <script src="./src/pwa/addiba-navigation.js?v=20261130-menu-4" defer></script>
 </body></html>

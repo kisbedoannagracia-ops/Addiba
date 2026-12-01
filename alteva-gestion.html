@@ -15,22 +15,25 @@ main{width:min(1200px,92%);margin:34px auto}.heading{display:flex;justify-conten
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
-  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
-<link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css?v=20261129a">
+  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261130-menu-4">
+<link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css">
+
+<link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
 </head>
-<body><header class="top"><div class="brand">ADDIBA / ALTEVA</div><nav class="top-links" aria-label="Navigation de gestion"><a href="index.html">← Groupe ADDIBA</a><a href="espace-fondateur.html">← Espace fondateur</a></nav></header>
+<body class="addiba-alteva-layout"><header class="top"><div class="brand">ADDIBA / ALTEVA</div><nav class="top-links" aria-label="Navigation de gestion"><a href="index.html">← Groupe ADDIBA</a><a href="espace-fondateur.html">← Espace fondateur</a></nav></header>
 <main><div class="heading"><div><span class="eyebrow">ADMINISTRATION DE MARQUE</span><h1>Demandes de services ALTEVA</h1><p>Examine les besoins des clients, mets à jour leur statut et ajoute des notes internes.</p></div></div>
 <div class="stats"><div class="stat"><span>Total des demandes</span><strong id="count-total">—</strong></div><div class="stat"><span>Nouvelles</span><strong id="count-new">—</strong></div><div class="stat"><span>En cours</span><strong id="count-progress">—</strong></div><div class="stat"><span>Terminées</span><strong id="count-done">—</strong></div></div>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 <section class="client-directory">
   <div class="client-heading"><div><span class="eyebrow">RELATION CLIENT INTERNATIONALE</span><h2>Répertoire des clients</h2><p>Clients identifiés par compte et contacts issus des demandes reçues.</p></div><div class="client-total"><strong id="client-count">0</strong><span>fiche(s) détectée(s)</span></div></div>
   <input id="client-search" type="search" placeholder="Rechercher un client, une organisation, un pays ou un e-mail" aria-label="Rechercher dans les clients">
-  <div class="tools client-filters"><select id="client-status-filter" aria-label="Filtrer par statut relationnel"><option value="">Tous les contacts</option><option value="compte">Compte client</option><option value="sans_compte">Demande sans compte</option></select><select id="client-country-filter" aria-label="Filtrer par pays"><option value="">Tous les pays</option></select></div>
+  <div class="tools client-filters"><select id="client-status-filter" aria-label="Filtrer par statut relationnel"><option value="">Tous les statuts relationnels</option><option value="prospect">Prospect</option><option value="actif">Client actif</option><option value="inactif">Inactif</option></select><select id="client-country-filter" aria-label="Filtrer par pays"><option value="">Tous les pays</option></select></div>
   <div id="clients-list"><div class="empty">Chargement du répertoire…</div></div>
   <p class="client-footnote">Les demandes envoyées sans compte sont affichées séparément afin de ne pas fusionner des personnes sur la seule base de leur adresse e-mail. Les coordonnées sont issues des informations fournies lors des demandes.</p>
 </section>
 <section class="panel"><div class="tools"><input id="search" type="search" placeholder="Rechercher une référence, un nom ou un e-mail"><select id="filter"><option value="">Tous les statuts</option><option value="nouvelle">Nouvelle</option><option value="en_examen">En examen</option><option value="besoin_precision">Précisions requises</option><option value="acceptee">Acceptée</option><option value="en_cours">En cours</option><option value="terminee">Terminée</option><option value="refusee">Refusée</option></select><button id="refresh" type="button">Actualiser</button></div><div id="requests" class="list"><div class="empty">Chargement des demandes…</div></div></section>
-</main><script type="module" src="src/features/alteva/management.js?v=service-requests-20261129e"></script><script src="./src/pwa/addiba-pwa.js" defer></script>
-  <script src="./src/pwa/addiba-navigation.js" defer></script>
+</main><script type="module" src="src/features/alteva/management.js?v=20261130-alteva-all-requests-1"></script><script src="./src/pwa/addiba-pwa.js" defer></script>
+  <script src="./src/pwa/addiba-navigation.js?v=20261130-menu-4" defer></script>
 </body></html>
 <style>.top-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top-links a{display:inline-flex;align-items:center;min-height:38px;padding:8px 12px;border:1px solid #ffffff45;border-radius:8px}.top-links a:hover{background:#ffffff15;color:#fff}@media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.top-links{width:100%}.top-links a{flex:1;justify-content:center}}</style>

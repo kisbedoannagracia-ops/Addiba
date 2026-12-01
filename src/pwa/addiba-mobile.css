@@ -89,3 +89,46 @@ table { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Position fixe commune : Installer ADDIBA reste en bas à droite sur toutes les pages. */
+.addiba-install,
+.zaamarket-install-button {
+  position: fixed !important;
+  top: auto !important;
+  right: 14px !important;
+  bottom: calc(14px + var(--addiba-safe-bottom)) !important;
+  left: auto !important;
+  z-index: 10020 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 190px !important;
+  min-height: 54px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 18px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--addiba-green) !important;
+  color: #101f3c !important;
+  box-shadow: 0 8px 24px rgba(16,31,60,.22) !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+
+
+/* ZAAMARKET : bouton Installer ADDIBA à sa position d'origine, en bas à droite. */
+body.zaamarket-page .addiba-install,
+body.zaamarket-page .zaamarket-install-button{
+  position:fixed!important;right:14px!important;bottom:14px!important;top:auto!important;left:auto!important;
+  z-index:10020!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:max-content!important;min-height:42px!important;height:auto!important;
+  margin:0!important;padding:0 14px!important;border:1px solid #20bd83!important;border-radius:9px!important;
+  background:#20bd83!important;color:#101f3c!important;box-shadow:0 4px 14px rgba(16,31,60,.18)!important;
+  font:800 13px/1.2 Inter,system-ui,sans-serif!important;white-space:nowrap!important;
+  opacity:1!important;transform:none!important;
+}

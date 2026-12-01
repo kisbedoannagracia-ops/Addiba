@@ -1,3 +1,56 @@
-const form=document.querySelector("#contact-form");
-const notice=document.querySelector("#contact-notice");
-form?.addEventListener("submit",event=>{event.preventDefault();const d=new FormData(form);const subject=String(d.get("Objet")||"Message ADDIBA");const body=["Nom : "+d.get("Nom"),"E-mail : "+d.get("Email"),"Objet : "+subject,"","Message :",d.get("Message")].join("\n");const url="mailto:kisbedoannagraciaAddiba@gmail.com?subject="+encodeURIComponent("[ADDIBA] "+subject)+"&body="+encodeURIComponent(body);notice.textContent="Votre application de messagerie va s’ouvrir pour envoyer le message à ADDIBA.";window.location.href=url;});
+import { supabase } from "../../lib/supabase-client.js";
+
+const form = document.querySelector("#contact-form");
+const notice = document.querySelector("#contact-notice");
+
+function showNotice(message, success = false) {
+  if (!notice) return;
+  notice.textContent = message;
+  notice.style.color = success ? "#08734d" : "#a02a2a";
+  notice.setAttribute("role", "status");
+  notice.setAttribute("aria-live", "polite");
+}
+
+form?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = form.querySelector('button[type="submit"]');
+  if (!button || button.disabled) return;
+
+  const originalLabel = button.textContent || "Envoyer un message";
+  const data = new FormData(form);
+  const nom = String(data.get("Nom") || "").trim();
+  const email = String(data.get("Email") || "").trim().toLowerCase();
+  const sujet = String(data.get("Objet") || "").trim();
+  const message = String(data.get("Message") || "").trim();
+
+  if (!nom || !email || !sujet || !message) {
+    showNotice("Veuillez remplir tous les champs obligatoires.");
+    return;
+  }
+
+  button.disabled = true;
+  button.setAttribute("aria-busy", "true");
+  button.textContent = "Envoi en cours…";
+
+  try {
+    const { error } = await supabase.from("contact_messages").insert({
+      nom,
+      email,
+      sujet,
+      message
+    });
+
+    if (error) throw error;
+
+    form.reset();
+    showNotice("Merci. Votre message a bien été transmis à l'équipe ADDIBA.", true);
+  } catch (error) {
+    console.error("Erreur lors de l'envoi du message ADDIBA", error);
+    showNotice("Le message n'a pas pu être envoyé. Vérifiez votre connexion puis réessayez.");
+  } finally {
+    button.disabled = false;
+    button.removeAttribute("aria-busy");
+    button.textContent = originalLabel;
+  }
+});

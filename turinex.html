@@ -1,59 +1,56 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101f3c">
-<meta name="description" content="TURINEX, marque du groupe ADDIBA tournée vers les projets de mobilité, transport et logistique.">
-<title>TURINEX | Mobilité, transport & logistique | Accueil</title>
-<style>
-:root{--navy:#101f3c;--blue:#1b365c;--mint:#20bd83;--amber:#e6a34d;--ink:#18263e;--muted:#647087;--pale:#f3f6fb}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.7}a{color:inherit}.wrap{width:min(1160px,90%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(9,23,46,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1);color:#fff}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{font-size:28px;font-weight:900;letter-spacing:2px;text-decoration:none}.logo span{color:var(--amber)}nav{display:flex;align-items:center;gap:24px}nav a{font-size:13px;font-weight:700;color:#e8eef8;text-decoration:none}nav a:hover{color:var(--amber)}.nav-back{padding:10px 14px;border:1px solid rgba(255,255,255,.28);border-radius:8px}
-.menu-toggle{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:transparent;padding:9px}.menu-toggle span{display:block;height:2px;background:#fff;margin:6px 0;border-radius:3px}
-.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 42%,rgba(230,163,77,.2),transparent 25%),linear-gradient(125deg,#08172f,#102b50 62%,#173c60);color:#fff;padding:90px 0 84px}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px}.eyebrow{color:#f2c27d;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:2.4px}.eyebrow:before{content:"";display:inline-block;width:28px;height:3px;background:var(--amber);vertical-align:middle;margin-right:10px;border-radius:3px}
-h1{font-size:clamp(42px,5.5vw,68px);line-height:1.08;letter-spacing:-2px;margin:20px 0}h1 em{font-style:normal;color:#f2bd70}.hero-copy>p{max-width:610px;color:#d5e0ee;font-size:17px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:800;background:var(--amber);color:#17243a}.btn.alt{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff}
-.visual{min-height:340px;position:relative;display:grid;place-items:center;border:1px solid rgba(255,255,255,.17);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025));box-shadow:0 25px 70px rgba(0,0,0,.22);overflow:hidden}.route{position:absolute;width:330px;height:190px;border:2px dashed rgba(244,190,112,.5);border-color:rgba(244,190,112,.55) transparent transparent transparent;border-radius:50%;transform:rotate(-28deg)}.route.r2{width:260px;height:150px;transform:rotate(35deg);border-color:transparent transparent rgba(255,255,255,.3) transparent}.visual-core{z-index:2;width:148px;height:148px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f2bd70,#bd762d);box-shadow:0 15px 55px rgba(230,163,77,.3);font-size:52px;color:#17243a}.pin{position:absolute;z-index:3;width:17px;height:17px;background:var(--amber);border:4px solid #fff;border-radius:50%;box-shadow:0 0 0 8px rgba(230,163,77,.15)}.pin.p1{top:25%;left:24%}.pin.p2{right:20%;bottom:26%}.visual-label{position:absolute;bottom:27px;z-index:2;color:#f4dfc1;letter-spacing:3px;font-size:11px;text-transform:uppercase}
-section{padding:78px 0}.section-head{text-align:center;margin:0 auto 40px;max-width:760px}.section-head .eyebrow{color:#b7792f}.section-head h2{font-size:clamp(28px,3.5vw,39px);line-height:1.2;color:var(--navy);margin:10px 0}.section-head p{color:var(--muted)}.intro{max-width:900px;margin:auto;text-align:center;font-size:17px;color:var(--muted)}
-.pillars{background:var(--pale)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{background:#fff;border:1px solid #e5eaf1;border-radius:16px;padding:27px 25px;box-shadow:0 10px 30px rgba(16,31,60,.055);transition:transform .22s,box-shadow .22s}.card:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(16,31,60,.1)}.icon{width:48px;height:48px;border-radius:13px;background:#fff3e2;color:#a86a25;display:grid;place-items:center;font-size:22px;font-weight:900;margin-bottom:17px}.card h3{font-size:19px;color:var(--navy);margin-bottom:8px}.card p{font-size:14px;color:var(--muted)}
-.statement{background:linear-gradient(120deg,#101f3c,#1b365c);color:#fff;text-align:center}.statement h2{font-size:clamp(27px,3.5vw,38px);margin-bottom:14px}.statement p{max-width:800px;margin:auto;color:#d7e2ef;font-size:17px}
-.notice{max-width:920px;margin:28px auto 0;padding:15px 18px;border-left:4px solid var(--amber);background:#fff5e8;color:#684d2b;font-size:13px;text-align:left;border-radius:0 9px 9px 0}
-.contact{text-align:center}.contact p{max-width:680px;margin:auto;color:var(--muted)}.contact .btn{margin-top:22px}
-footer{background:#081529;color:#dce5f3;text-align:center;padding:27px 15px;font-size:13px}footer strong{color:var(--amber)}:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:38px}.hero-copy{text-align:center}.hero-copy>p{margin:auto}.eyebrow:before{display:none}.actions{justify-content:center}.visual{min-height:280px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.nav{min-height:68px;flex-wrap:wrap}.menu-toggle{display:block;margin-left:auto}.nav nav{display:none;flex:0 0 100%;width:100%;padding:0 0 15px;flex-direction:column;align-items:stretch;gap:4px}.nav nav.open{display:flex}.nav nav a{padding:10px 12px;border-radius:7px}.nav nav a:hover{background:rgba(255,255,255,.08)}.nav-back{text-align:center}.hero{padding:65px 0}.hero-grid{gap:30px}section{padding:58px 0}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.hero h1{font-size:41px;letter-spacing:-1.3px}.hero-copy>p{font-size:15px}.visual{min-height:235px}.visual-core{width:118px;height:118px;font-size:43px}.route{width:260px}.card{padding:23px}}
-</style>
-
+<meta name="description" content="TURINEX, marque du groupe ADDIBA dédiée à l'exploration de solutions de mobilité, transport et logistique.">
+<title>TURINEX | Mobilité, transport & logistique</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
-  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
-<link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css?v=20261129a">
+<link rel="stylesheet" href="./src/pwa/addiba-mobile.css?v=20261130-menu-2">
+<link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261130-menu-4">
+<link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css?v=refonte-2026">
+<style>
+:root{--tx-navy:#101f3c;--tx-blue:#1b365c;--tx-gold:#e6a34d;--tx-ink:#18263e;--tx-muted:#647087;--tx-pale:#f4f6fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--tx-ink);background:#fff;line-height:1.7;overflow-x:hidden}a{color:inherit}.wrap{width:min(1160px,90%);margin:auto}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(8,21,41,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1);color:#fff}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:27px;font-weight:900;letter-spacing:1.8px;text-decoration:none;white-space:nowrap}.logo span{color:var(--tx-gold)}.menu-toggle{display:none}nav{display:flex;align-items:center;gap:clamp(10px,1.5vw,20px)}nav a{font-size:13px;font-weight:700;color:#e8eef8;text-decoration:none;white-space:nowrap}nav a:hover,nav a[aria-current=page]{color:var(--tx-gold)}.nav-back{padding:9px 13px;border:1px solid rgba(255,255,255,.3);border-radius:8px}
+.hero{position:relative;overflow:hidden;padding:clamp(64px,8vw,100px) 0;background:radial-gradient(circle at 80% 30%,rgba(230,163,77,.18),transparent 28%),linear-gradient(125deg,#08172f,#102b50 62%,#173c60);color:#fff}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}.eyebrow{color:#f2c27d;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(40px,5.4vw,66px);line-height:1.08;letter-spacing:-1.8px;margin:18px 0}.hero h1 em{font-style:normal;color:#f2bd70}.hero p{max-width:620px;color:#d5e0ee;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:8px;background:var(--tx-gold);color:#17243a;text-decoration:none;font-size:14px;font-weight:800}.btn.secondary{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff}.hero-art{min-height:300px;display:grid;place-items:center;position:relative;border:1px solid rgba(255,255,255,.17);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025));overflow:hidden}.orbit{position:absolute;width:260px;height:160px;border:2px dashed rgba(244,190,112,.55);border-radius:50%;transform:rotate(-28deg)}.orbit.two{width:210px;height:130px;transform:rotate(34deg);border-color:transparent transparent rgba(255,255,255,.35) transparent}.art-mark{z-index:1;width:132px;height:132px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f2bd70,#bd762d);color:#17243a;font-size:50px;font-weight:900;box-shadow:0 15px 55px rgba(230,163,77,.3)}.art-caption{position:absolute;bottom:24px;color:#f4dfc1;letter-spacing:2px;font-size:10px;text-transform:uppercase}
+section{padding:72px 0}.section-head{max-width:760px;text-align:center;margin:0 auto 36px}.section-head h2{font-size:clamp(27px,3.5vw,38px);line-height:1.2;color:var(--tx-navy);margin:10px 0}.section-head p{color:var(--tx-muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{padding:25px;background:#fff;border:1px solid #e5eaf1;border-radius:15px;box-shadow:0 10px 30px rgba(16,31,60,.055);transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(16,31,60,.1)}.card h3{font-size:18px;color:var(--tx-navy);margin:0 0 8px}.card p{font-size:14px;color:var(--tx-muted);margin:0 0 16px}.card a{font-size:13px;font-weight:800;color:#9a6428;text-decoration:none}.card-icon{width:44px;height:44px;border-radius:12px;background:#fff3e2;color:#a86a25;display:grid;place-items:center;font-weight:900;font-size:19px;margin-bottom:15px}.intro{background:var(--tx-pale)}.intro-copy{max-width:850px;margin:auto;text-align:center;color:var(--tx-muted);font-size:16px}.notice{max-width:850px;margin:25px auto 0;padding:14px 17px;border-left:4px solid var(--tx-gold);border-radius:0 8px 8px 0;background:#fff5e8;color:#684d2b;font-size:13px}
+.cta{background:linear-gradient(120deg,#101f3c,#1b365c);color:#fff;text-align:center}.cta h2{font-size:clamp(26px,3.5vw,36px);margin:0 0 10px}.cta p{max-width:700px;margin:0 auto;color:#d7e2ef}.cta .actions{justify-content:center}footer{background:#081529;color:#dce5f3;text-align:center;padding:28px 15px;font-size:13px}footer strong{color:var(--tx-gold)}:focus-visible{outline:3px solid var(--tx-gold);outline-offset:4px}
+@media(max-width:1050px){.menu-toggle{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;border:1px solid rgba(255,255,255,.25);border-radius:9px;background:transparent;color:#fff;font-size:24px}.nav{flex-wrap:wrap;padding:10px 0}.nav nav{display:none;flex:0 0 100%;width:100%;padding:10px 0 14px;flex-direction:column;align-items:stretch;gap:3px}.nav nav.is-open,.nav nav.open{display:flex}.nav nav a{padding:10px 12px;border-radius:7px}.nav nav a:hover{background:rgba(255,255,255,.08)}.nav-back{text-align:center}.hero-grid{grid-template-columns:1fr;gap:30px}.hero-copy{text-align:center}.hero-copy>p{margin-left:auto;margin-right:auto}.actions{justify-content:center}.hero-art{min-height:250px}}
+@media(max-width:700px){section{padding:55px 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:42px}.hero p{font-size:15px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding:55px 0}.hero h1{font-size:37px}.card{padding:22px}.hero-art{min-height:220px}.art-mark{width:110px;height:110px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+
+<link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
 </head>
-<body>
-<header><div class="wrap nav">
-<a class="logo" href="#accueil">TURIN<span>EX</span></a>
-<button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav aria-label="Navigation TURINEX"><a href="turinex.html">Accueil</a><a href="turinex-apropos.html">À propos</a><a href="turinex-activites.html">Activités</a><a href="turinex-engagement.html">Engagement</a><a href="turinex-solutions.html">Solutions</a><a href="turinex-parcours.html">Parcours</a><a href="turinex-espace-client.html">Espace client</a><a class="nav-back" href="index.html">← Groupe ADDIBA</a></nav>
-</div></header>
+<body class="addiba-alteva-layout turinex-page">
+<header class="site-header"><div class="wrap nav">
+<a class="logo" href="turinex.html" aria-label="TURINEX, accueil">TURIN<span>EX</span></a>
+<button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+<nav aria-label="Navigation TURINEX">
+<a href="turinex.html" aria-current="page">Accueil</a><a href="turinex-apropos.html">À propos</a><a href="turinex-activites.html">Activités</a><a href="turinex-engagement.html">Engagement</a><a href="turinex-solutions.html">Solutions</a><a href="turinex-parcours.html">Parcours & demandes</a><a href="turinex-espace-client.html">Espace client</a><a class="nav-back" href="index.html">Groupe ADDIBA</a>
+</nav></div></header>
 <main>
-<section class="hero" id="accueil"><div class="wrap hero-grid">
-<div class="hero-copy"><span class="eyebrow">Mobilité · Transport · Logistique</span><h1>Relier les personnes.<br>Faire avancer les <em>échanges.</em></h1><p>TURINEX imagine des pistes de solutions pour faciliter la mobilité, la circulation des marchandises et la connexion entre les territoires.</p><div class="actions"><a class="btn" href="turinex-parcours.html#demande-service">Faire une demande →</a><a class="btn alt" href="turinex-activites.html">Explorer nos axes&nbsp; →</a><a class="btn alt" href="turinex-apropos.html">Découvrir TURINEX</a></div></div>
-<div class="visual" aria-label="Identité visuelle mobilité et logistique TURINEX"><div class="route"></div><div class="route r2"></div><div class="visual-core">T</div><span class="pin p1"></span><span class="pin p2"></span><span class="visual-label">Connecter · Développer · Grandir</span></div>
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="eyebrow">Mobilité · Transport · Logistique</span><h1>Relier les personnes.<br>Faire avancer les <em>échanges.</em></h1><p>TURINEX explore des pistes de solutions pour faciliter la mobilité, la circulation des marchandises et la connexion entre les territoires.</p><div class="actions"><a class="btn" href="turinex-activites.html">Découvrir nos activités →</a><a class="btn secondary" href="turinex-parcours.html">Présenter un besoin</a></div></div>
+<div class="hero-art" aria-label="Identité visuelle TURINEX"><div class="orbit"></div><div class="orbit two"></div><div class="art-mark">T</div><span class="art-caption">Connecter · Développer · Grandir</span></div>
 </div></section>
-
-
-
-
-
-
-
-<section class="contact"><div class="wrap"><div class="section-head"><span class="eyebrow">Entrons en contact</span><h2>Parlons mobilité et partenariats</h2></div><p>Pour toute demande d'information, proposition de transporteur, partenariat logistique ou collaboration technologique concernant TURINEX, prenez contact avec le groupe ADDIBA.</p><a class="btn" href="turinex-parcours.html#demande-service">Faire une demande TURINEX →</a><a class="btn alt" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=TURINEX%20-%20Prise%20de%20contact">Contacter ADDIBA</a></div></section>
+<section class="intro"><div class="wrap"><div class="section-head"><span class="eyebrow">L'univers TURINEX</span><h2>Une approche structurée de la mobilité et de la logistique</h2></div><p class="intro-copy">TURINEX est une marque du groupe ADDIBA en phase de développement. Cette page présente son identité et oriente chaque visiteur vers un domaine précis : activités, engagements, solutions envisagées ou parcours de demande.</p><p class="notice">Les services opérationnels sont en cours de préparation. Une demande envoyée ne constitue pas une réservation confirmée et aucun paiement n'est demandé sur cette page.</p></div></section>
+<section><div class="wrap"><div class="section-head"><span class="eyebrow">Explorer TURINEX</span><h2>Accédez directement au sujet qui vous intéresse</h2><p>Chaque rubrique dispose de sa propre page pour une lecture plus claire et une navigation fluide.</p></div><div class="grid">
+<article class="card"><div class="card-icon">01</div><h3>À propos</h3><p>Découvrez la vocation de TURINEX, son positionnement et sa place au sein du groupe ADDIBA.</p><a href="turinex-apropos.html">Découvrir TURINEX →</a></article>
+<article class="card"><div class="card-icon">02</div><h3>Nos activités</h3><p>Explorez les axes liés au transport de personnes, aux marchandises, à la livraison et à la logistique.</p><a href="turinex-activites.html">Voir les activités →</a></article>
+<article class="card"><div class="card-icon">03</div><h3>Nos engagements</h3><p>Comprenez les principes de confiance, de sécurité, de fiabilité et de qualité recherchés.</p><a href="turinex-engagement.html">Lire nos engagements →</a></article>
+<article class="card"><div class="card-icon">04</div><h3>Solutions envisagées</h3><p>Consultez les pistes de services que TURINEX souhaite construire progressivement.</p><a href="turinex-solutions.html">Explorer les solutions →</a></article>
+<article class="card"><div class="card-icon">05</div><h3>Parcours & demandes</h3><p>Découvrez comment présenter un besoin et les étapes prévues pour son étude.</p><a href="turinex-parcours.html">Présenter une demande →</a></article>
+<article class="card"><div class="card-icon">06</div><h3>Espace client</h3><p>Retrouvez l'accès à l'espace dédié aux utilisateurs de TURINEX.</p><a href="turinex-espace-client.html">Accéder à l'espace client →</a></article>
+</div></div></section>
+<section class="cta"><div class="wrap"><h2>Un besoin de mobilité ou un projet logistique ?</h2><p>Présentez votre demande. Elle pourra être étudiée selon le périmètre et les capacités disponibles.</p><div class="actions"><a class="btn" href="turinex-parcours.html#demande-service">Faire une demande TURINEX →</a><a class="btn secondary" href="index.html">Découvrir le groupe ADDIBA</a></div></div></section>
 </main>
 <footer><p>© 2026 <strong>TURINEX</strong>. Une marque du groupe ADDIBA.</p><p>Un groupe. Plusieurs marques. Une vision commune.</p></footer>
-<script>(()=>{const b=document.querySelector('.menu-toggle'),n=document.querySelector('.nav nav');if(!b||!n)return;b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));b.setAttribute('aria-label',o?'Ouvrir le menu':'Fermer le menu');n.classList.toggle('open',!o)});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{b.setAttribute('aria-expanded','false');n.classList.remove('open')}))})();</script>
-<script src="./src/pwa/addiba-pwa.js" defer></script>
-  <script src="./src/pwa/addiba-navigation.js" defer></script>
+<script src="./src/pwa/addiba-pwa.js?v=20261201-bottom-right-visible" defer></script>
+<script src="./src/pwa/addiba-navigation.js?v=20261201-accueil-label-1" defer></script>
 </body></html>

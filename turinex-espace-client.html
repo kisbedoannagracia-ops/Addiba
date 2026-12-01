@@ -8,19 +8,21 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
-<link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
+<link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261130-menu-4">
 <link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css?v=20261129a">
 <style>
 :root{--navy:#101f3c;--amber:#e6a34d;--green:#20bd83;--ink:#18263e;--muted:#647087;--line:#e3e9f1}
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:var(--ink);font:15px/1.65 Inter,Arial,sans-serif}
 header{background:var(--navy);color:#fff;padding:16px 4%}.bar{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}.logo{font-size:25px;font-weight:900;letter-spacing:1px;text-decoration:none;color:#fff}.logo span{color:var(--amber)}.bar a:last-child{color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:8px 12px;border-radius:8px;font-size:13px}
-main{width:min(1120px,92%);margin:36px auto 64px}.intro{margin-bottom:24px}.intro h1{color:var(--navy);font-size:clamp(30px,5vw,42px);margin:5px 0}.intro p{color:var(--muted)}
+main{width:min(1120px,92%);margin:36px auto 64px}.intro{margin:0 auto 24px;text-align:center;max-width:900px}.intro h1{color:var(--navy);font-size:clamp(30px,5vw,42px);margin:5px 0}.intro p{color:var(--muted)}.intro p:first-child{font-weight:800;letter-spacing:2px;color:var(--amber);font-size:12px}.intro h1,.intro p{margin-left:auto;margin-right:auto}
 .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 14px 38px rgba(16,31,60,.06);margin-bottom:20px}
 .tabs{display:flex;gap:8px;margin-bottom:20px}.tabs button,.action{border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:800;cursor:pointer}.tabs button{background:#eef2f7;color:var(--navy)}.tabs button.active,.action{background:var(--navy);color:#fff}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:750}.field input{width:100%;padding:12px;border:1px solid #d8e0ea;border-radius:9px;font:inherit}.hidden,[hidden]{display:none!important}.message{display:none;padding:12px;border-radius:9px;margin:12px 0;font-size:13px}.message.show{display:block}.message.error{background:#fff0f0;color:#9d2020}.message.success{background:#eaf8f1;color:#126244}.request-list{display:grid;gap:12px}.request-card{border:1px solid var(--line);border-radius:13px;padding:17px}.request-card h3{margin:12px 0 5px;color:var(--navy);text-transform:capitalize}.request-card p{margin:5px 0;color:#526078;overflow-wrap:anywhere}.request-card small{color:var(--muted)}.request-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.status{border-radius:30px;padding:5px 10px;background:#eef2f7;color:var(--navy);font-size:12px;font-weight:800}.empty{padding:22px;text-align:center;color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.action.secondary{background:#eef2f7;color:var(--navy)}button:disabled{opacity:.6;cursor:wait}
 @media(max-width:560px){.bar{align-items:flex-start;flex-direction:column}.tabs button,.action{flex:1}.actions>*{width:100%}}
 </style>
+<link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
+<link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
 </head>
-<body>
+<body class="addiba-alteva-layout turinex-page">
 <header><div class="bar"><a class="logo" href="turinex.html">TURIN<span>EX</span></a><a href="index.html">← Groupe ADDIBA</a></div></header>
 <main>
 <section class="intro"><p>ESPACE CLIENT</p><h1>Vos demandes, en toute clarté.</h1><p>Connectez-vous pour retrouver vos demandes TURINEX et consulter leur état de traitement. Une demande ne vaut pas confirmation de transport ou de disponibilité.</p></section>
@@ -31,7 +33,7 @@ main{width:min(1120px,92%);margin:36px auto 64px}.intro{margin-bottom:24px}.intr
 </section>
 <section id="dashboard" class="panel" hidden><div class="request-top"><div><h2>Bonjour !</h2><p id="client-email"></p></div><div class="actions"><button id="refresh-requests" class="action secondary" type="button">Actualiser</button><button id="logout" class="action" type="button">Se déconnecter</button></div></div><div id="client-message" class="message" role="status" aria-live="polite"></div><h2>Mes demandes TURINEX (<span id="request-count">0</span>)</h2><div id="client-requests" class="request-list"><p class="empty">Chargement…</p></div><p>Pour envoyer une nouvelle demande, utilisez le <a href="turinex-parcours.html#demande-service">formulaire TURINEX</a>.</p></section>
 </main>
-<script type="module" src="./src/features/turinex/client-account.js?v=20261129a"></script>
+<script type="module" src="./src/features/turinex/client-account.js?v=20261130-turinex-pagination-10"></script>
 <script src="./src/pwa/addiba-pwa.js" defer></script>
-<script src="./src/pwa/addiba-navigation.js" defer></script>
+<script src="./src/pwa/addiba-navigation.js?v=20261130-menu-4" defer></script>
 </body></html>

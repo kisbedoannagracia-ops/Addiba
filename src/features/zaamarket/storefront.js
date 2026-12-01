@@ -77,8 +77,10 @@ $("login-form").addEventListener("submit",async e=>{
 $("register-form").addEventListener("submit",async e=>{
  e.preventDefault();const btn=$("register-button");btn.disabled=true;
  try{
-  const name=$("register-name").value.trim(),email=$("register-email").value.trim().toLowerCase(),password=$("register-password").value;
-  if(name.length<2||password.length<8)throw new Error("Nom invalide ou mot de passe de moins de 8 caractères.");
+  const name=$("register-name").value.trim(),email=$("register-email").value.trim().toLowerCase(),password=$("register-password").value,confirmation=$("register-confirm").value;
+  if(name.length<2)throw new Error("Le nom doit contenir au moins 2 caractères.");
+  if(password.length<8||password.length>128)throw new Error("Le mot de passe doit contenir entre 8 et 128 caractères.");
+  if(password!==confirmation){notice("Les deux mots de passe ne correspondent pas.","error");$("register-confirm").focus();return;}
   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{nom_complet:name}}});
   if(error)throw error;
   if(data.session){user=data.user;await loadUser();notice("Compte client créé. Tu peux poursuivre ta commande.","success");}
