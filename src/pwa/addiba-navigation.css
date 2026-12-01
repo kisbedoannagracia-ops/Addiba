@@ -411,8 +411,21 @@
 }
 
 
-/* Survol du menu partagé : seule la couleur du texte change. */
+/* Menu commun à toutes les pages : aucun encadrement ni fond au survol/focus.
+   Seule la couleur du texte passe au vert lorsque le pointeur survole un lien. */
 body header.addiba-global-header nav.addiba-global-nav a:hover:not([href="inscription.html"]) {
   color:#20bd83!important;
   -webkit-text-fill-color:#20bd83!important;
+  background:transparent!important;
+  border:0!important;
+  outline:none!important;
+  box-shadow:none!important;
+}
+body header.addiba-global-header nav.addiba-global-nav a:focus-visible,
+body header.addiba-global-header nav.addiba-global-nav a.is-current,
+body header.addiba-global-header nav.addiba-global-nav a[aria-current="page"] {
+  outline:none!important;
+  box-shadow:none!important;
+  border:0!important;
+  background:transparent!important;
 }
