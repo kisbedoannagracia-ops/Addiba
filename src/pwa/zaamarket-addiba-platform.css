@@ -409,3 +409,41 @@ body.zaamarket-page .addiba-install {
     padding: 10px 0 14px !important;
   }
 }
+
+
+/* Finition du bouton flottant : il reste fixé en bas à droite, sans rejoindre l'en-tête. */
+body.zaamarket-page .zaamarket-install-button,
+body.zaamarket-page .addiba-install {
+  position: fixed !important;
+  top: auto !important;
+  right: 14px !important;
+  bottom: 14px !important;
+  left: auto !important;
+  z-index: 10020 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 164px !important;
+  min-height: 46px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 15px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: #20bd83 !important;
+  color: #101f3c !important;
+  box-shadow: 0 5px 16px rgba(16,31,60,.2) !important;
+  font: 800 14px/1.2 Inter,system-ui,sans-serif !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 480px) {
+  body.zaamarket-page .zaamarket-install-button,
+  body.zaamarket-page .addiba-install {
+    right: 12px !important;
+    bottom: 12px !important;
+    min-width: 158px !important;
+    min-height: 44px !important;
+    padding: 0 13px !important;
+    font-size: 13px !important;
+  }
+}
