@@ -411,8 +411,8 @@
 }
 
 
-/* Menu commun à toutes les pages : aucun encadrement ni fond au survol/focus.
-   Seule la couleur du texte passe au vert lorsque le pointeur survole un lien. */
+/* Menu commun à toutes les pages publiques : seul le texte devient vert au survol.
+   Aucun fond, contour ou encadrement ne doit apparaître autour des liens. */
 body header.addiba-global-header nav.addiba-global-nav a:hover:not([href="inscription.html"]) {
   color:#20bd83!important;
   -webkit-text-fill-color:#20bd83!important;
@@ -428,4 +428,87 @@ body header.addiba-global-header nav.addiba-global-nav a[aria-current="page"] {
   box-shadow:none!important;
   border:0!important;
   background:transparent!important;
+}
+
+/* Accueil ZAAMARKET : même alignement que les autres pages, menu mobile
+   rangé sous le logo et le bouton, sans panneau détaché ni plein écran. */
+body.zaamarket-page > header.addiba-global-header {
+  position:sticky!important;
+  top:0!important;
+  inset:auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  background:#101f3c!important;
+}
+body.zaamarket-page > header.addiba-global-header .addiba-header-inner {
+  width:min(1160px,90%)!important;
+  min-height:76px!important;
+  margin:0 auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:18px!important;
+  flex-wrap:nowrap!important;
+}
+@media(max-width:1100px) {
+  body.zaamarket-page > header.addiba-global-header .addiba-header-inner {
+    min-height:68px!important;
+    padding:10px 0!important;
+    flex-wrap:wrap!important;
+    gap:0 12px!important;
+  }
+  body.zaamarket-page > header.addiba-global-header .addiba-header-inner > .logo {
+    order:1!important;
+    margin:0 auto 0 0!important;
+  }
+  body.zaamarket-page > header.addiba-global-header .addiba-header-inner > .addiba-global-toggle {
+    order:2!important;
+    margin-left:auto!important;
+  }
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav,
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav.is-open,
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav.open {
+    order:3!important;
+    flex:0 0 100%!important;
+    width:100%!important;
+    position:static!important;
+    inset:auto!important;
+    height:auto!important;
+    max-height:min(70vh,620px)!important;
+    margin:10px 0 0!important;
+    padding:8px 0 4px!important;
+    overflow-y:auto!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    border-top:1px solid rgba(255,255,255,.14)!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav.is-open,
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav.open {
+    display:flex!important;
+  }
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a {
+    width:100%!important;
+    min-height:48px!important;
+    justify-content:flex-start!important;
+    padding:11px 14px!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    font-size:16px!important;
+  }
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:hover:not([href="inscription.html"]) {
+    color:#20bd83!important;
+    -webkit-text-fill-color:#20bd83!important;
+    background:transparent!important;
+  }
 }
