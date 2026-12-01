@@ -43,7 +43,7 @@
   }
 
   let installPrompt = null;
-  const currentPage = location.pathname.split("/").pop() || "index.html";
+  const currentPage = location.pathname.endsWith("/") ? "index.html" : (location.pathname.split("/").pop() || "index.html");
   const isAddibaHome = currentPage === "index.html";
   const createInstallButton = () => {
     // Installer ADDIBA est demandé uniquement sur la page d'accueil du groupe.
