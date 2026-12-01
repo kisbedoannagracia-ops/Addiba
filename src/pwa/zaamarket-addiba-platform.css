@@ -160,29 +160,17 @@ body.zaamarket-page .zaamarket-install-button{
 }
 
 
-/* Ajustement de taille demandé pour le bouton flottant Installer ADDIBA */
-body.zaamarket-page .zaamarket-install-button{
-  min-width:210px!important;
-  min-height:58px!important;
-  padding:0 22px!important;
-  border-radius:12px!important;
-  font-size:16px!important;
-  font-weight:800!important;
-  line-height:1.25!important;
-  right:18px!important;
-  bottom:18px!important;
+/* Bouton flottant Installer ADDIBA — taille réduite, position conservée en bas à droite. */
+body.zaamarket-page .zaamarket-install-button,
+body.zaamarket-page .addiba-install.addiba-install-in-header{
+ position:fixed!important;
+ top:auto!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom, 0px))!important;left:auto!important;
+ z-index:10020!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:0!important;max-width:calc(100vw - 20px)!important;
+ height:30px!important;min-height:30px!important;margin:0!important;padding:0 9px!important;
+ border-radius:8px!important;font-size:10px!important;line-height:1!important;font-weight:800!important;
+ white-space:nowrap!important;box-shadow:0 2px 7px rgba(16,31,60,.16)!important;transform:none!important;
 }
-@media(max-width:480px){
-  body.zaamarket-page .zaamarket-install-button{
-    min-width:200px!important;
-    min-height:56px!important;
-    padding:0 18px!important;
-    font-size:15px!important;
-    right:12px!important;
-    bottom:12px!important;
-  }
-}
-
 
 /* MENU MOBILE — même comportement que les menus ALTEVA et TURINEX. */
 @media(max-width:1050px){
