@@ -60,7 +60,7 @@
       position: "fixed", right: "14px", bottom: "14px", left: "auto", top: "auto",
       "z-index": "10020", display: "inline-flex", "align-items": "center",
       "justify-content": "center", width: "auto", "min-width": "0",
-      height: "38px", "min-height": "38px", maxWidth: "calc(100vw - 24px)",
+      height: "38px", "min-height": "38px", "max-width": "calc(100vw - 24px)",
       padding: "0 12px", "box-sizing": "border-box", "border-radius": "999px",
       border: "1px solid rgba(16,31,60,.10)", background: "#20bd83",
       color: "#101f3c", "font-size": "12px", "font-weight": "800",
