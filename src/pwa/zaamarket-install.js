@@ -44,6 +44,27 @@
       alert("Pour installer ADDIBA, ouvrez le menu ⋮ de votre navigateur puis choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».");
     });
     document.body.appendChild(button);
+    keepInstallButtonAboveFooter(button);
+  };
+
+  // Le bouton reste visible et remonte juste au-dessus du pied de page à son approche.
+  const keepInstallButtonAboveFooter = (button) => {
+    const footer = document.querySelector("footer, .zaamarket-full-footer, .site-footer, #footer");
+    if (!footer || !button) return;
+    const baseBottom = 14;
+    const gap = 12;
+    const update = () => {
+      const footerTop = footer.getBoundingClientRect().top;
+      const lift = Math.max(0, window.innerHeight - footerTop + gap);
+      button.style.setProperty("bottom", `calc(${baseBottom + lift}px + env(safe-area-inset-bottom, 0px))`, "important");
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(update);
+      observer.observe(footer);
+    }
   };
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
