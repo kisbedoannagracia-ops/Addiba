@@ -21,3 +21,8 @@ button, a, input, select, textarea {
   bottom: calc(18px + var(--addiba-safe-bottom)) !important;
   right: calc(18px + var(--addiba-safe-right)) !important;
 }
+
+.addiba-install, .zaamarket-install-button {
+  right: calc(12px + var(--addiba-safe-right)) !important;
+  bottom: calc(12px + var(--addiba-safe-bottom)) !important;
+}
