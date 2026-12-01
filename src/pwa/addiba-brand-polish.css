@@ -412,3 +412,59 @@ body.zaamarket-page header nav a:focus-visible {
     background:#20bd83!important;
   }
 }
+
+
+/* EFFET TACTILE TRANSLUCIDE — toutes les pages publiques ZAAMARKET,
+   ALTEVA et TURINEX. Le vert est un voile léger, jamais un bloc opaque.
+   Le texte reste blanc ; aucun cadre ni contour. */
+body.addiba-brand-zaamarket header nav a,
+body.addiba-brand-alteva header nav a,
+body.addiba-brand-turinex header nav a,
+body.zaamarket-page header nav a {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+body.addiba-brand-zaamarket header nav a[aria-current="page"],
+body.addiba-brand-alteva header nav a[aria-current="page"],
+body.addiba-brand-turinex header nav a[aria-current="page"],
+body.zaamarket-page header nav a[aria-current="page"] {
+  background-color:transparent!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+@media (hover:hover) and (pointer:fine) {
+  body.addiba-brand-zaamarket header nav a:hover,
+  body.addiba-brand-zaamarket header nav a:focus-visible,
+  body.addiba-brand-alteva header nav a:hover,
+  body.addiba-brand-alteva header nav a:focus-visible,
+  body.addiba-brand-turinex header nav a:hover,
+  body.addiba-brand-turinex header nav a:focus-visible,
+  body.zaamarket-page header nav a:hover,
+  body.zaamarket-page header nav a:focus-visible {
+    background-color:rgba(32,189,131,.28)!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    text-decoration:none!important;
+  }
+}
+@media (pointer:coarse) {
+  body.addiba-brand-zaamarket header nav a:active,
+  body.addiba-brand-alteva header nav a:active,
+  body.addiba-brand-turinex header nav a:active,
+  body.zaamarket-page header nav a:active {
+    background-color:rgba(32,189,131,.28)!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    text-decoration:none!important;
+    -webkit-tap-highlight-color:transparent!important;
+  }
+}
