@@ -1,0 +1,174 @@
+/* ADDIBA — couche responsive commune à toutes les pages.
+   Ne remplace jamais les couleurs, les héros, les composants métier ou l'identité d'une marque. */
+.addiba-alteva-layout{
+  --layout-navy:#101f3c;
+  --layout-blue:#1b365c;
+  --layout-green:#20bd83;
+  --layout-orange:#f5a623;
+  --layout-paper:#f5f7fb;
+  --layout-ink:#17243c;
+  --layout-muted:#697386;
+  --layout-line:#e7eaf0;
+  box-sizing:border-box;
+  max-width:100%;
+  overflow-x:clip;
+}
+.addiba-alteva-layout *,
+.addiba-alteva-layout *::before,
+.addiba-alteva-layout *::after{box-sizing:border-box}
+.addiba-alteva-layout img,
+.addiba-alteva-layout video,
+.addiba-alteva-layout iframe,
+.addiba-alteva-layout canvas{max-width:100%}
+.addiba-alteva-layout input,
+.addiba-alteva-layout select,
+.addiba-alteva-layout textarea,
+.addiba-alteva-layout button{font:inherit;max-width:100%}
+.addiba-alteva-layout a:focus-visible,
+.addiba-alteva-layout button:focus-visible,
+.addiba-alteva-layout input:focus-visible,
+.addiba-alteva-layout select:focus-visible,
+.addiba-alteva-layout textarea:focus-visible{
+  outline:3px solid var(--layout-green);
+  outline-offset:3px;
+}
+.addiba-alteva-layout header,
+.addiba-alteva-layout .site-header{
+  max-width:100%;
+}
+.addiba-alteva-layout main{min-width:0;max-width:100%}
+.addiba-alteva-layout table{max-width:100%;border-collapse:collapse}
+.addiba-alteva-layout .table-wrap,
+.addiba-alteva-layout .table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.addiba-alteva-layout .table-wrap table,
+.addiba-alteva-layout .table-responsive table{min-width:560px}
+.addiba-alteva-layout .grid,
+.addiba-alteva-layout .content-grid,
+.addiba-alteva-layout .contact-grid,
+.addiba-alteva-layout .stats,
+.addiba-alteva-layout .brand-grid,
+.addiba-alteva-layout .portal-grid,
+.addiba-alteva-layout .feature-grid{min-width:0}
+.addiba-alteva-layout .card,
+.addiba-alteva-layout .panel,
+.addiba-alteva-layout .content-card,
+.addiba-alteva-layout .auth-card{min-width:0;max-width:100%}
+
+/* Identités de marque : ces règles restent confinées à leurs propres pages. */
+body.zaamarket-page{--layout-green:#f5a623;--layout-orange:#f5a623}
+body.zaamarket-page header,
+body.zaamarket-page .site-header{background:#111!important;color:#fff!important}
+body.zaamarket-page .logo,
+body.zaamarket-page header .logo{color:#fff!important}
+body.zaamarket-page .logo>span,
+body.zaamarket-page header .logo>span{color:#f5a623!important}
+/* TURINEX : accent doré réservé à la marque, sur toutes ses pages. */
+body.turinex-page{--layout-green:#e6a34d;--layout-orange:#e6a34d}
+body.turinex-page .logo>span{color:#e6a34d!important}
+body.turinex-page header nav a[aria-current=page]{color:#e6a34d!important}
+body.turinex-page .eyebrow{color:#f2c27d}
+body.turinex-page .btn:not(.secondary):not(.alt){background:#e6a34d;color:#17243a}
+body.turinex-page .card-icon,
+body.turinex-page .icon{background:#fff3e2;color:#a86a25}
+
+/* Adaptation de mise en page mobile sans recolorer ni supprimer le contenu des héros. */
+@media(max-width:760px){
+  .addiba-alteva-layout{overflow-x:clip}
+  .addiba-alteva-layout header,
+  .addiba-alteva-layout .site-header{max-width:100%;min-width:0}
+  .addiba-alteva-layout main{width:100%;min-width:0}
+  .addiba-alteva-layout .wrap,
+  .addiba-alteva-layout .container{max-width:100%;min-width:0}
+  .addiba-alteva-layout section{scroll-margin-top:82px}
+  .addiba-alteva-layout .grid,
+  .addiba-alteva-layout .content-grid,
+  .addiba-alteva-layout .contact-grid,
+  .addiba-alteva-layout .stats,
+  .addiba-alteva-layout .brand-grid,
+  .addiba-alteva-layout .portal-grid,
+  .addiba-alteva-layout .feature-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    min-width:0;
+  }
+  .addiba-alteva-layout .layout{grid-template-columns:minmax(0,1fr)}
+  .addiba-alteva-layout .sidebar{max-width:100%;min-width:0}
+  .addiba-alteva-layout input,
+  .addiba-alteva-layout select,
+  .addiba-alteva-layout textarea{width:100%;min-width:0;font-size:16px}
+  .addiba-alteva-layout button{min-height:42px}
+  .addiba-alteva-layout .toolbar{grid-template-columns:minmax(0,1fr)}
+  .addiba-alteva-layout .hero-grid{min-width:0}
+  .addiba-alteva-layout .hero-copy{min-width:0;max-width:100%}
+  .addiba-alteva-layout h1,
+  .addiba-alteva-layout h2,
+  .addiba-alteva-layout h3{overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+  .addiba-alteva-layout .wrap,
+  .addiba-alteva-layout .container{padding-left:16px;padding-right:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .addiba-alteva-layout *,
+  .addiba-alteva-layout *::before,
+  .addiba-alteva-layout *::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+/* ADDIBA GLOBAL DESIGN SYSTEM — applied to every public brand page */
+.addiba-alteva-layout,body.zaamarket-page,body.turinex-page{
+ --addiba-navy:#101f3c!important;--addiba-blue:#1b365c!important;--addiba-green:#20bd83!important;
+ --addiba-paper:#f5f7fb!important;--addiba-ink:#17243c!important;--addiba-muted:#647087!important;
+ --layout-navy:#101f3c!important;--layout-blue:#1b365c!important;--layout-green:#20bd83!important;
+ --layout-paper:#f5f7fb!important;--layout-ink:#17243c!important;--layout-muted:#647087!important;
+ background:#f5f7fb!important;color:#17243c!important;
+}
+.addiba-alteva-layout header,.addiba-alteva-layout .site-header,
+body.zaamarket-page header,body.zaamarket-page .site-header,
+body.turinex-page header,body.turinex-page .site-header{
+ background:#101f3c!important;color:#fff!important;border-color:rgba(255,255,255,.14)!important;
+}
+.addiba-alteva-layout header a,.addiba-alteva-layout .site-header a,
+body.zaamarket-page header a,body.zaamarket-page .site-header a,
+body.turinex-page header a,body.turinex-page .site-header a{color:#fff!important}
+.addiba-alteva-layout header a:hover,.addiba-alteva-layout header a[aria-current="page"],
+body.zaamarket-page header a:hover,body.zaamarket-page header a[aria-current="page"],
+body.turinex-page header a:hover,body.turinex-page header a[aria-current="page"]{color:#20bd83!important}
+.addiba-alteva-layout .hero,.addiba-alteva-layout .hero-section,
+body.zaamarket-page .zaa-hero,body.zaamarket-page .hero,
+body.turinex-page .hero{
+ background:linear-gradient(125deg,#101f3c 0%,#172f52 56%,#1b365c 100%)!important;color:#fff!important;
+}
+.addiba-alteva-layout .hero h1 em,.addiba-alteva-layout .hero .accent,
+body.zaamarket-page .zaa-hero h1 span,body.zaamarket-page .zaa-eyebrow,
+body.turinex-page .hero h1 em,body.turinex-page .eyebrow{color:#20bd83!important}
+.addiba-alteva-layout .btn:not(.secondary),.addiba-alteva-layout .button-primary,
+.addiba-alteva-layout .primary,body.zaamarket-page .zaa-button:not(.zaa-button-secondary),
+body.turinex-page .btn:not(.secondary):not(.alt){
+ background:#20bd83!important;border-color:#20bd83!important;color:#101f3c!important;
+}
+.addiba-alteva-layout .card,.addiba-alteva-layout .panel,.addiba-alteva-layout .content-card,
+body.zaamarket-page .zaa-category-card,body.zaamarket-page .zaa-card,
+body.turinex-page .card{
+ background:#fff!important;border-color:#e2e8f0!important;color:#17243c!important;
+ box-shadow:0 10px 30px rgba(16,31,60,.07)!important;
+}
+.addiba-alteva-layout .card h2,.addiba-alteva-layout .card h3,
+body.zaamarket-page .zaa-category-card h3,body.turinex-page .card h3{color:#101f3c!important}
+.addiba-alteva-layout .card a,body.zaamarket-page .zaa-category-link,
+body.turinex-page .card a{color:#16865f!important}
+.addiba-alteva-layout footer,body.zaamarket-page footer,body.turinex-page footer{
+ background:#101f3c!important;color:#fff!important;border-color:rgba(255,255,255,.12)!important;
+}
+.addiba-alteva-layout footer a,body.zaamarket-page footer a,body.turinex-page footer a{color:#20bd83!important}
+body.zaamarket-page .market-menu-toggle,body.zaamarket-page .toggle,body.zaamarket-page #menuToggle,
+body.turinex-page .menu-toggle,.addiba-alteva-layout .menu-toggle{
+ background:#20bd83!important;color:#101f3c!important;border:1px solid #20bd83!important;
+}
+body.zaamarket-page .market-menu-toggle span,body.zaamarket-page .toggle span,
+body.turinex-page .menu-toggle span,.addiba-alteva-layout .menu-toggle span{background:#101f3c!important}
+body.zaamarket-page .zaa-cta,body.turinex-page .cta{background:linear-gradient(120deg,#101f3c,#1b365c)!important}
+body.zaamarket-page .zaa-cta .zaa-eyebrow,body.turinex-page .cta strong{color:#20bd83!important}
+body.turinex-page .card-icon{background:rgba(32,189,131,.12)!important;color:#16865f!important}

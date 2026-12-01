@@ -5,8 +5,12 @@ const config: CapacitorConfig = {
   appName: "ADDIBA",
   webDir: "www",
   backgroundColor: "#101f3c",
-  ios: { contentInset: "automatic" },
-  android: { allowMixedContent: false }
+  ios: {
+    contentInset: "automatic"
+  },
+  android: {
+    allowMixedContent: false
+  }
 };
 
 export default config;

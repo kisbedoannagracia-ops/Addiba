@@ -10,9 +10,12 @@
 <link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
 <link rel="stylesheet" href="./src/features/company/company.css">
-  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261130-menu-4">
+
+<link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
 </head>
-<body>
+<body class="addiba-alteva-layout">
 <div class="company-shell">
   <aside class="company-sidebar" id="company-sidebar">
     <a class="company-brand" href="index.html">ADDI<span>BA</span></a>
@@ -54,11 +57,8 @@
           <label>Nom de l’entreprise<input name="nom" maxlength="160" required></label>
           <label>Secteur d’activité<input name="secteur" maxlength="160"></label>
           <label>Pays<input name="pays" maxlength="100" required></label>
-          <label>Ville<input name="ville" maxlength="120"></label>
-          <label>Adresse<input name="adresse" maxlength="250"></label>
           <label>E-mail professionnel<input name="email" type="email" maxlength="254"></label>
           <label>Téléphone<input name="telephone" maxlength="40"></label>
-          <label class="company-wide">Description<textarea name="description" rows="4" maxlength="3000"></textarea></label>
           <p class="company-wide company-help" id="company-profile-help">Seuls le propriétaire et l’administrateur de l’entreprise peuvent modifier cette fiche.</p>
           <button class="company-primary" type="submit" id="company-profile-save">Enregistrer les modifications</button>
         </form>
@@ -120,7 +120,7 @@
     <footer class="company-footer">ADDIBA · Espace professionnel · Accès soumis à validation et aux autorisations de votre entreprise</footer>
   </main>
 </div>
-<script type="module" src="./src/features/company/company.js"></script>
+<script type="module" src="./src/features/company/company.js?v=20261130-company-finance-full-history-1"></script>
 <script src="./src/pwa/addiba-pwa.js" defer></script>
-  <script src="./src/pwa/addiba-navigation.js" defer></script>
+  <script src="./src/pwa/addiba-navigation.js?v=20261130-menu-4" defer></script>
 </body></html>

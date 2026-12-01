@@ -25,34 +25,47 @@ jobs:
     steps:
       - name: Récupérer ADDIBA
         uses: actions/checkout@v4
-      - name: Installer Node.js 22
+
+      - name: Installer Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
+
       - name: Installer Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
+
       - name: Installer Android SDK
         uses: android-actions/setup-android@v3
-      - name: Installer les dépendances
+        with:
+          cmdline-tools-version: 15859902
+          packages: platform-tools
+
+      - name: Installer les dépendances JavaScript
         run: npm install --no-audit --no-fund
-      - name: Préparer les fichiers web
+
+      - name: Préparer les fichiers web pour l'application
         run: npm run build:mobile
-      - name: Générer le projet Android
+
+      - name: Générer le projet Android Capacitor
         run: npx cap add android
+
       - name: Synchroniser Capacitor
         run: npx cap sync android
-      - name: Installer Android SDK 36
+
+      - name: Installer Android API 37
         run: |
           yes | sdkmanager --licenses
           sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
       - name: Construire l'APK de test
         run: |
           cd android
           ./gradlew --no-daemon --stacktrace assembleDebug
-      - name: Publier l'APK
+
+      - name: Publier l'APK comme artefact téléchargeable
         uses: actions/upload-artifact@v4
         with:
           name: ADDIBA-Android-debug

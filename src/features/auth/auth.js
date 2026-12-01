@@ -69,7 +69,7 @@ async function getAccountState(userId) {
   if (profile.role === "fondateur") return { kind: "founder", profile };
 
   const { data: membershipRows, error: membershipError } = await supabase
-    .from("membres_entreprises").select("entreprise_id,role,statut,created_at")
+    .from("membres_entreprises").select("entreprise_id,role,statut")
     .eq("utilisateur_id", userId).order("created_at", { ascending: true }).limit(100);
   if (membershipError) throw membershipError;
   const activeMemberships = (membershipRows || []).filter(row => row.statut === "actif");
@@ -204,8 +204,14 @@ if (registerForm) {
       }
 
       const password = String(form.get("password") || "");
+      const passwordConfirm = String(form.get("password-confirm") || "");
       if (password.length < 8) {
         showNotice("Choisissez un mot de passe d'au moins 8 caractères.");
+        return;
+      }
+      if (password !== passwordConfirm) {
+        showNotice("Les deux mots de passe ne correspondent pas.");
+        $("#password-confirm")?.focus();
         return;
       }
 
@@ -238,25 +244,6 @@ if (registerForm) {
 }
 
 const loginForm = $("#login-form");
-
-function requestedNextPage() {
-  const requested = new URLSearchParams(window.location.search).get("next");
-  return requested === "alteva-outils.html" ? "alteva-outils.html" : null;
-}
-
-// ALTEVA applique son propre contrôle de session sur la page des outils.
-// Ici, on vérifie uniquement que Supabase reconnaît bien l'utilisateur.
-if (loginForm && requestedNextPage()) {
-  try {
-    const { data: { user }, error } = await supabase.auth.getUser();
-    if (error) throw error;
-    if (user) window.location.replace(requestedNextPage());
-  } catch (error) {
-    console.error("Vérification de la session ADDIBA avant retour ALTEVA", error);
-    showNotice("Impossible de vérifier votre session ADDIBA. Actualisez la page puis réessayez.");
-  }
-}
-
 if (loginForm) {
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -272,26 +259,40 @@ if (loginForm) {
       });
       if (error) throw error;
 
-      // Les outils ALTEVA vérifient eux-mêmes la session Supabase.
-      // Éviter une dépendance inutile à la lecture du profil avant le retour.
-      if (requestedNextPage()) {
-        // Vérifier la session avant de quitter la page de connexion.
-        const { data: persisted, error: sessionError } = await supabase.auth.getSession();
-        if (sessionError) throw sessionError;
-        if (!persisted.session || persisted.session.user.id !== data.user.id) {
-          throw new Error("La connexion a réussi, mais la session n'a pas été conservée sur cet appareil. Actualise la page et réessaie.");
+      const requestedNext = new URLSearchParams(window.location.search).get("next");
+      // Ne reprendre qu'une destination interne explicitement autorisée.
+      // Le paramètre de version utilisé pour le cache reste compatible.
+      if (requestedNext) {
+        try {
+          const destination = new URL(requestedNext, window.location.href);
+          const allowedTools = new Set([
+            "developpement_web",
+            "applications_mobiles",
+            "intelligence_artificielle",
+            "cybersecurite",
+            "transformation_numerique",
+            "recherche_innovation"
+          ]);
+          const safeAltevaDestination =
+            destination.origin === window.location.origin &&
+            destination.pathname === "/alteva-outils.html" &&
+            allowedTools.has(destination.searchParams.get("outil"));
+          if (safeAltevaDestination) {
+            window.location.assign(destination.pathname + destination.search);
+            return;
+          }
+        } catch {
+          // Une destination mal formée ne doit pas interrompre la connexion.
         }
-        window.location.assign(new URL(requestedNextPage(), document.baseURI).href);
-        return;
       }
 
       const state = await getAccountState(data.user.id);
       if (state.kind === "company_pending") window.location.href = "demande-attente.html";
-      else if (state.kind === "founder") window.location.href = requestedNextPage() || "espace-fondateur.html";
-      else if (state.kind === "company_approved") window.location.href = requestedNextPage() || "espace-entreprise.html";
+      else if (state.kind === "founder") window.location.href = "espace-fondateur.html";
+      else if (state.kind === "company_approved") window.location.href = "espace-entreprise.html";
       else if (state.kind === "company_refused") showNotice("La demande de votre entreprise a été refusée. Contactez l’administration ADDIBA.");
       else if (state.kind === "company_suspended" || state.kind === "company_unavailable") showNotice("L’accès professionnel de votre entreprise n’est pas actif. Contactez l’administration ADDIBA.");
-      else if (state.kind === "no_company") { if (requestedNextPage()) window.location.href = requestedNextPage(); else showNotice("Compte connecté. Aucun dossier entreprise n'est associé à ce compte.", "success"); }
+      else if (state.kind === "no_company") showNotice("Compte connecté. Aucun dossier entreprise n'est associé à ce compte.", "success");
       else showNotice("Compte connecté, mais le profil n'est pas encore disponible. Contactez l'administration ADDIBA.");
     } catch (error) {
       console.error("Erreur de connexion ADDIBA", error);
@@ -334,7 +335,16 @@ if (waitingStatus) {
 
 const logoutButton = $("#logout-button");
 logoutButton?.addEventListener("click", async () => {
-  const { error } = await supabase.auth.signOut();
-  if (error) showNotice("La déconnexion a échoué. Réessayez.");
-  else window.location.href = "connexion.html";
+  logoutButton.disabled = true;
+  logoutButton.textContent = "Déconnexion…";
+  try {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+    window.location.href = "connexion.html";
+  } catch (error) {
+    console.error("Erreur de déconnexion ADDIBA", error);
+    showNotice("La déconnexion a échoué. Vérifiez votre connexion puis réessayez.");
+    logoutButton.disabled = false;
+    logoutButton.textContent = "Se déconnecter";
+  }
 });

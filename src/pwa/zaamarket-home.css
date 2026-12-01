@@ -1,0 +1,44 @@
+/* Accueil ZAAMARKET uniquement — les autres pages ne chargent pas ce fichier. */
+body.zaamarket-home-page{background:#f5f7fb!important;color:#17243a!important}
+body.zaamarket-home-page .home-wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+body.zaamarket-home-page .home-hero{padding:clamp(60px,8vw,105px) 0;background:linear-gradient(125deg,#101f3c,#1b365c);color:#fff}
+body.zaamarket-home-page .home-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:42px;align-items:center}
+body.zaamarket-home-page .home-kicker{margin:0 0 16px;color:#20bd83;font-size:12px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+body.zaamarket-home-page .home-hero h1{max-width:760px;margin:0 0 20px;color:#fff;font-size:clamp(42px,6vw,70px);font-weight:900;letter-spacing:-.04em;line-height:1.08}
+body.zaamarket-home-page .home-hero h1 span{color:#20bd83}
+body.zaamarket-home-page .home-lead{max-width:680px;color:rgba(255,255,255,.82);font-size:18px;line-height:1.8}
+body.zaamarket-home-page .home-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+body.zaamarket-home-page .home-btn{display:inline-flex;min-height:49px;align-items:center;justify-content:center;padding:12px 20px;border:1px solid #20bd83;border-radius:9px;background:#20bd83;color:#101f3c!important;font-weight:850;text-decoration:none}
+body.zaamarket-home-page .home-btn.alt{border-color:rgba(255,255,255,.55);background:transparent;color:#fff!important}
+body.zaamarket-home-page .home-status{margin-top:22px;color:rgba(255,255,255,.75);font-size:13px}
+body.zaamarket-home-page .home-showcase{padding:23px;border:1px solid rgba(255,255,255,.18);border-radius:18px;background:rgba(255,255,255,.07)}
+body.zaamarket-home-page .home-showcase h2{margin:0 0 15px;color:#fff;font-size:17px}
+body.zaamarket-home-page .home-showcase article{margin-top:10px;padding:15px;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(5,15,30,.25)}
+body.zaamarket-home-page .home-showcase b{color:#fff}
+body.zaamarket-home-page .home-showcase p{margin:4px 0 0;color:rgba(255,255,255,.7);font-size:12px}
+body.zaamarket-home-page .home-section{padding:clamp(55px,7vw,82px) 0}
+body.zaamarket-home-page .home-soft{background:#fff}
+body.zaamarket-home-page .home-heading{max-width:740px;margin:0 auto 34px;text-align:center}
+body.zaamarket-home-page .home-heading h2{margin:0;color:#101f3c;font-size:clamp(28px,4vw,39px);font-weight:850;line-height:1.2}
+body.zaamarket-home-page .home-heading p{color:#66758b;line-height:1.7}
+body.zaamarket-home-page .home-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+body.zaamarket-home-page .home-category{min-height:175px;padding:22px;border:1px solid #e2e8f0;border-bottom:3px solid #1b365c;border-radius:14px;background:#fff;text-decoration:none}
+body.zaamarket-home-page .home-category small{display:block;margin-bottom:14px;color:#20a879;font-weight:900}
+body.zaamarket-home-page .home-category h3{margin:0 0 8px;color:#101f3c;font-size:17px}
+body.zaamarket-home-page .home-category p{margin:0;color:#66758b;font-size:13px;line-height:1.6}
+body.zaamarket-home-page .home-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+body.zaamarket-home-page .home-three article{padding:23px;border:1px solid #e2e8f0;border-radius:14px;background:#f5f7fb}
+body.zaamarket-home-page .home-three h3{margin:0 0 8px;color:#101f3c}
+body.zaamarket-home-page .home-three p{margin:0;color:#66758b;font-size:14px;line-height:1.7}
+body.zaamarket-home-page .home-seller{padding:60px 0;background:#101f3c;color:#fff}
+body.zaamarket-home-page .home-seller .home-wrap{display:flex;align-items:center;justify-content:space-between;gap:25px}
+body.zaamarket-home-page .home-seller h2{margin:0;color:#fff;font-size:clamp(27px,4vw,38px)}
+body.zaamarket-home-page .home-seller p{color:rgba(255,255,255,.75)}
+body.zaamarket-home-page .home-footer{padding:23px 0;background:#0b172b;color:rgba(255,255,255,.7);font-size:13px}
+body.zaamarket-home-page .home-footer .home-wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.zaamarket-home-page .home-footer a{color:#20bd83;text-decoration:none;font-weight:800}
+body.zaamarket-home-page .site-header .logo span{color:#20bd83!important}
+body.zaamarket-home-page .site-header .main-nav a{color:#fff!important}
+@media(max-width:900px){body.zaamarket-home-page .home-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){body.zaamarket-home-page .home-wrap{width:calc(100% - 36px)}body.zaamarket-home-page .home-grid{grid-template-columns:1fr;gap:28px}body.zaamarket-home-page .home-hero{padding:55px 0}body.zaamarket-home-page .home-hero h1{font-size:clamp(40px,11vw,58px)}body.zaamarket-home-page .home-actions{flex-direction:column}body.zaamarket-home-page .home-btn{width:100%}body.zaamarket-home-page .home-three{grid-template-columns:1fr}body.zaamarket-home-page .home-seller .home-wrap{align-items:stretch;flex-direction:column}}
+@media(max-width:390px){body.zaamarket-home-page .home-categories{grid-template-columns:1fr}}

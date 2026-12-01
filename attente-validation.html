@@ -227,9 +227,13 @@ footer strong { color:var(--green); }
   .status-container { padding:28px 18px; }
 }
 </style>
+<link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css">
+
+<link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
 </head>
 
-<body>
+<body class="addiba-alteva-layout">
 
 <header>
   <a href="index.html" class="brand-logo" aria-label="ADDIBA - Accueil">
@@ -246,7 +250,7 @@ footer strong { color:var(--green); }
   <nav id="mainNav">
     <a href="index.html">Accueil</a>
     <a href="index.html#marques">Nos marques</a>
-    <a href="àpropos.html">À propos</a>
+    <a href="a-propos.html">À propos</a>
     <a href="index.html#vision-mission">Vision et mission</a>
     <a href="connexion.html">Espace fondateur</a>
     <a href="contact.html">Contact</a>
@@ -310,7 +314,7 @@ footer strong { color:var(--green); }
   <div class="footer-links">
     <a href="index.html">Accueil</a>
     <a href="index.html#marques">Nos marques</a>
-    <a href="àpropos.html">À propos</a>
+    <a href="a-propos.html">À propos</a>
     <a href="contact.html">Contact</a>
     <a href="connexion.html">Espace fondateur</a>
   </div>
@@ -339,6 +343,7 @@ mainNav.querySelectorAll("a").forEach(function(link) {
 });
 </script>
 
+<script src="./src/pwa/addiba-navigation.js" defer></script>
 </body>
 </html>
   

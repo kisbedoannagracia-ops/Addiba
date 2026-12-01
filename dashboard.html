@@ -113,10 +113,38 @@ button,input,textarea,select{font:inherit}
   .section{padding:18px}
   .founder div:last-child{display:none}
 }
+
+/* Centrage réel et lisibilité du lien de retour et du nom du fondateur */
+.topbar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:18px 24px;text-align:center}
+.topbar-heading{position:relative;display:flex!important;align-items:center;justify-content:center;width:100%;min-height:44px;text-align:center}
+.topbar-heading>div{text-align:center}
+.topbar-heading h2{color:#101f3c;font-size:20px;font-weight:800;line-height:1.35;text-align:center}
+.topbar-heading small{display:block;color:#40516b;font-size:14px;font-weight:600;line-height:1.4;text-align:center}
+.back-group-link{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;min-height:48px;margin:0 auto;padding:12px 20px;border-radius:10px;background:#192e50;color:#fff!important;border:2px solid #192e50;text-align:center;text-decoration:none;font-size:16px;font-weight:800;line-height:1.4;white-space:normal}
+.back-group-link:focus-visible{outline:3px solid #20bd83;outline-offset:3px}
+.founder{justify-self:auto;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-width:0;text-align:center}
+.founder .founder-label{display:block!important;text-align:center}
+.founder strong{display:block;color:#101f3c;font-size:17px;font-weight:800;line-height:1.4;text-align:center;white-space:normal}
+.founder small{display:block;color:#33445e;font-size:14px;font-weight:700;line-height:1.4;text-align:center}
+@media(max-width:700px){
+  .topbar{gap:11px;padding:14px 14px}
+  .topbar-heading{padding:0 45px;min-height:46px}
+  .topbar-heading h2{font-size:17px}
+  .topbar-heading small{font-size:13px}
+  .topbar-heading .mobile-menu{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+  .back-group-link{width:100%;max-width:360px;min-height:48px;padding:12px 14px;font-size:15px}
+  .founder{justify-content:center;width:100%;gap:10px}
+  .founder .founder-label{display:block!important}
+  .founder strong{font-size:16px}
+}
 </style>
+
+<link rel="stylesheet" href="./src/pwa/addiba-alteva-layout.css">
+  <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
+<link rel="stylesheet" href="./src/pwa/addiba-mobile.css?v=20261201-install-everywhere">
 </head>
 
-<body>
+<body class="addiba-alteva-layout">
 <div class="overlay" id="overlay"></div>
 
 <aside class="sidebar" id="sidebar">
@@ -144,13 +172,14 @@ button,input,textarea,select{font:inherit}
 
 <div class="main">
 <header class="topbar">
-  <div style="display:flex;align-items:center;gap:13px">
+  <div class="topbar-heading" style="display:flex;align-items:center;gap:13px">
     <button class="mobile-menu" id="mobileMenu" type="button">☰</button>
     <div><h2>Administration ADDIBA</h2><small>Espace réservé au fondateur</small></div>
   </div>
+  <a class="back-group-link" href="index.html">← Retour au groupe ADDIBA</a>
   <div class="founder">
     <div class="avatar">F</div>
-    <div><strong id="founderName">Fondateur ADDIBA</strong><small>Fondateur</small></div>
+    <div class="founder-label"><strong id="founderName">Fondateur ADDIBA</strong><small>Fondateur</small></div>
   </div>
 </header>
 
@@ -1070,5 +1099,6 @@ $("financeDate").value=new Date().toISOString().slice(0,10);
 $("currentYear").textContent=new Date().getFullYear();
 initialiserDashboard();
 </script>
+<script src="./src/pwa/addiba-pwa.js?v=20261201-bottom-right-visible" defer></script>
 </body>
 </html>

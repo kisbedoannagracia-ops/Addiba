@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#101f3c">
   <meta name="description" content="ZAAMARKET, un projet de marketplace du groupe ADDIBA pensé au Burkina Faso avec une ambition pour l'Afrique de l'Ouest. Vêtements, chaussures, cosmétiques et accessoires téléphone.">
-  <title>ZAAMARKET | Le commerce sans frontières | Accueil</title>
+  <title>ZAAMARKET | Le commerce sans frontières</title>
   <style>
     :root {
-      --black: #111111;
-      --black-soft: #1d1d1d;
-      --orange: #f5a623;
+      --black: #101f3c;
+      --black-soft: #1b365c;
+      --orange: #20bd83;
       --white: #ffffff;
-      --text: #202020;
-      --muted: #666666;
-      --surface: #f6f6f6;
-      --line: #e9e9e9;
+      --text: #17243a;
+      --muted: #65738a;
+      --surface: #f5f7fb;
+      --line: #e2e8f0;
       --content: 1120px;
     }
 
@@ -64,14 +64,12 @@
     }
     .main-nav a:hover,
     .main-nav a:focus-visible { color: var(--orange); }
-    .market-menu-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff10;color:#fff;font-size:21px;cursor:pointer}
-    .market-menu-toggle:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
     .hero {
       color: var(--white);
       text-align: center;
       padding: 100px 0;
-      background: linear-gradient(135deg, #111111 0%, #30291f 100%);
+      background: linear-gradient(135deg, #101f3c 0%, #1b365c 100%);
     }
     .eyebrow {
       color: var(--orange);
@@ -101,46 +99,6 @@
       flex-wrap: wrap;
       margin-top: 30px;
     }
-    .seller-actions {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      max-width: 760px;
-      margin: 28px auto 0;
-    }
-    .seller-action {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 112px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--white);
-      text-align: center;
-      text-decoration: none;
-      gap: 6px;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .seller-action:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(0,0,0,.08);
-    }
-    .seller-action strong { font-size: 16px; }
-    .seller-action span { color: var(--muted); font-size: 13px; line-height: 1.5; }
-    .seller-action.primary {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: var(--black);
-    }
-    .seller-action.primary span { color: #38280d; }
-    .seller-action.secondary {
-      background: var(--black-soft);
-      border-color: var(--black-soft);
-      color: var(--white);
-    }
-    .seller-action.secondary span { color: #e5e5e5; }
     .button {
       display: inline-block;
       padding: 12px 23px;
@@ -194,8 +152,8 @@
       padding: 18px 20px;
       border-left: 4px solid var(--orange);
       border-radius: 0 8px 8px 0;
-      background: #fff7e9;
-      color: #554323;
+      background: #eaf8f2;
+      color: #17243a;
     }
     .soft-section { background: var(--surface); }
     .category-grid,
@@ -231,7 +189,7 @@
     }
     .site-footer {
       padding: 26px 0;
-      background: #090909;
+      background: #101f3c;
       color: #dddddd;
       text-align: center;
       font-size: 14px;
@@ -244,19 +202,11 @@
       .feature-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 650px) {
-      .header-inner { justify-content: space-between; gap:12px; }
-      .market-menu-toggle{display:inline-flex}
-      .main-nav { display:none; flex:0 0 100%; width:100%; flex-direction:column; align-items:stretch; gap:0; padding-top:8px; }
-      .main-nav.is-open{display:flex}
-      .main-nav a{min-height:44px;display:flex;align-items:center;padding:9px 12px;border-radius:8px}
-      .main-nav a:hover{background:#ffffff12}
+      .header-inner { justify-content: center; }
+      .main-nav { justify-content: center; gap: 12px 16px; }
       .hero { padding: 72px 0; }
       .hero-copy { font-size: 16px; }
       section { padding: 56px 0; }
-    }
-    @media (max-width: 650px) {
-      .seller-actions { grid-template-columns: 1fr; gap: 12px; }
-      .seller-action { min-height: 96px; }
     }
     @media (max-width: 420px) {
       .category-grid { grid-template-columns: 1fr; }
@@ -266,23 +216,23 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
-      .actions .button-secondary{color:#fff;border-color:#777}
-    @media(max-width:650px){.actions .button{width:100%;text-align:center}}
   </style>
-
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./src/pwa/addiba-mobile.css">
-  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css">
-<link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css?v=20261129a">
+  <link rel="stylesheet" href="./src/pwa/zaamarket-addiba-platform.css?v=20261201-menu-fix-2">
 </head>
-<body>
+<body class="zaamarket-page">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="#accueil" aria-label="ZAAMARKET, accueil">ZAA<span>MARKET</span></a>
-      <button class="market-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="zaamarket-navigation">☰</button>
-      <nav class="main-nav" id="zaamarket-navigation" aria-label="Navigation principale"><a href="zaamarket.html">Accueil</a><a href="zaamarket-apropos.html">À propos</a><a href="zaamarket-categories.html">Catégories</a><a href="zaamarket-approche.html">Notre approche</a><a href="zaamarket-services.html">Services</a><a href="zaamarket-vendeurs.html">Vendeurs</a>
-      <a href="zaamarket-panier.html">Mon panier</a><a href="index.html">Groupe ADDIBA</a></nav>
+      <a class="logo" href="./zaamarket.html" aria-label="ZAAMARKET, accueil">ZAA<span>MARKET</span></a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="./zaamarket.html">Accueil</a>
+        <a href="./zaamarket-apropos.html">À propos</a>
+        <a href="./zaamarket-categories.html">Catégories</a>
+        <a href="./zaamarket-approche.html">Notre approche</a>
+        <a href="./zaamarket-services.html">Services</a>
+        <a href="./zaamarket-vendeurs.html">Vendeurs</a>
+        <a href="./zaamarket-panier.html">Mon panier</a>
+        <a href="./index.html">Groupe ADDIBA</a>
+      </nav>
     </div>
   </header>
 
@@ -297,21 +247,84 @@
           à travers l'Afrique de l'Ouest.
         </p>
         <div class="actions">
-          <a class="button" href="zaamarket-categories.html">Découvrir les catégories</a>
+          <a class="button" href="#categories">Découvrir les catégories</a>
           <a class="button button-secondary" href="index.html">Découvrir ADDIBA</a>
         </div>
       </div>
     </section>
 
-    
+    <section id="apropos">
+      <div class="container">
+        <div class="section-heading">
+          <h2>À propos de ZAAMARKET</h2>
+        </div>
+        <p class="intro">
+          ZAAMARKET est un projet de marketplace porté par le groupe ADDIBA.
+          Sa vision est de faciliter la découverte de produits, de valoriser
+          les vendeurs et de simplifier la mise en relation avec les acheteurs,
+          en tenant compte des habitudes et des réalités du marché local.
+        </p>
+        <div class="project-status">
+          <strong>Statut du projet :</strong> conception et préparation.
+          Le lancement est envisagé à partir de 2027. Les fonctionnalités
+          commerciales ne sont pas encore annoncées comme disponibles.
+        </div>
+      </div>
+    </section>
 
-    
+    <section class="soft-section" id="categories">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Nos catégories prioritaires</h2>
+          <p class="section-subtitle">Les quatre univers prévus pour commencer.</p>
+        </div>
+        <div class="category-grid">
+          <a class="category-card" href="./zaamarket-vetements.html" style="display:block;text-decoration:none">
+            <h3>Vêtements</h3>
+            <p>Mode, habillement et tenues pour différents styles.</p>
+            <span style="display:inline-block;margin-top:14px;color:var(--black);font-weight:800">Explorer cet univers →</span>
+          </a>
+          <a class="category-card" href="./zaamarket-chaussures.html" style="display:block;text-decoration:none">
+            <h3>Chaussures</h3>
+            <p>Chaussures et modèles adaptés au quotidien.</p>
+            <span style="display:inline-block;margin-top:14px;color:var(--black);font-weight:800">Explorer cet univers →</span>
+          </a>
+          <a class="category-card" href="./zaamarket-cosmetiques.html" style="display:block;text-decoration:none">
+            <h3>Cosmétiques</h3>
+            <p>Produits de beauté, soins et cosmétiques.</p>
+            <span style="display:inline-block;margin-top:14px;color:var(--black);font-weight:800">Explorer cet univers →</span>
+          </a>
+          <a class="category-card" href="./zaamarket-accessoires-telephone.html" style="display:block;text-decoration:none">
+            <h3>Accessoires téléphone</h3>
+            <p>Accessoires et équipements pour téléphones mobiles.</p>
+            <span style="display:inline-block;margin-top:14px;color:var(--black);font-weight:800">Explorer cet univers →</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-    
-
-    
-    
-    
+    <section id="approche">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Une marketplace pensée pour les usages locaux</h2>
+          <p class="section-subtitle">Des orientations envisagées pour le futur service.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Vendeurs et acheteurs</h3>
+            <p>Créer un espace destiné à faciliter la présentation des produits et leur découverte par les acheteurs.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Solutions de paiement</h3>
+            <p>Le Mobile Money et le paiement à la livraison sont des options envisagées, sous réserve de leur intégration et de la validation des partenaires.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Développement progressif</h3>
+            <p>Construire le service par étapes, avec une attention particulière portée à la simplicité, à la confiance et à l'expérience utilisateur.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section class="cta">
       <div class="container">
@@ -325,13 +338,31 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 ZAAMARKET. Une marque du groupe <a href="index.html">ADDIBA</a>.</p>
+  <footer class="zaamarket-full-footer">
+    <div class="zaamarket-footer-inner">
+      <a class="zaamarket-footer-brand" href="./zaamarket.html" aria-label="ZAAMARKET, accueil">ZAA<span>MARKET</span></a>
+      <p class="zaamarket-footer-copy">© 2026 <strong>ZAAMARKET</strong>. Une marque du groupe <a href="./index.html">ADDIBA</a>. Tous droits réservés.</p>
+      <p class="zaamarket-footer-slogan">Le commerce sans frontières. <span>Un groupe. Plusieurs marques. Une vision commune.</span></p>
+      <nav class="zaamarket-footer-access" aria-label="Accès aux espaces ADDIBA">
+        <a href="./connexion.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Espace fondateur</a>
+        <a href="./connexion.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg>Espace entreprise</a>
+        <a href="./inscription.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Inscrire mon entreprise</a>
+      </nav>
+      <div class="zaamarket-footer-social" aria-label="Réseaux sociaux ADDIBA">
+        <div class="zaamarket-footer-social-icons">
+          <span class="zaamarket-social-item" role="img" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.3H7.6v3.1h2.7v8h3.1Z"/></svg></span>
+          <span class="zaamarket-social-item" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <span class="zaamarket-social-item" role="img" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.9a8.2 8.2 0 1 1 16-3.4Z"/><path d="M8.5 8.1c.3-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.9-1.1-1-2-2.3-2.2-3.3-.2-.9.1-1.8.3-2.5Z"/></svg></span>
+          <span class="zaamarket-social-item" role="img" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM3.7 8.5h3v12h-3v-12Zm5 0h2.9v1.6h.1c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.3 2.3 4.3 5.3v7h-3v-6.2c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3v6.3h-3v-12Z"/></svg></span>
+        </div>
+        
+      </div>
+      <div class="zaamarket-footer-links" aria-label="Navigation de pied de page">
+        <a href="./zaamarket.html">Accueil</a><a href="./zaamarket-apropos.html">À propos</a><a href="./zaamarket-categories.html">Catégories</a><a href="./zaamarket-services.html">Services</a><a href="./zaamarket-vendeurs.html">Vendeurs</a><a href="./index.html">Groupe ADDIBA</a><a href="./contact.html">Contact</a>
+      </div>
     </div>
   </footer>
-<script>(()=>{const b=document.querySelector(".market-menu-toggle"),n=document.querySelector("#zaamarket-navigation");if(!b||!n)return;const close=()=>{n.classList.remove("is-open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Ouvrir le menu");b.textContent="☰"};b.addEventListener("click",()=>{const open=n.classList.toggle("is-open");b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");b.textContent=open?"×":"☰"});n.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape")close()})})();</script>
-<script src="./src/pwa/addiba-pwa.js" defer></script>
-  <script src="./src/pwa/addiba-navigation.js" defer></script>
+  <script src="./src/pwa/addiba-navigation.js?v=20261201-menu-fix-3" defer></script>
+  <script src="./src/pwa/zaamarket-install.js?v=20261201-install-size-direct-2" defer></script>
 </body>
 </html>

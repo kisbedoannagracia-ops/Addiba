@@ -36,35 +36,54 @@ function render(){
   root.append(card);
  }
 }
+async function fetchByIds(table, columns, column, ids) {
+ const result=[];
+ for(let i=0;i<ids.length;i+=100){
+  const batch=ids.slice(i,i+100);
+  const {data,error}=await supabase.from(table).select(columns).in(column,batch);
+  if(error)throw error;
+  result.push(...(data||[]));
+ }
+ return result;
+}
 async function load(){
- root.innerHTML='<p class="empty">Chargement des commandes…</p>';
- const {data:ordersData,error}=await supabase.from("za_orders").select("*").order("created_at",{ascending:false}).limit(200);
- if(error)throw error;
- orders=ordersData||[];
+ root.innerHTML='<p class="empty">Chargement de tout l’historique des commandes…</p>';
+ const pageSize=200;let ordersData=[];
+ for(let from=0;;from+=pageSize){
+  const {data:page,error}=await supabase.from("za_orders").select("*")
+   .order("created_at",{ascending:false}).range(from,from+pageSize-1);
+  if(error)throw error;
+  ordersData.push(...(page||[]));
+  if(!page||page.length<pageSize)break;
+ }
+ orders=ordersData;
  if(orders.length){
   const ids=orders.map(x=>x.id);
-  const [sellers,payments]=await Promise.all([
-   supabase.from("za_seller_orders").select("*").in("order_id",ids),
-   supabase.from("za_payments").select("*").in("order_id",ids)
+  const [sellerRows,paymentRows]=await Promise.all([
+   fetchByIds("za_seller_orders","*", "order_id",ids),
+   fetchByIds("za_payments","*", "order_id",ids)
   ]);
-  if(sellers.error)throw sellers.error;if(payments.error)throw payments.error;
-  const sellerIds=(sellers.data||[]).map(x=>x.id);
-  const [items,shipments]=sellerIds.length?await Promise.all([
-   supabase.from("za_order_items").select("*").in("seller_order_id",sellerIds),
-   supabase.from("za_shipments").select("*").in("seller_order_id",sellerIds)
-  ]):[{data:[],error:null},{data:[],error:null}];
-  if(items.error)throw items.error;if(shipments.error)throw shipments.error;
-  const itemMap=new Map();for(const item of items.data||[]){if(!itemMap.has(item.seller_order_id))itemMap.set(item.seller_order_id,[]);itemMap.get(item.seller_order_id).push(item)}
-  const shipmentMap=new Map((shipments.data||[]).map(x=>[x.seller_order_id,x]));
-  const sellerMap=new Map();for(const s of sellers.data||[]){if(!sellerMap.has(s.order_id))sellerMap.set(s.order_id,[]);sellerMap.get(s.order_id).push({...s,items:itemMap.get(s.id)||[],shipment:shipmentMap.get(s.id)})}
-  const paymentMap=new Map();for(const p of payments.data||[]){if(!paymentMap.has(p.order_id))paymentMap.set(p.order_id,[]);paymentMap.get(p.order_id).push(p)}
-  orders=orders.map(o=>{
-   const sellerRows=sellerMap.get(o.id)||[];
-   return {...o,address:o.adresse_livraison,recipient:sellerRows[0]?.destinataire_nom,phone:sellerRows[0]?.destinataire_telephone,sellers:sellerRows,payments:paymentMap.get(o.id)||[],shipments:sellerRows.map(s=>s.shipment).filter(Boolean)};
+  const sellerIds=sellerRows.map(x=>x.id);
+  const [itemRows,shipmentRows]=sellerIds.length?await Promise.all([
+   fetchByIds("za_order_items","*", "seller_order_id",sellerIds),
+   fetchByIds("za_shipments","*", "seller_order_id",sellerIds)
+  ]):[[],[]];
+  const itemMap=new Map();
+  for(const item of itemRows){if(!itemMap.has(item.seller_order_id))itemMap.set(item.seller_order_id,[]);itemMap.get(item.seller_order_id).push(item);}
+  const shipmentMap=new Map(shipmentRows.map(x=>[x.seller_order_id,x]));
+  const sellerMap=new Map();
+  for(const seller of sellerRows){if(!sellerMap.has(seller.order_id))sellerMap.set(seller.order_id,[]);sellerMap.get(seller.order_id).push({...seller,items:itemMap.get(seller.id)||[],shipment:shipmentMap.get(seller.id)});}
+  const paymentMap=new Map();
+  for(const payment of paymentRows){if(!paymentMap.has(payment.order_id))paymentMap.set(payment.order_id,[]);paymentMap.get(payment.order_id).push(payment);}
+  orders=orders.map(order=>{
+   const rows=sellerMap.get(order.id)||[];
+   return {...order,address:order.adresse_livraison,recipient:rows[0]?.destinataire_nom,phone:rows[0]?.destinataire_telephone,sellers:rows,payments:paymentMap.get(order.id)||[],shipments:rows.map(x=>x.shipment).filter(Boolean)};
   });
  }
  stats();render();
+ say(orders.length+" commande(s) chargée(s) — historique complet.");
 }
+
 const {data:{user},error:authError}=await supabase.auth.getUser();
 if(authError||!user){say("Connexion requise. Accès réservé au fondateur ADDIBA.",true);root.innerHTML='<p class="empty">Accès refusé.</p>';}
 else{

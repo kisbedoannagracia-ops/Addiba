@@ -68,3 +68,10 @@
  .company-finance-summary{grid-template-columns:1fr}
 }
 @media(max-width:360px){.company-stats{gap:7px}.company-stats article{padding:12px}.company-stats strong{font-size:23px}#company-nav{grid-template-columns:1fr 1fr}}
+
+
+/* Totaux financiers calculés sur l'historique complet */
+.company-finance-summary{grid-template-columns:repeat(4,minmax(0,1fr))}
+.company-finance-note{grid-column:1/-1;margin:0;color:var(--company-muted);font-size:11px;line-height:1.5}
+@media(max-width:760px){.company-finance-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.company-finance-summary{grid-template-columns:1fr}}
