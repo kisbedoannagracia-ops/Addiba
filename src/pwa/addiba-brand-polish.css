@@ -167,3 +167,13 @@ body.turinex-page .site-footer a,body.turinex-page footer a{color:#20bd83!import
     background:transparent!important;box-shadow:none!important;
   }
 }
+
+
+/* Menu ZAAMARKET partagé : le survol reste vert ADDIBA, jamais orange. */
+body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:hover,
+body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:focus-visible,
+body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a[aria-current="page"]:hover {
+  color:#20bd83!important;
+  -webkit-text-fill-color:#20bd83!important;
+  background:rgba(32,189,131,.12)!important;
+}
