@@ -125,3 +125,45 @@ body.zaamarket-page .site-footer,body.zaamarket-page footer,
 body.turinex-page .site-footer,body.turinex-page footer{background:#101f3c!important;color:#fff!important}
 body.zaamarket-page .site-footer a,body.zaamarket-page footer a,
 body.turinex-page .site-footer a,body.turinex-page footer a{color:#20bd83!important}
+
+
+/* ZAAMARKET — rattacher le menu partagé à son véritable en-tête.
+   Neutralise l'ancien menu plein écran fixe, qui détachait la navigation du header. */
+@media(max-width:1100px){
+  body.zaamarket-page > header.addiba-global-header,
+  body.zaamarket-page > header.addiba-global-header.menu-open{
+    position:sticky!important;top:0!important;inset:auto!important;
+    display:block!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;margin:0!important;
+    padding:8px 0!important;overflow:visible!important;background:#101f3c!important;
+    z-index:12000!important;
+  }
+  body.zaamarket-page > header.addiba-global-header.menu-open .addiba-header-inner{
+    position:relative!important;display:flex!important;flex-flow:row wrap!important;
+    align-items:center!important;justify-content:space-between!important;
+    width:90%!important;min-height:58px!important;height:auto!important;
+    margin:0 auto!important;padding:0!important;gap:0 12px!important;
+  }
+  body.zaamarket-page > header.addiba-global-header.menu-open .addiba-header-inner > .logo,
+  body.zaamarket-page > header.addiba-global-header.menu-open .addiba-header-inner > .addiba-global-toggle{
+    position:static!important;inset:auto!important;transform:none!important;
+  }
+  body.zaamarket-page > header.addiba-global-header.menu-open .addiba-header-inner > .logo{
+    order:1!important;flex:0 0 auto!important;margin:0 auto 0 0!important;
+  }
+  body.zaamarket-page > header.addiba-global-header.menu-open .addiba-header-inner > .addiba-global-toggle{
+    order:2!important;flex:0 0 44px!important;margin:0 0 0 auto!important;
+  }
+  body.zaamarket-page > header.addiba-global-header.menu-open nav.addiba-global-nav,
+  body.zaamarket-page > header.addiba-global-header.menu-open nav.addiba-global-nav.is-open,
+  body.zaamarket-page > header.addiba-global-header.menu-open nav.addiba-global-nav.open{
+    position:static!important;inset:auto!important;order:3!important;
+    display:flex!important;flex:0 0 100%!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:min(70vh,620px)!important;
+    flex-flow:column nowrap!important;align-items:stretch!important;justify-content:flex-start!important;
+    gap:3px!important;margin:10px 0 0!important;padding:10px 0 8px!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    border-top:1px solid rgba(255,255,255,.16)!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+}
