@@ -55,6 +55,21 @@
     button.type = "button";
     button.textContent = "Installer ADDIBA";
     button.setAttribute("aria-label", "Installer ADDIBA");
+    // Bouton flottant commun : taille lisible et position fixe en bas à droite.
+    const floatingStyle = {
+      position: "fixed", right: "14px", bottom: "14px", left: "auto", top: "auto",
+      "z-index": "10020", display: "inline-flex", "align-items": "center",
+      "justify-content": "center", width: "min(200px, calc(100vw - 28px))",
+      "min-width": "184px", height: "58px", "min-height": "58px",
+      padding: "0 16px", "box-sizing": "border-box", "border-radius": "14px",
+      border: "1px solid rgba(16,31,60,.12)", background: "#20bd83",
+      color: "#101f3c", "font-size": "15px", "font-weight": "800",
+      "line-height": "1.2", "white-space": "nowrap",
+      "box-shadow": "0 8px 24px rgba(16,31,60,.28)"
+    };
+    Object.entries(floatingStyle).forEach(([property, value]) =>
+      button.style.setProperty(property, value, "important")
+    );
     button.addEventListener("click", async () => {
       if (installPrompt) {
         installPrompt.prompt();
