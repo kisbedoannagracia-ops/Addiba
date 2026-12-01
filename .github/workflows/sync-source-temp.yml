@@ -41,3 +41,5 @@ jobs:
             git commit -m "Transférer toutes les pages et fonctionnalités ADDIBA"
             git push origin "HEAD:${BRANCH}"
           fi
+
+# déclenchement de la synchronisation
