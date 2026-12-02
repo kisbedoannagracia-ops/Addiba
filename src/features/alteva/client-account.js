@@ -111,26 +111,26 @@ async function loadClientProfile(user, profile) {
   const form = $("#profile-form");
   if (!form) return;
   try {
-    let {data:clientProfile,error} = await supabase.from("alteva_profils_clients")
-      .select("nom_contact,telephone,type_client,pays,langue_preferee,fuseau_horaire,organisation,site_web,adresse,ville,region,code_postal,statut_relation")
+    let {data:clientProfile,error} = await supabase.from("alteva_client_profiles")
+      .select("nom_complet,telephone,type_client,pays,langue_preferee,fuseau_horaire,organisation,site_web,adresse,ville,region,code_postal")
       .eq("user_id",user.id).maybeSingle();
     if (error) throw error;
     if (!clientProfile) {
-      const created = await supabase.from("alteva_profils_clients")
-        .insert({user_id:user.id,pays:"Burkina Faso",langue_preferee:"fr"})
-        .select("nom_contact,telephone,type_client,pays,langue_preferee,fuseau_horaire,organisation,site_web,adresse,ville,region,code_postal,statut_relation")
+      const created = await supabase.from("alteva_client_profiles")
+        .insert({user_id:user.id,nom_complet:profile?.nom_complet||user.user_metadata?.nom_complet||user.email?.split("@")[0]||"Client ALTEVA",pays:"Burkina Faso",langue_preferee:"fr"})
+        .select("nom_complet,telephone,type_client,pays,langue_preferee,fuseau_horaire,organisation,site_web,adresse,ville,region,code_postal")
         .single();
       if (created.error) throw created.error;
       clientProfile = created.data;
     }
     // Le profil client est indépendant du profil du fondateur.
-    form.elements.nom_complet.value = clientProfile.nom_contact || "";
+    form.elements.nom_complet.value = clientProfile.nom_complet || "";
     form.elements.telephone.value = clientProfile.telephone || "";
     for (const [key,value] of Object.entries(clientProfile)) {
       if (form.elements[key]) form.elements[key].value = value ?? "";
     }
-    $("#profile-status").textContent = ({prospect:"Prospect",actif:"Client actif",inactif:"Relation inactive"})[clientProfile.statut_relation] || "Prospect";
-    $("#profile-status").className = "profile-status " + (clientProfile.statut_relation || "prospect");
+    $("#profile-status").textContent = ({prospect:"Prospect",actif:"Client actif",inactif:"Relation inactive"})[prospect] || "Prospect";
+    $("#profile-status").className = "profile-status " + (prospect || "prospect");
     $("#profile-message").className = "message";
   } catch(error) {
     console.error("Chargement du profil ALTEVA",error);
@@ -151,7 +151,7 @@ async function saveClientProfile(event) {
   if (fullName.length < 2 || fullName.length > 120) return message($("#profile-message"),"Le nom doit contenir entre 2 et 120 caractères.");
   if (phone.length > 40) return message($("#profile-message"),"Le numéro de téléphone est trop long.");
   const payload = {
-    nom_contact:fullName,
+    nom_complet:fullName,
     telephone:phone || null,
     type_client:clean("type_client"),
     pays:clean("pays") || null,
@@ -168,12 +168,12 @@ async function saveClientProfile(event) {
   button.disabled = true;
   button.textContent = "Enregistrement…";
   try {
-    const {data:existing,error:readError} = await supabase.from("alteva_profils_clients")
+    const {data:existing,error:readError} = await supabase.from("alteva_client_profiles")
       .select("user_id").eq("user_id",user.id).maybeSingle();
     if (readError) throw readError;
     const result = existing
-      ? await supabase.from("alteva_profils_clients").update(payload).eq("user_id",user.id)
-      : await supabase.from("alteva_profils_clients").insert({user_id:user.id,...payload});
+      ? await supabase.from("alteva_client_profiles").update(payload).eq("user_id",user.id)
+      : await supabase.from("alteva_client_profiles").insert({user_id:user.id,...payload});
     if (result.error) throw result.error;
     $("#client-name").textContent = "Bonjour " + fullName + ".";
     message($("#profile-message"),"Votre profil ALTEVA a été enregistré.", "success");
@@ -194,14 +194,11 @@ async function loadRequests(user, profile) {
   try {
     while (true) {
       let requestQuery = supabase
-        .from("alteva_demandes")
-        .select("id,reference,domaine,type_demande,description,statut,created_at,updated_at")
+        .from("addiba_service_requests")
+        .select("id,reference,domaine:service_type,type_demande:request_type,description,statut:status,created_at,updated_at")
         .order("created_at", { ascending:false })
         .range(offset, offset + pageSize - 1);
-      // Le fondateur ne voit ici que les demandes portant son adresse e-mail.
-      if (profile?.role === "fondateur" && user?.email) {
-        requestQuery = requestQuery.eq("email", user.email);
-      }
+      requestQuery = requestQuery.eq("brand","ALTEVA").eq("created_by",user.id);
       const { data: page, error } = await requestQuery;
       if (error) throw error;
       const rows = page || [];
@@ -256,9 +253,12 @@ async function loadRequests(user, profile) {
       button.disabled = true;
       button.textContent = "Suppression…";
       const { data: deleted, error: deleteError } = await supabase
-        .from("alteva_demandes")
+        .from("addiba_service_requests")
         .delete()
         .eq("id", requestId)
+        .eq("brand","ALTEVA")
+        .eq("created_by",user.id)
+        .eq("status","nouvelle")
         .select("id")
         .maybeSingle();
       if (deleteError) {
@@ -305,7 +305,7 @@ $("#register-form").addEventListener("submit", async (event) => {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { nomResponsable:name } }
+      options: { data: { nom_complet:name } }
     });
     if (error) throw error;
 
