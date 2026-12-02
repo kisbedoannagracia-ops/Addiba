@@ -49,6 +49,7 @@
 </main>
 <script type="module">
 import { COUNTRIES, CURRENCIES, REGIONS } from "./data/regions.js";
+import { ACCOUNT_TYPES } from "./data/account-types.js";
 
 const regionSelect = document.getElementById("region");
 const countrySelect = document.getElementById("country");
@@ -58,12 +59,8 @@ const kindSelect = document.getElementById("kind");
 const kindInfo = document.getElementById("kindInfo");
 
 function updateAccountKind() {
-  const descriptions = {
-    particulier: "Compte personnel destiné à un particulier. Les futurs services dépendront du pays et des partenaires disponibles.",
-    entreprise_addiba: "Compte professionnel pour une entreprise déjà membre de l’écosystème ADDIBA. Les accès seront associés à son organisation.",
-    entreprise_externe: "Compte professionnel pour une entreprise extérieure à ADDIBA. Elle pourra demander son accès ; une vérification et une approbation seront nécessaires avant l’ouverture de son espace professionnel."
-  };
-  kindInfo.textContent = descriptions[kindSelect.value] || "Sélectionne un type de compte pour afficher sa description.";
+  const accountType = ACCOUNT_TYPES.find(item => item.code === kindSelect.value);
+  kindInfo.textContent = accountType?.description || "Sélectionne un type de compte pour afficher sa description.";
 }
 
 kindSelect.addEventListener("change", updateAccountKind);
