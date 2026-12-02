@@ -18,8 +18,8 @@
 <div class="notice"><strong>Inscriptions pas encore ouvertes.</strong> Tu peux explorer le choix du territoire et de la devise. Ce formulaire n'enregistre aucune donnée et ne crée aucun compte. L'inscription sera activée après la mise en place de l'authentification indépendante et des protections nécessaires.</div>
 
 <label for="kind">Type de compte</label>
-<select id="kind"><option value="particulier">Particulier</option><option value="entreprise_addiba">Entreprise membre d’ADDIBA</option><option value="entreprise_externe">Entreprise externe</option></select>
-<div id="kindInfo" class="notice" aria-live="polite">Compte personnel destiné à un particulier.</div>
+<select id="kind" required><option value="" selected disabled>Choisir un type de compte</option><option value="particulier">Particulier</option><option value="entreprise_addiba">Entreprise membre d’ADDIBA</option><option value="entreprise_externe">Entreprise externe</option></select>
+<div id="kindInfo" class="notice" aria-live="polite">Sélectionne un type de compte pour afficher sa description.</div>
 
 <label for="region">Espace géographique</label>
 <select id="region">
@@ -63,7 +63,7 @@ function updateAccountKind() {
     entreprise_addiba: "Compte professionnel pour une entreprise déjà membre de l’écosystème ADDIBA. Les accès seront associés à son organisation.",
     entreprise_externe: "Compte professionnel pour une entreprise extérieure à ADDIBA. Elle pourra demander son accès ; une vérification et une approbation seront nécessaires avant l’ouverture de son espace professionnel."
   };
-  kindInfo.textContent = descriptions[kindSelect.value] || descriptions.particulier;
+  kindInfo.textContent = descriptions[kindSelect.value] || "Sélectionne un type de compte pour afficher sa description.";
 }
 
 kindSelect.addEventListener("change", updateAccountKind);
