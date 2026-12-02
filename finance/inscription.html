@@ -19,6 +19,7 @@
 
 <label for="kind">Type de compte</label>
 <select id="kind"><option value="particulier">Particulier</option><option value="entreprise_addiba">Entreprise membre d’ADDIBA</option><option value="entreprise_externe">Entreprise externe</option></select>
+<div id="kindInfo" class="notice" aria-live="polite">Compte personnel destiné à un particulier.</div>
 
 <label for="region">Espace géographique</label>
 <select id="region">
@@ -53,6 +54,20 @@ const regionSelect = document.getElementById("region");
 const countrySelect = document.getElementById("country");
 const currencyInput = document.getElementById("currency");
 const countryInfo = document.getElementById("countryInfo");
+const kindSelect = document.getElementById("kind");
+const kindInfo = document.getElementById("kindInfo");
+
+function updateAccountKind() {
+  const descriptions = {
+    particulier: "Compte personnel destiné à un particulier. Les futurs services dépendront du pays et des partenaires disponibles.",
+    entreprise_addiba: "Compte professionnel pour une entreprise déjà membre de l’écosystème ADDIBA. Les accès seront associés à son organisation.",
+    entreprise_externe: "Compte professionnel pour une entreprise extérieure à ADDIBA. Elle pourra demander son accès ; une vérification et une approbation seront nécessaires avant l’ouverture de son espace professionnel."
+  };
+  kindInfo.textContent = descriptions[kindSelect.value] || descriptions.particulier;
+}
+
+kindSelect.addEventListener("change", updateAccountKind);
+updateAccountKind();
 
 function currencyName(code) {
   return CURRENCIES.find(item => item.code === code)?.name || code;
