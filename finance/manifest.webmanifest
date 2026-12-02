@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "ADDIBA FINANCE",
+  "short_name": "ADDIBA FINANCE",
+  "description": "Application financière de l'écosystème ADDIBA.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f7fb",
+  "theme_color": "#101f3c",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
