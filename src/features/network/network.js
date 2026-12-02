@@ -5,6 +5,7 @@ const notice = $("#network-notice");
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let activeCompany = null;
 let directoryRows = [];
+let diagnosticStage = "initialisation";
 
 function say(message, success = false) {
   notice.textContent = message;
@@ -13,14 +14,17 @@ function say(message, success = false) {
 function normalize(value) { return String(value || "").trim(); }
 
 async function loadCompanyContext() {
+  diagnosticStage = "vérification de la session";
   const {data:{user},error:authError}=await supabase.auth.getUser();
   if(authError) throw authError;
   if(!user){location.replace("connexion.html");return false;}
+  diagnosticStage = "lecture des adhésions de votre compte";
   const {data:members,error:memberError}=await supabase.from("membres_entreprises")
     .select("entreprise_id,role,statut,created_at").eq("utilisateur_id",user.id).eq("statut","actif").order("created_at",{ascending:true});
   if(memberError) throw memberError;
   const ids=[...new Set((members||[]).map(row=>row.entreprise_id))];
   if(!ids.length){say("Aucune adhésion active n’est associée à votre compte. L’annuaire est réservé aux comptes professionnels ADDIBA.");return false;}
+  diagnosticStage = "lecture des entreprises auxquelles vous êtes rattaché";
   const {data:companies,error:companyError}=await supabase.from("entreprises")
     .select("id,nom,secteur,pays,statut").in("id",ids);
   if(companyError) throw companyError;
@@ -32,6 +36,7 @@ async function loadCompanyContext() {
     $("#network-profile-form").hidden=true;
     say("Vous pouvez consulter l’annuaire. La gestion de la fiche publique est réservée au propriétaire ou à l’administrateur.");
   }
+  diagnosticStage = "chargement de votre fiche professionnelle";
   await loadOwnProfile();
   return true;
 }
@@ -110,6 +115,7 @@ function renderDirectory(){
 }
 
 async function loadDirectory(){
+  diagnosticStage = "chargement de l’annuaire public";
   const {data,error}=await supabase.from("annuaire_entreprises_publics")
     .select("entreprise_id,nom_public,secteur_public,pays_public,description_publique,site_web,email_public,telephone_public,afficher_site_web,afficher_email,afficher_telephone")
     .order("nom_public",{ascending:true});
@@ -119,11 +125,25 @@ async function loadDirectory(){
 }
 ["#network-search","#network-country","#network-sector"].forEach(selector=>$(selector).addEventListener("input",renderDirectory));
 
+function describeTechnicalError(error) {
+  const parts = [
+    error?.message,
+    error?.code ? "Code " + error.code : "",
+    error?.details,
+    error?.hint ? "Conseil : " + error.hint : ""
+  ].filter(Boolean);
+  return parts.join(" — ").slice(0, 700) || "Erreur inconnue (aucun détail renvoyé).";
+}
+
 async function init(){
   try{
     const ready=await loadCompanyContext();
     if(!ready)return;
     await loadDirectory();
-  }catch(error){console.error("Réseau ADDIBA :",error);say("Le réseau n’a pas pu être chargé. Actualisez la page ou réessayez plus tard.");}
+    say("Réseau ADDIBA chargé.", true);
+  }catch(error){
+    console.error("Réseau ADDIBA — étape : " + diagnosticStage, error);
+    say("Échec à l’étape « " + diagnosticStage + " » : " + describeTechnicalError(error));
+  }
 }
 init();
