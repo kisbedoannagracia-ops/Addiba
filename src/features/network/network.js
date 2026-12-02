@@ -16,8 +16,14 @@ function normalize(value) { return String(value || "").trim(); }
 async function loadCompanyContext() {
   diagnosticStage = "vérification de la session";
   const {data:{user},error:authError}=await supabase.auth.getUser();
-  if(authError) throw authError;
-  if(!user){location.replace("connexion.html");return false;}
+  if(authError && !/auth session missing/i.test(authError.message || "")) throw authError;
+  if(!user){
+    say("Vous n’êtes pas connecté à ADDIBA. Connectez-vous pour accéder au Réseau professionnel.");
+    const directory = $("#network-directory");
+    if (directory) directory.innerHTML = '<div class="empty">Connexion requise pour consulter l’annuaire. <a href="connexion.html">Se connecter à ADDIBA</a>, puis revenir ici depuis votre espace entreprise.</div>';
+    $("#network-count").textContent = "Connexion requise";
+    return false;
+  }
   diagnosticStage = "lecture des adhésions de votre compte";
   const {data:members,error:memberError}=await supabase.from("membres_entreprises")
     .select("entreprise_id,role,statut,created_at").eq("utilisateur_id",user.id).eq("statut","actif").order("created_at",{ascending:true});
