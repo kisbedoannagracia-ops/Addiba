@@ -110,9 +110,9 @@ function renderDirectory(){
 }
 
 async function loadDirectory(){
-  const {data,error}=await supabase.from("profils_entreprises_publics")
+  const {data,error}=await supabase.from("annuaire_entreprises_publics")
     .select("entreprise_id,nom_public,secteur_public,pays_public,description_publique,site_web,email_public,telephone_public,afficher_site_web,afficher_email,afficher_telephone")
-    .eq("visible",true).order("nom_public",{ascending:true});
+    .order("nom_public",{ascending:true});
   if(error)throw error;
   directoryRows=data||[];
   renderDirectory();
