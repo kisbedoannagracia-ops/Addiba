@@ -1,1 +1,103 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f3c"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./app.css"><title>Créer un compte — ADDIBA FINANCE</title></head><body><header class="top"><a class="logo" href="./index.html">ADDIBA <span>FINANCE</span></a><a class="back" href="./index.html">← Accueil Finance</a></header><main class="wrap"><section class="panel"><div class="eyebrow">Ouverture d'espace financier</div><h1>Créer ton compte</h1><p class="sub">Un espace indépendant pour les particuliers et les entreprises.</p><div class="notice"><strong>Inscriptions pas encore ouvertes.</strong> Le formulaire est présenté ici, mais il n'enregistre aucune donnée. Nous l'activerons après la mise en place de l'authentification et des protections de comptes.</div><label for="kind">Type de compte</label><select id="kind" disabled><option>Particulier</option><option>Entreprise</option></select><label for="name">Nom complet ou raison sociale</label><input id="name" disabled placeholder="Ton nom ou le nom de l'entreprise"><label for="email">Adresse e-mail</label><input id="email" type="email" disabled placeholder="exemple@domaine.com"><label for="phone">Téléphone</label><input id="phone" type="tel" disabled placeholder="+226"><label for="country">Pays de résidence</label><input id="country" value="Burkina Faso" disabled><button class="btn" type="button" disabled style="opacity:.55">Inscription bientôt disponible</button><p class="links">Tu as déjà un compte ? <a href="./connexion.html">Se connecter</a></p></section><p class="foot">La création d'un compte ne sera ouverte qu'après validation des exigences de sécurité et de conformité.</p></main></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./app.css">
+<title>Créer un compte — ADDIBA FINANCE</title>
+</head>
+<body>
+<header class="top"><a class="logo" href="./index.html">ADDIBA <span>FINANCE</span></a><a class="back" href="./index.html">← Accueil Finance</a></header>
+<main class="wrap">
+<section class="panel">
+<div class="eyebrow">Ouverture d'espace financier</div>
+<h1>Créer ton compte</h1>
+<p class="sub">Un espace indépendant pour les particuliers et les entreprises, pensé pour l'AES, l'UEMOA, la CEDEAO et les autres marchés internationaux.</p>
+<div class="notice"><strong>Inscriptions pas encore ouvertes.</strong> Tu peux explorer le choix du territoire et de la devise. Ce formulaire n'enregistre aucune donnée et ne crée aucun compte. L'inscription sera activée après la mise en place de l'authentification indépendante et des protections nécessaires.</div>
+
+<label for="kind">Type de compte</label>
+<select id="kind" disabled><option>Particulier</option><option>Entreprise</option></select>
+
+<label for="region">Espace géographique</label>
+<select id="region">
+<option value="AES">AES — Alliance des États du Sahel</option>
+<option value="UEMOA">UEMOA</option>
+<option value="CEDEAO">CEDEAO</option>
+<option value="INTERNATIONAL">International — autres pays</option>
+</select>
+
+<label for="country">Pays</label>
+<select id="country"></select>
+
+<div id="countryInfo" class="notice" aria-live="polite">Sélectionne un pays pour afficher sa devise de référence.</div>
+
+<label for="name">Nom complet ou raison sociale</label>
+<input id="name" disabled placeholder="Ton nom ou le nom de l'entreprise">
+<label for="email">Adresse e-mail</label>
+<input id="email" type="email" disabled placeholder="exemple@domaine.com">
+<label for="phone">Téléphone</label>
+<input id="phone" type="tel" disabled placeholder="+226">
+<label for="currency">Devise de référence</label>
+<input id="currency" value="XOF — Franc CFA BCEAO" disabled>
+<button class="btn" type="button" disabled style="opacity:.55">Inscription bientôt disponible</button>
+<p class="links">Tu as déjà un compte ? <a href="./connexion.html">Se connecter</a></p>
+</section>
+<p class="foot">La devise affichée est une référence nationale ou régionale, pas une preuve de disponibilité d'un portefeuille ou d'un service de paiement. Les services réels dépendront des partenaires et autorisations applicables.</p>
+</main>
+<script type="module">
+import { COUNTRIES, CURRENCIES, REGIONS } from "./data/regions.js";
+
+const regionSelect = document.getElementById("region");
+const countrySelect = document.getElementById("country");
+const currencyInput = document.getElementById("currency");
+const countryInfo = document.getElementById("countryInfo");
+
+function currencyName(code) {
+  return CURRENCIES.find(item => item.code === code)?.name || code;
+}
+
+function renderCountries() {
+  const regionCode = regionSelect.value;
+  countrySelect.replaceChildren();
+
+  if (regionCode === "INTERNATIONAL") {
+    const option = document.createElement("option");
+    option.value = "OTHER";
+    option.textContent = "Autre pays — catalogue international à compléter";
+    countrySelect.append(option);
+    currencyInput.value = "Selon le pays — à configurer";
+    countryInfo.textContent = "L'espace international est prévu. Les pays, devises, moyens de paiement et corridors seront ajoutés après vérification des partenaires et règles locales.";
+    return;
+  }
+
+  const region = REGIONS.find(item => item.code === regionCode);
+  const available = COUNTRIES.filter(country => country.regions.includes(regionCode));
+  available.sort((a,b) => a.name.localeCompare(b.name, "fr"));
+  for (const country of available) {
+    const option = document.createElement("option");
+    option.value = country.code;
+    option.textContent = country.name;
+    countrySelect.append(option);
+  }
+
+  const preferred = available.find(country => country.code === "BF");
+  if (preferred) countrySelect.value = preferred.code;
+  updateCountry();
+}
+
+function updateCountry() {
+  const country = COUNTRIES.find(item => item.code === countrySelect.value);
+  if (!country) return;
+  currencyInput.value = country.currency + " — " + currencyName(country.currency);
+  const labels = country.regions.map(code => REGIONS.find(region => region.code === code)?.name || code);
+  countryInfo.textContent = country.name + " · Devise de référence : " + country.currency + " (" + currencyName(country.currency) + "). Espaces associés : " + labels.join(", ") + ".";
+}
+
+regionSelect.addEventListener("change", renderCountries);
+countrySelect.addEventListener("change", updateCountry);
+renderCountries();
+</script>
+</body>
+</html>
