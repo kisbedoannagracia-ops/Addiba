@@ -53,64 +53,33 @@ export const BUSINESS_ROLES = [
   {
     code: "owner",
     label: "Propriétaire",
-    permissions: [
-      "business.read",
-      "business.settings.manage",
-      "members.invite",
-      "members.manage",
-      "wallets.read",
-      "transactions.read",
-      "payments.initiate",
-      "payments.approve",
-      "reports.read"
-    ]
+    permissions: ["organization.read", "organization.manage", "members.invite", "members.manage", "settings.manage", "reports.read", "operations.prepare"]
   },
   {
     code: "admin",
     label: "Administrateur",
-    permissions: [
-      "business.read",
-      "business.settings.manage",
-      "members.invite",
-      "members.manage",
-      "wallets.read",
-      "transactions.read",
-      "payments.initiate",
-      "payments.approve",
-      "reports.read"
-    ]
-  },
-  {
-    code: "finance_manager",
-    label: "Responsable financier",
-    permissions: [
-      "business.read",
-      "wallets.read",
-      "transactions.read",
-      "payments.initiate",
-      "payments.approve",
-      "reports.read"
-    ]
+    permissions: ["organization.read", "members.invite", "members.manage", "settings.manage", "reports.read", "operations.prepare"]
   },
   {
     code: "operator",
     label: "Opérateur",
-    permissions: [
-      "business.read",
-      "payments.initiate",
-      "transactions.read"
-    ]
+    permissions: ["organization.read", "records.read_authorized", "operations.prepare"]
   },
   {
     code: "viewer",
-    label: "Lecteur",
-    permissions: [
-      "business.read",
-      "transactions.read",
-      "reports.read"
-    ]
+    label: "Consultation",
+    permissions: ["organization.read", "records.read_authorized", "reports.read"]
   }
 ];
+
+export const ROLE_GUARDRAILS = {
+  owner: { mayTransferOwnership: "requires_verified_server_side_workflow" },
+  admin: { mayTransferOwnership: false, mayChangeOwner: false },
+  operator: { mayManageMembers: false, mayChangeSettings: false, mayApprovePayments: false },
+  viewer: { readOnly: true, mayInitiateOperations: false, mayManageMembers: false },
+  paymentExecution: "disabled_until_partner_and_regulatory_activation",
+  enforcement: "server_side_authorization_and_database_rls_required"
+};
 
 export const WALLET_RULES = {
   model: "one_wallet_per_organization_and_currency",
