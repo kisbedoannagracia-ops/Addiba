@@ -27,3 +27,5 @@ jobs:
         run: node scripts/audit-supabase-sql.mjs
       - name: Vérifier la syntaxe JavaScript
         run: node scripts/check-js-syntax.mjs
+      - name: Vérifier les garde-fous et les modules ADDIBA FINANCE
+        run: node scripts/audit-finance.mjs
