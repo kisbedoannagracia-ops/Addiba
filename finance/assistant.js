@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const fmt=(v,c)=>new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(v)+" "+c;
 const add=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const messages=$("assistantMessages");
+const pageContext=new URLSearchParams(location.search).get("page")||"Espace ADDIBA FINANCE";
 let snapshot={accounts:[],entries:[],currency:"XOF",credits:0,debits:0};
 function say(role,text){const item=add("article","assistant-message "+role);item.append(add("strong","",role==="user"?"Vous":"ADDIBA IA"),add("p","",text));messages.append(item);messages.scrollTop=messages.scrollHeight;}
 function analyze(){
@@ -38,6 +39,6 @@ async function start(){
  const sel=$("assistantAccount");for(const a of snapshot.accounts){const o=add("option","",a.display_name+" · "+a.currency_code+" · "+a.status);o.value=a.id;sel.append(o);}
  $("assistantLoad").addEventListener("click",async()=>{const account=snapshot.accounts.find(a=>a.id===sel.value);if(!account){say("assistant","Choisis un compte autorisé.");return;}const {data,error}=await financeSupabase.from("finance_ledger_entries").select("id,entry_side,amount,currency_code,entry_status,description,effective_at").eq("account_id",account.id).eq("entry_status","posted").order("effective_at",{ascending:false}).limit(500);if(error){say("assistant","Je ne peux pas lire ce registre avec les autorisations actuelles.");return;}snapshot.entries=data||[];snapshot.currency=account.currency_code||"XOF";analyze();say("assistant","Analyse terminée à partir de "+snapshot.entries.length+" écritures comptabilisées du compte "+account.display_name+".");});
  $("assistantForm").addEventListener("submit",e=>{e.preventDefault();const input=$("assistantQuestion"),q=input.value.trim();if(!q)return;say("user",q);say("assistant",answer(q));input.value="";});
- say("assistant","Bonjour. Je peux t'aider à comprendre les données Finance disponibles et à préparer des décisions de gestion. Charge d'abord un compte pour obtenir une analyse chiffrée.");
+ say("assistant","Bonjour. Tu viens de la page « "+pageContext+" ». Je peux t'aider à comprendre les données Finance disponibles et à préparer des décisions de gestion. Charge d'abord un compte pour obtenir une analyse chiffrée.");
 }
 start().catch(err=>{console.error(err);say("assistant","L'assistant ne peut pas charger ton espace. Vérifie ta connexion et tes autorisations.");});
