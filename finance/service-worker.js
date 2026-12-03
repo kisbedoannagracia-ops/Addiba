@@ -1,4 +1,4 @@
-const CACHE = "addiba-finance-shell-v24";
+const CACHE = "addiba-finance-shell-v25";
 const FILES = ["./","./index.html","./inscription.html","./connexion.html","./mot-de-passe.html","./espace.html","./profil.html","./wallet.html","./pay.html","./cards.html","./business.html","./transferts.html","./beneficiaires.html","./factures.html","./budgets.html","./depenses.html","./rapports.html","./organisations.html","./offres.html","./zones.html","./administration.html","./securite.html","./aide.html","./app.css","./navigation.js","./manifest.webmanifest","./icon.svg","./finance-client.js","./modules.js","../src/lib/supabase-config.js","../icons/addiba-192.svg?v=3","../icons/addiba-512.svg?v=3","./data/regions.js","./data/account-types.js","./data/account-rules.js"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("addiba-finance-shell-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
