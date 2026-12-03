@@ -191,14 +191,14 @@ body.zaamarket-page .addiba-install.addiba-install-in-header {
   width: auto !important;
   min-width: 0 !important;
   max-width: calc(100vw - 20px) !important;
-  height: 32px !important;
-  min-height: 32px !important;
+  height: 40px !important;
+  min-height: 40px !important;
   margin: 0 !important;
-  padding: 0 10px !important;
-  border-radius: 8px !important;
-  font: 800 11px/1 Inter, system-ui, sans-serif !important;
-  line-height: 1 !important;
+  padding: 0 15px !important;
+  border-radius: 10px !important;
+  font: 800 13px/1.15 Inter, system-ui, sans-serif !important;
+  line-height: 1.15 !important;
   white-space: nowrap !important;
-  box-shadow: 0 2px 7px rgba(16,31,60,.16) !important;
+  box-shadow: 0 4px 12px rgba(16,31,60,.18) !important;
   transform: none !important;
 }
