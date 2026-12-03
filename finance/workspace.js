@@ -10,6 +10,7 @@ const button=(label,type="submit",cls="btn")=>{const b=el("button",cls,label);b.
 const card=(title,detail,status)=>{const c=el("article","workspace-card");c.append(el("h3","",title),el("p","",detail));if(status)c.append(el("span","workspace-status",status));return c;};
 const list=(items,emptyText)=>{const box=$("workspaceList");box.replaceChildren();if(!items.length){box.append(el("p","workspace-empty",emptyText));return;}items.forEach(x=>box.append(x));};
 const amount=(label,id)=>field(label,id,"number",{min:"0.01",step:"0.01",required:"required"});
+const nonNegative=(label,id)=>field(label,id,"number",{min:"0",step:"0.01",required:"required"});
 const form=(title,desc)=>{const f=el("form","workspace-form");f.append(el("h2","",title),el("p","workspace-muted",desc));return f;};
 const submit=(f,fn)=>f.addEventListener("submit",async e=>{e.preventDefault();try{await fn(new FormData(f),f);}catch(err){console.error(err);notice("Impossible de préparer ce dossier. Vérifie les champs et réessaie.","error");}});
 const ownAccounts=()=>state.accounts.filter(a=>a.owner_user_id===state.user.id&&a.status==="active");
@@ -41,7 +42,7 @@ function invoices(){
 function budgets(){
  setRoot("Budgets et enveloppes","Construis un budget prévisionnel et compare les montants engagés et réalisés que tu saisis.");
  const f=form("Créer un budget de travail","Aucun montant n'est inscrit dans la comptabilité par cette page.");
- f.append(field("Nom du budget","name","text",{required:"required",maxlength:"120"}),selectField("Période","period",[["monthly","Mensuelle"],["quarterly","Trimestrielle"],["annual","Annuelle"]]),field("Équipe / marque / projet","team","text",{maxlength:"120"}),selectField("Devise","currency",[["XOF","XOF"],["EUR","EUR"],["USD","USD"],["GHS","GHS"],["NGN","NGN"]]),amount("Enveloppe prévue","planned"),amount("Montant engagé (saisie manuelle)","committed"),amount("Dépenses réelles rapprochées (saisie manuelle)","actual"),button("Analyser le budget"));
+ f.append(field("Nom du budget","name","text",{required:"required",maxlength:"120"}),selectField("Période","period",[["monthly","Mensuelle"],["quarterly","Trimestrielle"],["annual","Annuelle"]]),field("Équipe / marque / projet","team","text",{maxlength:"120"}),selectField("Devise","currency",[["XOF","XOF"],["EUR","EUR"],["USD","USD"],["GHS","GHS"],["NGN","NGN"]]),amount("Enveloppe prévue","planned"),nonNegative("Montant engagé (saisie manuelle)","committed"),nonNegative("Dépenses réelles rapprochées (saisie manuelle)","actual"),button("Analyser le budget"));
  submit(f,fd=>{const p=Number(fd.get("planned")),c=Number(fd.get("committed")),a=Number(fd.get("actual"));if(p<=0||c<0||a<0)throw Error("Montants invalides");addDraft("Budget : "+fd.get("name"),fd.get("period")+" · "+(fd.get("team")||"Sans équipe")+" · Prévu "+money(p,fd.get("currency"))+" · Engagé "+money(c,fd.get("currency"))+" · Réel saisi "+money(a,fd.get("currency"))+" · "+(a/p*100).toFixed(1)+"% consommé · Solde "+money(p-a,fd.get("currency")));notice(a>=p?"Attention : le montant réel saisi atteint ou dépasse l'enveloppe.":"Analyse indicative calculée à partir de tes saisies.","success");});
  root.append(f,el("h2","workspace-heading","Budgets analysés"));const holder=el("div","workspace-list");holder.id="workspaceList";root.append(holder);list([],"Aucun budget préparé dans cette session.");
 }
