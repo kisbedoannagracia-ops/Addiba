@@ -7,7 +7,7 @@ form.addEventListener("submit",async e=>{
  const request={account_type:value("kind"),legal_name:value("name"),country_code:value("country").toUpperCase(),currency_code:value("currency").toUpperCase(),contact_phone:value("phone")||null};
  try{
   if(!/^[A-Z]{2}$/.test(request.country_code)||!/^[A-Z]{3}$/.test(request.currency_code))throw new Error("Vérifie le code pays et le code devise.");
-  sessionStorage.setItem("finance_pending_request",JSON.stringify(request));
+  localStorage.setItem("finance_pending_request",JSON.stringify(request));
   const {data,error}=await financeSupabase.auth.signUp({email:value("email"),password:document.getElementById("password").value,options:{data:{full_name:request.legal_name,finance_account_type:request.account_type,country_code:request.country_code,currency_code:request.currency_code,contact_phone:request.contact_phone}}});
   if(error)throw error;
   if(data.session){location.href="./espace.html";return;}
