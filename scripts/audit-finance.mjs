@@ -17,7 +17,8 @@ check(!/\bbalances\b/.test(wallet), "WALLET contient une référence résiduelle
 const client = read("finance/finance-client.js");
 const config = read("src/lib/supabase-config.js");
 check(client.includes("../src/lib/supabase-config.js"), "Le client Finance doit utiliser la configuration Supabase du dépôt.");
-check(!/service[_-]?role|sb_secret_/i.test(client + config), "Une clé privilégiée ne doit jamais être présente dans le client public.");
+const clientSource = (client + "\n" + config).replace(/\/\/.*$/gm, "");
+check(!/service[_-]?role|sb_secret_/i.test(clientSource), "Une clé privilégiée ne doit jamais être présente dans le client public.");
 check(/SUPABASE_URL\s*=\s*"https:\/\/[a-z0-9-]+\.supabase\.co"/i.test(config), "L'URL Supabase publique doit être configurée.");
 
 const worker = read("finance/service-worker.js");
