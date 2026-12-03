@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v74";;
+const CACHE_NAME = "addiba-shell-v76";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -51,6 +51,8 @@ const CORE_FILES = [
   "./alteva-espace-client.html",
   "./alteva-gestion.html",
   "./manifest.webmanifest",
+  "./icons/addiba-192.png",
+  "./icons/addiba-512.png",
   "./src/pwa/addiba-mobile.css",
   "./src/pwa/addiba-pwa.js",
   "./src/pwa/addiba-navigation.css?v=20261202-home-original-menu-1",
