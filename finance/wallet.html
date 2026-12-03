@@ -1,66 +1,55 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101f3c">
-<meta name="description" content="ADDIBA WALLET — portefeuille personnel et professionnel en préparation.">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg?v=20261202-wallet-logo" type="image/svg+xml">
-<link rel="stylesheet" href="./app.css">
-<title>ADDIBA WALLET</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f3c"><meta name="description" content="Portefeuille ADDIBA FINANCE : consultation sécurisée des comptes et mouvements comptabilisés."><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./app.css"><title>ADDIBA WALLET — Mon portefeuille</title>
 <style>
-/* Identité strictement alignée sur le logo de l'accueil ADDIBA */
-.top .logo::before{display:none!important}
-.top .logo{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:25px;font-weight:900;letter-spacing:1px;white-space:nowrap}
-.top .logo svg{display:block;width:46px;height:46px;flex:0 0 46px}
-.top .logo .wordmark{color:#fff}
-.top .logo .wordmark span{color:#20bd83}
-.top .logo .service{margin-left:2px;padding-left:11px;border-left:1px solid rgba(255,255,255,.35);color:#b9f1dc;font-size:13px;font-weight:800;letter-spacing:2px}
-@media(max-width:480px){
- .top{padding:12px 4%;gap:8px}
- .top .logo{gap:8px;font-size:22px}
- .top .logo svg{width:40px;height:40px;flex-basis:40px}
- .top .logo .service{font-size:10px;letter-spacing:1.3px;padding-left:8px}
+.wallet{width:min(100% - 28px,980px);margin:28px auto 70px}.wallet h1{color:var(--navy);margin:6px 0;font-size:clamp(27px,5vw,38px)}.muted{color:var(--muted)}.balance{margin:18px 0;background:linear-gradient(125deg,#101f3c,#1b365c);color:#fff;border-radius:18px;padding:22px}.balance small{color:#c7d5e8}.balance strong{display:block;font-size:clamp(28px,7vw,42px);margin:7px 0}.balance p{font-size:12px;color:#c7d5e8;margin:0}.wallet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.wallet-stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}.wallet-stat b{display:block;color:var(--navy);font-size:20px}.wallet-stat span{font-size:11px;color:var(--muted)}.account-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.account{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}.account h3{font-size:15px;margin:0;color:var(--navy)}.account p{font-size:12px;color:var(--muted);margin:5px 0}.account button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px 10px;border-radius:8px;font-weight:800}.account button[aria-pressed=true]{border-color:var(--green);background:#eaf8f2}.ledger{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}.ledger th,.ledger td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:12px}.ledger th{color:var(--muted);background:#f8fafc}.status{display:inline-block;padding:3px 8px;border-radius:20px;background:#eef2f7;color:#526078;font-size:10px;font-weight:800}.empty{background:#fff;border:1px dashed #cbd5e1;padding:18px;border-radius:12px;color:var(--muted);font-size:13px}.section-title{margin-top:25px}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar a{display:inline-block;width:auto;margin:0}.toolbar .btn{padding:10px 14px}.warning{background:#fff8e8;border:1px solid #f0d79b;border-radius:10px;padding:12px;color:#725314;font-size:12px;margin:14px 0}@media(max-width:650px){.wallet-grid{grid-template-columns:1fr 1fr}.account-list{grid-template-columns:1fr}.ledger th,.ledger td{padding:9px 6px;font-size:11px}}
+</style></head>
+<body><header class="top"><a class="logo" href="./index.html"><svg class="logo-mark" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-label="Logo ADDIBA"><path d="M8 78 L39 9 Q44 -1 51 9 L83 78 H65 L45 35 L26 78 Z" fill="white"/><path d="M49 57 C65 57 73 45 79 29 C84 43 91 49 100 52 C91 68 76 78 59 76 Z" fill="#20bd83"/><circle cx="77" cy="32" r="8" fill="#20bd83"/></svg><span class="wordmark">ADDI<span>BA</span></span><span class="service">WALLET</span></a><a class="back" href="./espace.html">← Mon espace</a></header>
+<main class="wallet"><div class="eyebrow">Portefeuille numérique</div><h1>Mon portefeuille</h1><p class="muted" id="welcome">Vérification de ta session…</p><div id="message" class="warning" role="status" hidden></div>
+<section class="balance"><small>Solde comptabilisé · compte sélectionné</small><strong id="balance">—</strong><p id="balanceNote">Chargement des données sécurisées…</p></section>
+<div class="wallet-grid"><div class="wallet-stat"><b id="countAccounts">—</b><span>Comptes accessibles</span></div><div class="wallet-stat"><b id="postedCount">—</b><span>Écritures comptabilisées</span></div><div class="wallet-stat"><b id="currency">—</b><span>Devise du compte</span></div></div>
+<h2 class="section-title">Mes comptes</h2><div id="accounts" class="account-list"><div class="empty">Chargement…</div></div>
+<h2 class="section-title">Historique du compte</h2><div id="history" class="empty">Sélectionne un compte pour consulter son historique.</div>
+<div class="warning"><strong>Mode consultation :</strong> les soldes sont calculés à partir des écritures comptabilisées du registre financier. Aucun dépôt, retrait, transfert ou paiement n'est déclenché depuis cette page. Les comptes en attente ou suspendus ne permettent aucune opération.</div>
+<div class="toolbar"><a class="btn secondary" href="./espace.html">Retour à mon espace</a><a class="btn" href="./aide.html">Centre d'aide</a></div></main>
+<script type="module">
+import {financeSupabase} from "./finance-client.js";
+const $=id=>document.getElementById(id);
+const statusLabel={pending:"En attente de validation",active:"Actif",restricted:"Restreint",suspended:"Suspendu",closed:"Fermé"};
+let selected=null;
+const money=(value,currency)=>new Intl.NumberFormat("fr-FR",{minimumFractionDigits:0,maximumFractionDigits:2}).format(Number(value||0))+" "+(currency||"");
+function show(s){$("message").textContent=s;$("message").hidden=false;}
+function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+async function loadHistory(account){
+ const root=$("history");root.replaceChildren();
+ const {data,error}=await financeSupabase.from("finance_ledger_entries").select("id,entry_side,amount,currency_code,entry_status,description,effective_at,created_at").eq("account_id",account.id).order("created_at",{ascending:false}).limit(30);
+ if(error){root.className="empty";root.textContent="Historique indisponible : "+error.message;return;}
+ if(!data?.length){root.className="empty";root.textContent="Aucune écriture comptabilisée pour ce compte.";return;}
+ const wrap=node("div");wrap.style.overflowX="auto";const table=node("table","ledger");const thead=node("thead"),hr=node("tr");
+ ["Date","Libellé","Type","Montant","Statut"].forEach(x=>hr.append(node("th","",x)));thead.append(hr);table.append(thead);
+ const body=node("tbody");for(const item of data){const tr=node("tr");const date=new Date(item.effective_at||item.created_at);const amount=(item.entry_side==="debit"?"−":"+")+money(item.amount,item.currency_code);[date.toLocaleDateString("fr-FR"),item.description||"Mouvement financier",item.entry_side==="credit"?"Crédit":"Débit",amount,item.entry_status==="posted"?"Comptabilisé":"En attente"].forEach(x=>tr.append(node("td","",x)));body.append(tr);}table.append(body);wrap.append(table);root.append(wrap);
 }
-</style>
-</head>
-<body>
-<header class="top">
-<a class="logo" href="../index.html" aria-label="ADDIBA WALLET — accueil ADDIBA">
-<svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo ADDIBA">
-  <path d="M8 78 L39 9 Q44 -1 51 9 L83 78 H65 L45 35 L26 78 Z" fill="white"/>
-  <path d="M49 57 C65 57 73 45 79 29 C84 43 91 49 100 52 C91 68 76 78 59 76 Z" fill="#20bd83"/>
-  <circle cx="77" cy="32" r="8" fill="#20bd83"/>
-  <path d="M69 60 Q79 52 85 43" stroke="#11213f" stroke-width="5" fill="none"/>
-</svg>
-<span class="wordmark">ADDI<span>BA</span></span>
-<span class="service">WALLET</span>
-</a>
-<a class="back" href="./espace.html">Mon espace</a>
-</header>
-<main class="wrap">
-<section class="panel">
-<div class="eyebrow">Portefeuille numérique · conception</div>
-<h1>ADDIBA WALLET</h1>
-<p class="sub">Un futur portefeuille personnel et professionnel, avec suivi des mouvements et gestion multidevise selon les pays et partenaires disponibles.</p>
-<div class="notice"><strong>Service non activé.</strong> Aucun portefeuille réel, dépôt, retrait, transfert ni solde n'est disponible. Aucun fonds ne doit être envoyé à ADDIBA FINANCE à ce stade.</div>
-<h2 class="section-title">Fonctions prévues</h2>
-<div class="menu">
-<div>Portefeuille personnel<span>Consultation et historique sécurisés.</span></div>
-<div>Portefeuille professionnel<span>Suivi des flux autorisés d'une entreprise.</span></div>
-<div>Multi-devises<span>XOF, devises régionales et devises internationales selon disponibilité.</span></div>
-<div>Historique<span>Reçus, références et statut des opérations.</span></div>
-</div>
-<h2 class="section-title">Règles de protection</h2>
-<ul>
-<li>Soldes issus d'un registre comptable vérifié, jamais saisis manuellement.</li>
-<li>Traçabilité de chaque mouvement et rapprochement comptable.</li>
-<li>Fonds conservés par des partenaires agréés tant que nécessaire.</li>
-<li>Vérification d'identité et contrôles réglementaires avant ouverture.</li>
-</ul>
-<a class="btn secondary" href="./index.html">Retour à ADDIBA FINANCE</a>
-</section>
-</main>
-</body>
-</html>
+async function choose(account,balances){
+ selected=account;const balance=balances.find(x=>x.account_id===account.id);
+ $("balance").textContent=money(balance?.available_balance||0,account.currency_code);
+ $("currency").textContent=account.currency_code;
+ $("postedCount").textContent=String(balance?.posted_entry_count||0);
+ $("balanceNote").textContent=(statusLabel[account.status]||account.status)+" · calculé depuis le registre comptable";
+ document.querySelectorAll(".account button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===account.id?"true":"false"));
+ await loadHistory(account);
+}
+async function start(){
+ const {data:{user},error:authError}=await financeSupabase.auth.getUser();
+ if(authError||!user){location.href="./connexion.html";return;}
+ $("welcome").textContent="Connecté : "+(user.email||"compte ADDIBA FINANCE");
+ const {data:accounts,error}=await financeSupabase.from("finance_accounts").select("id,display_name,account_type,country_code,currency_code,status,created_at").order("created_at",{ascending:false});
+ if(error){show("Impossible de charger tes comptes : "+error.message);return;}
+ $("countAccounts").textContent=String(accounts?.length||0);
+ const root=$("accounts");root.replaceChildren();
+ if(!accounts?.length){root.append(node("div","empty","Aucun compte financier approuvé n'est encore associé à ton profil. Tu peux suivre ta demande dans Mon espace."));$("balance").textContent="Non disponible";$("balanceNote").textContent="Aucun compte financier actif.";return;}
+ const {data:balances,error:balanceError}=await financeSupabase.from("finance_account_balances").select("account_id,currency_code,available_balance,posted_entry_count").in("account_id",accounts.map(a=>a.id));
+ if(balanceError){show("Les comptes sont chargés, mais les soldes ne sont pas disponibles : "+balanceError.message);return;}
+ for(const a of accounts){const card=node("article","account");card.append(node("h3", "",a.display_name));card.append(node("p","",a.account_type.replaceAll("_"," ")+" · "+a.country_code+" · "+a.currency_code));card.append(node("p","",statusLabel[a.status]||a.status));const b=node("button","", "Consulter ce compte");b.type="button";b.dataset.id=a.id;b.addEventListener("click",()=>choose(a,balances||[]));card.append(b);root.append(card);}
+ await choose(accounts[0],balances||[]);
+}
+start().catch(e=>show(e.message||"Une erreur est survenue."));
+</script></body></html>
