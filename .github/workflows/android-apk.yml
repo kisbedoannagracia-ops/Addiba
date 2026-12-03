@@ -64,7 +64,7 @@ jobs:
 
           path = java_files[0]
           old = path.read_text()
-          match = re.search(r"^package\\s+[^;]+;", old, re.MULTILINE)
+          match = re.search(r"^package\s+[^;]+;", old, re.MULTILINE)
           if not match:
               raise SystemExit("Déclaration package introuvable dans MainActivity.java")
 
