@@ -9,12 +9,12 @@ const labels={
   pending_partner:"En attente du partenaire",active:"Actif",frozen:"Gelée",
   blocked:"Bloquée",expired:"Expirée",invited:"Invitation en attente",
   suspended:"Suspendu",removed:"Retiré",approved:"Approuvé",rejected:"Refusé",
-  posted:"Comptabilisé"
+  posted:"Comptabilisé",created:"Créée",initiated:"Initiée",requires_action:"Action requise",authorized:"Autorisée",captured:"Capturée",declined:"Refusée par le prestataire",reversed:"Annulée par le prestataire",partially_refunded:"Partiellement remboursée",disputed:"Contestée",issued:"Émise",delivered:"Livrée",activated:"Activée",inactive:"Inactive",locked:"Verrouillée"
 };
 const roles={owner:"Propriétaire",admin:"Administrateur",operator:"Opérateur",viewer:"Consultation",finance_manager:"Responsable financier"};
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
-const money=(value,currency)=>new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(Number(value||0))+" "+(currency||"");
-const dateTime=value=>value?new Date(value).toLocaleString("fr-FR"):"Date indisponible";
+const money=(value,currency)=>{const amount=Number(value);return (Number.isFinite(amount)?new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(amount):"Montant indisponible")+" "+(currency||"");};
+const dateTime=value=>{if(!value)return "Date indisponible";const date=new Date(value);return Number.isNaN(date.getTime())?"Date indisponible":date.toLocaleString("fr-FR");};
 function item(title,details,status){
   const n=el("article","module-item");
   n.append(el("h3","",title),el("p","",details));
@@ -120,7 +120,8 @@ async function start(){
 start().catch(error=>{
   console.error("ADDIBA FINANCE module:",error);
   const root=$("moduleContent");
-  if(root)empty(root,"Les informations ne peuvent pas être chargées pour le moment. Vérifie ta connexion puis réessaie.");
+  if(root)empty(root,"Impossible de charger ces informations. Vérifie ta connexion et réessaie. Aucune opération financière n'a été exécutée.");
+  for(const id of ["metricOne","metricTwo"]){const metric=$(id);if(metric&&metric.textContent==="—")metric.textContent="Indisponible";}
   const notice=document.querySelector(".module-notice");
-  if(notice)notice.setAttribute("role","status");
+  if(notice){notice.setAttribute("role","status");notice.setAttribute("aria-live","polite");}
 });
