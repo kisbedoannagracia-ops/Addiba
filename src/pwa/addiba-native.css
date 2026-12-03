@@ -1,9 +1,11 @@
 /* Native mobile adjustments — Capacitor and safe areas */
 :root {
-  --addiba-safe-top: env(safe-area-inset-top, 0px);
-  --addiba-safe-right: env(safe-area-inset-right, 0px);
-  --addiba-safe-bottom: env(safe-area-inset-bottom, 0px);
-  --addiba-safe-left: env(safe-area-inset-left, 0px);
+  /* Capacitor 8 injecte ces variables CSS pour les zones système Android.
+     env() reste le fallback pour les WebView récentes et iOS. */
+  --addiba-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --addiba-safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --addiba-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --addiba-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
 }
 html {
   min-height: 100%;
@@ -26,3 +28,6 @@ button, a, input, select, textarea {
   right: calc(12px + var(--addiba-safe-right)) !important;
   bottom: calc(12px + var(--addiba-safe-bottom)) !important;
 }
+
+/* Les marges système sont gérées par la WebView native Android.
+   Aucun padding CSS supplémentaire : cela évite un double décalage. */
