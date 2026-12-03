@@ -28,7 +28,7 @@ check(workspace.includes('from "./finance-client.js"'), "Les espaces de travail 
 check(workspace.includes('entry_status","posted"'), "Les rapports doivent filtrer les écritures comptabilisées.");
 check(!/\.insert\(|\.update\(|\.delete\(|rpc\(/.test(workspace), "Les espaces de préparation ne doivent pas exécuter d'opération serveur non autorisée.");
 check(assistant.includes('finance_ledger_entries') && assistant.includes('entry_status","posted"'), "L'assistant doit analyser uniquement le registre comptabilisé.");
-check(assistantPage.includes("Aucune donnée financière n'est envoyée à un service d'IA tiers"), "La page IA doit informer clairement sur le traitement des données.");
+check(assistantPage.includes("aucune donnée financière n'est envoyée à un service d'IA tiers"), "La page IA doit informer clairement sur le traitement des données.");
 check(!/sk-[A-Za-z0-9]{20,}|service_role|sb_secret_/i.test(assistant + assistantPage), "Aucun secret IA ou Supabase ne doit être exposé.");
 for (const file of ["finance/transferts.html","finance/beneficiaires.html","finance/factures.html","finance/budgets.html","finance/depenses.html","finance/rapports.html"]) {
   const page = read(file);
