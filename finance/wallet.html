@@ -28,12 +28,14 @@ async function loadHistory(account){
  ["Date","Libellé","Type","Montant","Statut"].forEach(x=>hr.append(node("th","",x)));thead.append(hr);table.append(thead);
  const body=node("tbody");for(const item of data){const tr=node("tr");const date=new Date(item.effective_at||item.created_at);const amount=(item.entry_side==="debit"?"−":"+")+money(item.amount,item.currency_code);[date.toLocaleDateString("fr-FR"),item.description||"Mouvement financier",item.entry_side==="credit"?"Crédit":"Débit",amount,item.entry_status==="posted"?"Comptabilisé":"En attente"].forEach(x=>tr.append(node("td","",x)));body.append(tr);}table.append(body);wrap.append(table);root.append(wrap);
 }
-async function choose(account,balances){
- selected=account;const balance=balances.find(x=>x.account_id===account.id);
- $("balance").textContent=money(balance?.available_balance||0,account.currency_code);
+async function choose(account,entries){
+ selected=account;
+ const posted=(entries||[]).filter(x=>x.account_id===account.id&&x.entry_status==="posted"&&x.currency_code===account.currency_code);
+ const balance=posted.reduce((total,x)=>total+(x.entry_side==="credit"?1:-1)*Number(x.amount||0),0);
+ $("balance").textContent=money(balance,account.currency_code);
  $("currency").textContent=account.currency_code;
- $("postedCount").textContent=String(balance?.posted_entry_count||0);
- $("balanceNote").textContent=(statusLabel[account.status]||account.status)+" · calculé depuis le registre comptable";
+ $("postedCount").textContent=String(posted.length);
+ $("balanceNote").textContent=(statusLabel[account.status]||account.status)+" · calculé à partir des écritures comptabilisées dans la devise du compte";
  document.querySelectorAll(".account button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===account.id?"true":"false"));
  await loadHistory(account);
 }
@@ -46,9 +48,9 @@ async function start(){
  $("countAccounts").textContent=String(accounts?.length||0);
  const root=$("accounts");root.replaceChildren();
  if(!accounts?.length){root.append(node("div","empty","Aucun compte financier approuvé n'est encore associé à ton profil. Tu peux suivre ta demande dans Mon espace."));$("balance").textContent="Non disponible";$("balanceNote").textContent="Aucun compte financier actif.";return;}
- const {data:balances,error:balanceError}=await financeSupabase.from("finance_account_balances").select("account_id,currency_code,available_balance,posted_entry_count").in("account_id",accounts.map(a=>a.id));
- if(balanceError){show("Les comptes sont chargés, mais les soldes ne sont pas disponibles : "+balanceError.message);return;}
- for(const a of accounts){const card=node("article","account");card.append(node("h3", "",a.display_name));card.append(node("p","",a.account_type.replaceAll("_"," ")+" · "+a.country_code+" · "+a.currency_code));card.append(node("p","",statusLabel[a.status]||a.status));const b=node("button","", "Consulter ce compte");b.type="button";b.dataset.id=a.id;b.addEventListener("click",()=>choose(a,balances||[]));card.append(b);root.append(card);}
+ const {data:entries,error:entriesError}=await financeSupabase.from("finance_ledger_entries").select("account_id,entry_side,amount,currency_code,entry_status").in("account_id",accounts.map(a=>a.id));
+ if(entriesError){show("Les comptes sont chargés, mais le registre financier n'est pas disponible : "+entriesError.message);return;}
+ for(const a of accounts){const card=node("article","account");card.append(node("h3", "",a.display_name));card.append(node("p","",a.account_type.replaceAll("_"," ")+" · "+a.country_code+" · "+a.currency_code));card.append(node("p","",statusLabel[a.status]||a.status));const b=node("button","", "Consulter ce compte");b.type="button";b.dataset.id=a.id;b.addEventListener("click",()=>choose(a,entries||[]));card.append(b);root.append(card);}
  await choose(accounts[0],balances||[]);
 }
 start().catch(e=>show(e.message||"Une erreur est survenue."));
