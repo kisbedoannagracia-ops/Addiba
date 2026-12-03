@@ -51,7 +51,7 @@ async function start(){
  const {data:entries,error:entriesError}=await financeSupabase.from("finance_ledger_entries").select("account_id,entry_side,amount,currency_code,entry_status").in("account_id",accounts.map(a=>a.id));
  if(entriesError){show("Les comptes sont chargés, mais le registre financier n'est pas disponible : "+entriesError.message);return;}
  for(const a of accounts){const card=node("article","account");card.append(node("h3", "",a.display_name));card.append(node("p","",a.account_type.replaceAll("_"," ")+" · "+a.country_code+" · "+a.currency_code));card.append(node("p","",statusLabel[a.status]||a.status));const b=node("button","", "Consulter ce compte");b.type="button";b.dataset.id=a.id;b.addEventListener("click",()=>choose(a,entries||[]));card.append(b);root.append(card);}
- await choose(accounts[0],balances||[]);
+ await choose(accounts[0],entries||[]);
 }
 start().catch(e=>show(e.message||"Une erreur est survenue."));
 </script><script src="./navigation.js" defer></script></body></html>
