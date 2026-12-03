@@ -11,6 +11,7 @@
     ["PAY", "pay.html"],
     ["CARDS", "cards.html"],
     ["BUSINESS", "business.html"],
+    ["Assistant IA", "assistant.html"],
     ["Transferts", "transferts.html"],
     ["Bénéficiaires", "beneficiaires.html"],
     ["Factures", "factures.html"],
