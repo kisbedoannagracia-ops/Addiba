@@ -49,8 +49,35 @@ export const WALLET_RULES = {
 };
 
 export const BUSINESS_ROLES = [
-  { code: "owner", label: "Propriétaire", permissions: ["manage_company", "manage_members", "view_finances", "initiate_payments_when_enabled"] },
-  { code: "admin", label: "Administrateur", permissions: ["manage_members", "view_finances", "manage_company_settings"] },
-  { code: "operator", label: "Opérateur", permissions: ["prepare_operations_when_enabled", "view_authorized_records"] },
-  { code: "viewer", label: "Consultation", permissions: ["view_authorized_records"] }
+  { code: "owner", label: "Propriétaire", permissions: ["organization.read", "organization.manage", "members.invite", "members.manage", "settings.manage", "reports.read", "operations.prepare"] },
+  { code: "admin", label: "Administrateur", permissions: ["organization.read", "members.invite", "members.manage", "settings.manage", "reports.read", "operations.prepare"] },
+  { code: "operator", label: "Opérateur", permissions: ["organization.read", "records.read_authorized", "operations.prepare"] },
+  { code: "viewer", label: "Consultation", permissions: ["organization.read", "records.read_authorized", "reports.read"] }
+];
+
+export const ACCOUNT_PLANS = [
+  {
+    code: "decouverte",
+    label: "Découverte",
+    status: "planned",
+    audience: ["particulier", "independant"],
+    features: ["profile", "security_settings", "country_service_catalog"],
+    limits: "adapted_to_identity_verification_and_country"
+  },
+  {
+    code: "professionnelle",
+    label: "Professionnelle",
+    status: "planned",
+    audience: ["independant", "small_business"],
+    features: ["professional_tools", "activity_reports", "limited_team_management"],
+    limits: "planned_quotas_not_yet_published"
+  },
+  {
+    code: "entreprise",
+    label: "Entreprise",
+    status: "planned",
+    audience: ["multi_team_organization"],
+    features: ["multi_user_management", "roles_and_permissions", "budgets", "controls", "reports", "integrations"],
+    limits: "planned_quotas_not_yet_published"
+  }
 ];
