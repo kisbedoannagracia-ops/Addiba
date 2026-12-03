@@ -10,6 +10,14 @@ const config: CapacitorConfig = {
   },
   android: {
     allowMixedContent: false
+  },
+  plugins: {
+    SystemBars: {
+      insetsHandling: "disable",
+      initialViewportFitValueHint: "cover",
+      style: "DARK",
+      hidden: false
+    }
   }
 };
 
