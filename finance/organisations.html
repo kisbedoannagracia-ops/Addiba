@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f3c"><link rel="stylesheet" href="./app.css"><title>Organisations et rôles — ADDIBA FINANCE</title>
+<style>
+.page{width:min(100% - 30px,1050px);margin:28px auto 70px}.page h1{color:var(--navy);font-size:clamp(29px,5vw,42px)}.lead{color:var(--muted);max-width:780px}.notice{padding:14px 16px;border:1px solid #f0d79b;background:#fff8e8;border-radius:12px;color:#725314;font-size:13px;margin:18px 0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}.card h2,.card h3{color:var(--navy);margin:0 0 7px;font-size:17px}.card p,.card li{font-size:13px;color:var(--muted)}.card ul{padding-left:18px}.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:14px 0}.matrix{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}.matrix th,.matrix td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}.matrix th{background:#f1f5f9;color:var(--navy)}.yes{color:#087b55;font-weight:800}.no{color:#8993a4}.step{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.num{flex:0 0 30px;height:30px;border-radius:9px;background:#e8f8f1;color:#087b55;display:grid;place-items:center;font-weight:900}.page a{color:#087b55;font-weight:800}@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style></head><body><header class="top"><a class="logo" href="./index.html"><span class="wordmark">ADDI<span>BA</span></span><span class="service">FINANCE</span></a><a class="back" href="./business.html">← BUSINESS</a></header>
+<main class="page"><div class="eyebrow">Comptes professionnels et gouvernance</div><h1>Organisations, membres et rôles</h1><p class="lead">Chaque espace professionnel appartient à une organisation identifiée. Les droits sont attribués individuellement et doivent être contrôlés côté serveur, indépendamment de l'affichage de cette page.</p>
+<div class="notice"><strong>État de préparation :</strong> cette page décrit le modèle de gouvernance. Elle ne crée pas de membre, ne donne aucun rôle et n'autorise aucune opération financière réelle.</div>
+<section><h2 class="section-title">Types d'espaces</h2><div class="cards">
+<article class="card"><h3>Particuliers</h3><p>Espace personnel rattaché à un utilisateur, avec informations de profil, paramètres de sécurité et vérifications d'identité requises avant l'accès aux services concernés.</p><ul><li>Profil et coordonnées</li><li>Contrôles d'identité selon le pays</li><li>Services visibles selon l'éligibilité</li></ul></article>
+<article class="card"><h3>Entreprises membres d'ADDIBA</h3><p>Espace professionnel associé à l'organisation ADDIBA correspondante après contrôle de l'appartenance et de l'autorité du représentant.</p><ul><li>Vérification de l'organisation</li><li>Rattachement à l'entité correcte</li><li>Attribution nominative des rôles</li></ul></article>
+<article class="card"><h3>Entreprises externes</h3><p>Demande d'accès indépendant. L'entreprise suit sa demande, mais l'espace professionnel et ses fonctions restent bloqués jusqu'à validation.</p><ul><li>Identité et documents de l'entreprise</li><li>Vérification du représentant</li><li>Décision du fondateur ou réviseur habilité</li></ul></article>
+</div></section>
+<section><h2 class="section-title">Rôles prévus</h2><p class="sub">Le principe est celui du moindre privilège : chaque membre reçoit uniquement les droits nécessaires à sa mission.</p>
+<div class="cards">
+<article class="card"><h3>Propriétaire</h3><p>Contrôle de l'organisation et des utilisateurs. Responsable principal de l'espace professionnel.</p></article>
+<article class="card"><h3>Administrateur</h3><p>Gestion des membres et des paramètres autorisés, sans pouvoir transférer la propriété.</p></article>
+<article class="card"><h3>Opérateur</h3><p>Préparation des opérations et consultation des informations nécessaires, uniquement après activation des services et selon les autorisations.</p></article>
+</div><article class="card"><h3>Consultation</h3><p>Accès en lecture seule aux informations explicitement autorisées. Aucune invitation, modification ou initiation d'opération.</p></article>
+<div class="table-wrap"><table class="matrix"><thead><tr><th>Permission</th><th>Propriétaire</th><th>Administrateur</th><th>Opérateur</th><th>Consultation</th></tr></thead><tbody>
+<tr><td>Voir les informations autorisées</td><td class="yes">Oui</td><td class="yes">Oui</td><td class="yes">Oui</td><td class="yes">Oui</td></tr>
+<tr><td>Modifier les paramètres autorisés</td><td class="yes">Oui</td><td class="yes">Oui</td><td class="no">Non</td><td class="no">Non</td></tr>
+<tr><td>Inviter et gérer les membres</td><td class="yes">Oui</td><td class="yes">Oui</td><td class="no">Non</td><td class="no">Non</td></tr>
+<tr><td>Préparer une opération</td><td class="yes">Selon service</td><td class="yes">Selon service</td><td class="yes">Selon service</td><td class="no">Non</td></tr>
+<tr><td>Approuver/exécuter un paiement</td><td class="no">Désactivé</td><td class="no">Désactivé</td><td class="no">Désactivé</td><td class="no">Désactivé</td></tr>
+<tr><td>Transférer la propriété</td><td class="no">Validation renforcée requise</td><td class="no">Non</td><td class="no">Non</td><td class="no">Non</td></tr>
+</tbody></table></div></section>
+<section><h2 class="section-title">Cycle d'accès d'une entreprise externe</h2>
+<div class="step"><span class="num">1</span><div><strong>Demande déposée</strong><p class="sub">L'entreprise fournit ses informations et les coordonnées de son représentant.</p></div></div>
+<div class="step"><span class="num">2</span><div><strong>Vérification</strong><p class="sub">Contrôle de l'identité, des justificatifs, du pays et des services éligibles.</p></div></div>
+<div class="step"><span class="num">3</span><div><strong>Décision</strong><p class="sub">Le fondateur ou un réviseur explicitement habilité accepte ou refuse la demande.</p></div></div>
+<div class="step"><span class="num">4</span><div><strong>Activation contrôlée</strong><p class="sub">Après approbation, les membres et rôles peuvent être configurés. Les services financiers restent soumis à leurs propres conditions d'activation.</p></div></div></section>
+<div class="actions"><a class="btn" href="./business.html">Ouvrir BUSINESS</a><a class="btn secondary" href="./espace.html">Mon espace</a></div>
+</main><script src="./navigation.js" defer></script></body></html>
