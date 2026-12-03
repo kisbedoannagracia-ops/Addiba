@@ -66,7 +66,7 @@
       height: "34px", "min-height": "34px", "max-width": "calc(100vw - 24px)",
       padding: "0 11px", "box-sizing": "border-box", "border-radius": "9px",
       border: "1px solid rgba(16,31,60,.10)", background: "#20bd83",
-      color: "#101f3c", "font-size": "11px", "font-weight": "800",
+      color: "#101f3c", "font-size": "15px", "font-weight": "800",
       "line-height": "1.1", "white-space": "nowrap",
       "box-shadow": "0 4px 12px rgba(16,31,60,.18)"
     };
