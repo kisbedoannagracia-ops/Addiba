@@ -69,3 +69,5 @@ async function prepareHtmlForNative(directory) {
 
 await prepareHtmlForNative(output);
 console.log("ADDIBA : fichiers web copiés et préparés dans ./www pour Capacitor.");
+
+// Rebuild trigger: native Android safe-area layout update.
