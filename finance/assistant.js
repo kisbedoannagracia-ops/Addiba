@@ -38,7 +38,7 @@ function answer(question){
  if(/ia|intelligence artificielle|assistant/.test(q))return "Cet espace central répond actuellement grâce à une base de connaissances et des analyses automatiques limitées. Il n'est pas encore relié à un modèle d'IA générative et n'envoie aucune donnée financière à un service IA tiers.";
  return "Je peux répondre sur WALLET, PAY, CARDS, BUSINESS, transferts, bénéficiaires, factures, budgets, dépenses, rapports, frais, pays, devises, inscription et sécurité. Reformule ta question ou utilise les questions fréquentes. Ne partage jamais de mot de passe ni de code OTP.";
 }
-async async async function start(){
+async function start(){
  document.querySelectorAll("[data-question]").forEach(button=>button.addEventListener("click",()=>{const input=$("assistantQuestion");input.value=button.dataset.question;$("assistantForm").requestSubmit();}));
  $("assistantForm").addEventListener("submit",e=>{e.preventDefault();const input=$("assistantQuestion"),q=input.value.trim();if(!q)return;say("user",q);say("assistant",answer(q));input.value="";});
  say("assistant","Bienvenue dans l’espace central ADDIBA FINANCE. Tu peux poser tes questions sur WALLET, PAY, CARDS, BUSINESS, les transferts, bénéficiaires, factures, budgets, dépenses, rapports, comptes, offres, pays et sécurité. Les questions générales sont accessibles sans connexion. Pour consulter des données financières personnelles, connecte-toi : seules les données autorisées de ton compte pourront être chargées. Je ne réalise aucune opération financière.");
