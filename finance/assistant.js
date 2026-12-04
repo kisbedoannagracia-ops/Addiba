@@ -3,7 +3,6 @@ const $=id=>document.getElementById(id);
 const fmt=(v,c)=>new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(v)+" "+c;
 const add=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const messages=$("assistantMessages");
-const pageContext=new URLSearchParams(location.search).get("page")||"Espace ADDIBA FINANCE";
 let snapshot={accounts:[],entries:[],currency:"XOF",credits:0,debits:0};
 function say(role,text){const item=add("article","assistant-message "+role);item.append(add("strong","",role==="user"?"Vous":"ADDIBA IA"),add("p","",text));messages.append(item);messages.scrollTop=messages.scrollHeight;}
 function analyze(){
@@ -30,7 +29,7 @@ function answer(question){
  if(/budget|prévision|prevision|dépasse|depasse/.test(q))return "Pour piloter un budget, compare séparément le prévu, l'engagé et le réel rapproché. N'intègre pas une demande non approuvée ou une dépense non rapprochée dans le réalisé.";
  if(/bénéficiaire|beneficiaire|fraude|sécurité|securite/.test(q))return "Un bénéficiaire doit être vérifié indépendamment. Masque ses coordonnées, contrôle tout changement par un second canal et n'envoie jamais de code de validation à un tiers.";
  if(/rôle|role|propriétaire|administrateur|opérateur|consultation/.test(q))return "Le modèle de droits est : Propriétaire (gouvernance), Administrateur (membres et paramètres autorisés), Opérateur (préparation), Consultation (lecture seule). Les droits effectifs doivent toujours être vérifiés côté serveur.";
- return "Je peux analyser les écritures accessibles, expliquer les budgets, factures, dépenses, bénéficiaires et règles de sécurité. Pour une analyse chiffrée, choisis d'abord un compte et charge ses écritures.";
+ return "Je peux répondre aux questions sur tous les services ADDIBA FINANCE : WALLET, PAY, CARDS, BUSINESS, transferts, bénéficiaires, factures, budgets, dépenses, rapports, rôles, offres, pays et sécurité. Pose une question précise. Pour une analyse chiffrée, charge les écritures d’un compte autorisé.";
 }
 async function start(){
  const {data:{user},error}=await financeSupabase.auth.getUser();if(error||!user){location.replace("./connexion.html");return;}
@@ -39,6 +38,6 @@ async function start(){
  const sel=$("assistantAccount");for(const a of snapshot.accounts){const o=add("option","",a.display_name+" · "+a.currency_code+" · "+a.status);o.value=a.id;sel.append(o);}
  $("assistantLoad").addEventListener("click",async()=>{const account=snapshot.accounts.find(a=>a.id===sel.value);if(!account){say("assistant","Choisis un compte autorisé.");return;}const {data,error}=await financeSupabase.from("finance_ledger_entries").select("id,entry_side,amount,currency_code,entry_status,description,effective_at").eq("account_id",account.id).eq("entry_status","posted").order("effective_at",{ascending:false}).limit(500);if(error){say("assistant","Je ne peux pas lire ce registre avec les autorisations actuelles.");return;}snapshot.entries=data||[];snapshot.currency=account.currency_code||"XOF";analyze();say("assistant","Analyse terminée à partir de "+snapshot.entries.length+" écritures comptabilisées du compte "+account.display_name+".");});
  $("assistantForm").addEventListener("submit",e=>{e.preventDefault();const input=$("assistantQuestion"),q=input.value.trim();if(!q)return;say("user",q);say("assistant",answer(q));input.value="";});
- say("assistant","Bonjour. Tu viens de la page « "+pageContext+" ». Je peux t'aider à comprendre les données Finance disponibles et à préparer des décisions de gestion. Charge d'abord un compte pour obtenir une analyse chiffrée.");
+ say("assistant","Bienvenue dans l’assistant central ADDIBA FINANCE. Pose ici tes questions sur WALLET, PAY, CARDS, BUSINESS, transferts, bénéficiaires, factures, budgets, dépenses, rapports, comptes et sécurité. Je peux expliquer les services et analyser les écritures autorisées que tu charges. Je ne réalise aucune opération financière.");
 }
 start().catch(err=>{console.error(err);say("assistant","L'assistant ne peut pas charger ton espace. Vérifie ta connexion et tes autorisations.");});
