@@ -32,12 +32,14 @@ function answer(question){
  return "Je peux répondre aux questions sur tous les services ADDIBA FINANCE : WALLET, PAY, CARDS, BUSINESS, transferts, bénéficiaires, factures, budgets, dépenses, rapports, rôles, offres, pays et sécurité. Pose une question précise. Pour une analyse chiffrée, charge les écritures d’un compte autorisé.";
 }
 async function start(){
- const {data:{user},error}=await financeSupabase.auth.getUser();if(error||!user){location.replace("./connexion.html");return;}
+ $("assistantForm").addEventListener("submit",e=>{e.preventDefault();const input=$("assistantQuestion"),q=input.value.trim();if(!q)return;say("user",q);say("assistant",answer(q));input.value="";});
+ say("assistant","Bienvenue dans l’espace central ADDIBA FINANCE. Tu peux poser tes questions sur WALLET, PAY, CARDS, BUSINESS, les transferts, bénéficiaires, factures, budgets, dépenses, rapports, comptes, offres, pays et sécurité. Les questions générales sont accessibles sans connexion. Pour consulter des données financières personnelles, connecte-toi : seules les données autorisées de ton compte pourront être chargées. Je ne réalise aucune opération financière.");
+ const {data:{user},error}=await financeSupabase.auth.getUser();
+ if(error||!user){$("assistantAnalysis").hidden=true;return;}
  const {data:accounts,error:ae}=await financeSupabase.from("finance_accounts").select("id,owner_user_id,display_name,currency_code,status").order("created_at",{ascending:false});
- if(ae)throw ae;snapshot.accounts=accounts||[];
+ if(ae){$("assistantAnalysis").hidden=true;say("assistant","La conversation reste disponible, mais je ne peux pas charger les comptes pour le moment.");return;}
+ snapshot.accounts=accounts||[];
  const sel=$("assistantAccount");for(const a of snapshot.accounts){const o=add("option","",a.display_name+" · "+a.currency_code+" · "+a.status);o.value=a.id;sel.append(o);}
  $("assistantLoad").addEventListener("click",async()=>{const account=snapshot.accounts.find(a=>a.id===sel.value);if(!account){say("assistant","Choisis un compte autorisé.");return;}const {data,error}=await financeSupabase.from("finance_ledger_entries").select("id,entry_side,amount,currency_code,entry_status,description,effective_at").eq("account_id",account.id).eq("entry_status","posted").order("effective_at",{ascending:false}).limit(500);if(error){say("assistant","Je ne peux pas lire ce registre avec les autorisations actuelles.");return;}snapshot.entries=data||[];snapshot.currency=account.currency_code||"XOF";analyze();say("assistant","Analyse terminée à partir de "+snapshot.entries.length+" écritures comptabilisées du compte "+account.display_name+".");});
- $("assistantForm").addEventListener("submit",e=>{e.preventDefault();const input=$("assistantQuestion"),q=input.value.trim();if(!q)return;say("user",q);say("assistant",answer(q));input.value="";});
- say("assistant","Bienvenue dans l’assistant central ADDIBA FINANCE. Pose ici tes questions sur WALLET, PAY, CARDS, BUSINESS, transferts, bénéficiaires, factures, budgets, dépenses, rapports, comptes et sécurité. Je peux expliquer les services et analyser les écritures autorisées que tu charges. Je ne réalise aucune opération financière.");
 }
 start().catch(err=>{console.error(err);say("assistant","L'assistant ne peut pas charger ton espace. Vérifie ta connexion et tes autorisations.");});
