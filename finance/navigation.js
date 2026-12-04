@@ -50,15 +50,3 @@
   }
   header.append(nav);
 })();
-(()=> {
- const current=location.pathname.split("/").pop()||"index.html";
- if(current==="assistant.html"||document.getElementById("addiba-ai-shortcut")) return;
- const pageTitle=(document.querySelector("main h1, h1")?.textContent||document.title||current).trim();
- const link=document.createElement("a");
- link.id="addiba-ai-shortcut";
- link.href="./assistant.html?from="+encodeURIComponent(current)+"&page="+encodeURIComponent(pageTitle);
- link.textContent="✦ Aide IA";
- link.setAttribute("aria-label","Ouvrir ADDIBA IA avec le contexte de cette page");
- link.style.cssText="position:fixed;right:16px;bottom:18px;z-index:9999;display:flex;align-items:center;gap:8px;padding:12px 17px;border-radius:999px;background:#20bd83;color:#08213a;font:800 14px Arial,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(16,31,60,.22)";
- document.body.append(link);
-})();
