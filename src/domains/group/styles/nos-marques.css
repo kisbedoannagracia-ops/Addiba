@@ -1,0 +1,329 @@
+:root {
+      --navy: #101f3c;
+      --navy2: #1b365c;
+      --green: #20bd83;
+      --light: #f5f7fb;
+      --white: #ffffff;
+      --text: #344054;
+      --muted: #667085;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 18px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .logo {
+      color: white;
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .logo span,
+    .footer-brand span {
+      color: var(--green);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      transition: color .2s;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      color: white;
+      text-align: center;
+      padding: 85px 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 17px;
+      color: #e1e8f2;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .intro {
+      text-align: center;
+      padding: 65px 15px 35px;
+    }
+
+    .intro h2 {
+      color: var(--navy);
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .intro p {
+      max-width: 750px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    .brands {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+      padding: 25px 0 75px;
+    }
+
+    .brand-card {
+      background: white;
+      border-radius: 14px;
+      padding: 35px 25px;
+      text-align: center;
+      box-shadow: 0 5px 22px rgba(16, 31, 60, .07);
+      border-top: 5px solid var(--green);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .brand-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(16, 31, 60, .12);
+    }
+
+    .brand-symbol {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background: #e5f7ef;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .brand-card h3 {
+      color: var(--navy);
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .brand-card p {
+      color: var(--muted);
+      margin-bottom: 25px;
+      flex-grow: 1;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--green);
+      color: var(--navy);
+      padding: 12px 24px;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: background .2s, color .2s;
+    }
+
+    .btn:hover {
+      background: var(--navy);
+      color: white;
+    }
+
+    .group-message {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 55px 20px;
+    }
+
+    .group-message h2 {
+      margin-bottom: 12px;
+      font-size: 28px;
+    }
+
+    .group-message p {
+      max-width: 750px;
+      margin: auto;
+      color: #d5deeb;
+    }
+
+    footer {
+      background: #0b172d;
+      color: white;
+      padding: 45px 0 25px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 23px;
+      margin: 0 auto 22px;
+      padding: 0 15px;
+    }
+
+    .footer-links a {
+      color: #d3dceb;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover {
+      color: var(--green);
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin: 22px 0;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      color: white;
+      background: rgba(255,255,255,.06);
+    }
+
+    .social-icon svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
+
+    .footer-slogan {
+      color: #aebbd0;
+      font-size: 14px;
+      margin: 20px 0 25px;
+    }
+
+    .social-notice {
+      color: #8998ae;
+      font-size: 12px;
+      margin: 0 15px 20px;
+    }
+
+    .footer-copy {
+      border-top: 1px solid rgba(255,255,255,.13);
+      padding-top: 20px;
+      color: #8998ae;
+      font-size: 12px;
+    }
+
+    @media (max-width: 800px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 13px 18px;
+      }
+
+      .brands {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin: auto;
+      }
+
+      .hero {
+        padding: 65px 20px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      nav {
+        gap: 10px 13px;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      .brand-card {
+        padding: 28px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }

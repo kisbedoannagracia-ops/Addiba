@@ -1,0 +1,19 @@
+/* Introduction de la page : aucun panneau, cadre ou fond décoratif. */
+body.addiba-alteva-layout section.domains-intro,
+body.addiba-alteva-layout .domains-intro{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  color:#17243c!important;
+}
+body.addiba-alteva-layout .domains-intro::before,
+body.addiba-alteva-layout .domains-intro::after{
+  content:none!important;
+  display:none!important;
+}
+body.addiba-alteva-layout .domains-intro .eyebrow{color:#20bd83!important}
+body.addiba-alteva-layout .domains-intro h1{color:#101f3c!important}
+body.addiba-alteva-layout .domains-intro p{color:#637087!important}

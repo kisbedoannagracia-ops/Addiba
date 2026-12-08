@@ -9,6 +9,7 @@ on:
       - "capacitor.config.ts"
       - "scripts/build-mobile.mjs"
       - "src/**"
+      - "pages/**"
       - "*.html"
       - "*.css"
       - "*.js"

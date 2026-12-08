@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c"><title>Catalogue ZAAMARKET | ADDIBA</title>
+<link rel="stylesheet" href="/src/domains/zaamarket/styles/gestion.css">
+<link rel="stylesheet" href="/src/shared/styles/brand-polish.css">
+    <link rel="stylesheet" href="/src/domains/zaamarket/styles/platform.css?v=20261201-install-size-4">
+</head>
+<body class="zaamarket-page" data-brand="zaamarket" data-private="true" data-zaamarket-internal="true">
+<header><a href="/pages/zaamarket/gestion.html" aria-current="page">ZAAMARKET <span style="color:#20bd83">/</span> Gestion du catalogue</a><a href="/pages/app/espace-fondateur.html">← Espace fondateur ADDIBA</a></header>
+<main>
+<section class="intro"><h1>Gestion du catalogue ZAAMARKET</h1><p>Ajoute plusieurs produits, leurs prix, catégories, stocks et photos. Les nouveaux produits sont enregistrés avec le statut « en attente » et ne deviennent pas visibles au public automatiquement.</p><div class="note"><strong>Publication contrôlée :</strong> la marque ZAAMARKET est actuellement en préparation. Les fiches pourront être préparées ici, mais leur visibilité publique dépendra de l'activation officielle de la marque et de leur publication.</div></section>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+<section class="panel">
+<h2>Ajouter plusieurs produits en une seule importation</h2>
+<p class="hint">Importe un fichier CSV UTF-8 séparé par des points-virgules. Les catégories doivent correspondre exactement aux catégories actives. Les produits seront tous créés en attente de validation.</p>
+<div class="field"><label>Importer des produits depuis un fichier CSV</label><div class="file-picker"><input id="bulkFile" class="file-input-hidden" type="file" accept=".csv,text/csv"><label class="file-picker-button" for="bulkFile">Parcourir les fichiers</label><span id="bulkFileName" class="file-name" aria-live="polite">Aucun fichier sélectionné</span></div><p class="small">Formats acceptés : .csv · Encodage UTF-8 · Taille maximale : 2 Mo. Sélectionne ton fichier depuis ton téléphone ou ton ordinateur.</p></div>
+<div class="field"><label for="bulkText">Ou colle les lignes CSV ici</label><textarea id="bulkText" placeholder="nom;categorie;prix;stock;etat;description&#10;T-shirt coton;Vêtements;5000;20;neuf;T-shirt coton disponible en plusieurs tailles&#10;Chaussures sport;Chaussures;15000;8;neuf;Chaussures de sport"></textarea></div>
+<div class="actions"><button id="bulkImportButton" type="button">Importer les produits</button><button id="bulkTemplateButton" type="button" class="secondary">Copier le modèle CSV</button></div>
+<p class="small">L'importation en lot ne téléverse pas de photos. Tu pourras ajouter les photos individuellement après l'importation, lors d'une prochaine étape du catalogue.</p>
+</section>
+<section class="panel"><h2>Ajouter un produit</h2>
+<form id="productForm">
+<div class="grid">
+<div class="field"><label for="name">Nom du produit *</label><input id="name" maxlength="140" required placeholder="Ex. Sac à main élégant"></div>
+<div class="field"><label for="category">Catégorie *</label><select id="category" required><option value="">Chargement des catégories…</option></select></div>
+<div class="field"><label for="price">Prix (FCFA) *</label><input id="price" type="number" min="1" max="1000000000" step="1" required></div>
+<div class="field"><label for="stock">Stock disponible *</label><input id="stock" type="number" min="0" max="1000000" step="1" value="0" required></div>
+<div class="field"><label for="condition">État</label><select id="condition"><option value="neuf">Neuf</option><option value="occasion">Occasion</option></select></div>
+<div class="field"><label for="photo">Photo principale (JPG, PNG ou WebP, 5 Mo max.)</label><div class="photo-picker"><input id="photo" class="photo-input" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photoHelp"><label class="photo-picker-button" for="photo">Sélectionner une photo</label><span id="photoFileName" class="file-name" aria-live="polite">Aucune photo sélectionnée</span></div><div id="photoPreview" class="photo-preview" aria-live="polite"><img id="photoPreviewImage" alt="Aperçu de la photo du produit"><div class="photo-preview-info"><span id="photoPreviewName"></span><br><button id="removePhotoButton" class="secondary" type="button">Retirer la photo</button></div></div><p id="photoHelp" class="small">Choisis une image depuis ton téléphone. L’aperçu s’affiche avant l’enregistrement. Taille maximale : 5 Mo.</p></div>
+</div>
+<div class="field"><label for="description">Description du produit</label><textarea id="description" maxlength="4000" placeholder="Décris les caractéristiques, tailles, couleurs et informations utiles."></textarea></div>
+<p class="small">Devise enregistrée : FCFA (XOF). Les images sont stockées dans le bucket privé ZAAMARKET et ne sont pas exposées directement.</p>
+<div class="actions"><button id="saveButton" type="submit">Enregistrer le produit</button><button class="secondary" type="reset">Effacer le formulaire</button></div>
+</form></section>
+<section class="panel"><div class="actions" style="justify-content:space-between;align-items:center"><div><h2 style="margin-bottom:3px">Produits enregistrés</h2><p class="hint" style="margin-top:0">Consultation et suivi des fiches créées.</p></div><button class="secondary" id="refreshButton" type="button">Actualiser</button></div><div id="productList" class="list"><div class="empty">Chargement…</div></div></section>
+</main>
+<script type="module" src="/src/domains/zaamarket/scripts/gestion.js"></script>
+
+  
+  <script src="/src/domains/zaamarket/navigation.js?v=20261201-menu-top-row-2" defer></script>
+
+<script src="/src/domains/zaamarket/install.js?v=20261201-install-size-direct-2" defer></script>
+</body></html>

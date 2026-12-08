@@ -1,0 +1,193 @@
+<!-- Création de l'espace partenaires ADDIBA -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace partenaires | ADDIBA</title>
+  <link rel="stylesheet" href="/src/domains/app/styles/espace-partenaires.css">
+
+<link rel="stylesheet" href="/src/shared/styles/layout.css">
+  <link rel="stylesheet" href="/src/shared/styles/unified-identity.css?v=20261201-identity-1">
+</head>
+
+<body class="addiba-alteva-layout" data-brand="group" data-private="true">
+  <header>
+    <div>
+      <div class="logo">ADDIBA</div>
+      <p>Espace partenaires</p>
+    </div>
+    <div id="accountArea" class="hidden">
+      <div id="accountEmail" class="account-line"></div>
+      <div class="top-actions" style="margin-top:8px">
+        <button type="button" class="secondary" id="refreshButton">Actualiser</button>
+        <button type="button" class="danger" id="logoutButton">Déconnexion</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="globalMessage" class="message" role="status"></div>
+
+    <section id="loginSection" class="panel">
+      <h1>Connexion partenaire</h1>
+      <p class="subtext">Connectez-vous avec le compte partenaire ADDIBA associé à votre entreprise.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Adresse e-mail</label>
+          <input id="loginEmail" type="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Mot de passe</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="primary" id="loginButton">Se connecter</button>
+      </form>
+    </section>
+
+    <section id="appSection" class="hidden">
+      <div class="panel">
+        <h1>Bienvenue dans votre espace partenaire</h1>
+        <p class="subtext">Consultez vos entreprises, envoyez vos demandes de partenariat et gérez vos offres après approbation.</p>
+        <div id="welcomeMessage" class="message"></div>
+      </div>
+
+      <section class="panel">
+        <h2>Mes entreprises</h2>
+        <p class="section-note">Seules les entreprises approuvées auxquelles votre compte est rattaché sont affichées.</p>
+        <div id="companiesList" class="list">
+          <div class="empty">Chargement des entreprises...</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Demander un partenariat avec une marque</h2>
+        <p class="section-note">Sélectionnez votre entreprise puis une marque disponible. Une entreprise ne peut pas demander un partenariat avec sa propre marque.</p>
+
+        <form id="requestForm">
+          <div class="field">
+            <label for="requestCompany">Entreprise demandeuse</label>
+            <select id="requestCompany" required>
+              <option value="">Chargement...</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="requestBrand">Marque partenaire</label>
+            <select id="requestBrand" required>
+              <option value="">Sélectionnez d'abord une entreprise</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="requestMessage">Message de présentation</label>
+            <textarea id="requestMessage" maxlength="2000" placeholder="Présentez votre entreprise et expliquez votre demande de partenariat."></textarea>
+          </div>
+
+          <button type="submit" class="primary" id="requestButton">Envoyer la demande</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Mes demandes de partenariat</h2>
+        <div id="partnershipsList" class="list">
+          <div class="empty">Chargement des demandes...</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Déposer une offre</h2>
+        <p class="section-note">Le dépôt d'offre est disponible uniquement pour une entreprise disposant d'un partenariat approuvé avec la marque sélectionnée.</p>
+
+        <div class="field">
+          <label for="offerCompany">Entreprise vendeuse</label>
+          <select id="offerCompany" required>
+            <option value="">Sélectionnez une entreprise</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="offerBrand">Marque concernée</label>
+          <select id="offerBrand" required>
+            <option value="">Sélectionnez une marque</option>
+          </select>
+        </div>
+
+        <div id="offerAccessMessage" class="message info">
+          Sélectionnez une entreprise et une marque pour vérifier les droits de dépôt.
+        </div>
+
+        <div id="offerDetails" class="hidden">
+          <form id="offerForm">
+            <div class="grid">
+              <div class="field">
+                <label for="offerType">Type d'offre</label>
+                <select id="offerType" required>
+                  <option value="produit">Produit</option>
+                  <option value="service">Service</option>
+                  <option value="logiciel">Logiciel</option>
+                  <option value="licence">Licence</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="offerTitle">Titre de l'offre</label>
+                <input id="offerTitle" type="text" maxlength="180" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="offerDescription">Description</label>
+              <textarea id="offerDescription" maxlength="5000" required></textarea>
+            </div>
+
+            <div class="grid">
+              <div class="field">
+                <label for="offerPrice">Prix</label>
+                <input id="offerPrice" type="number" min="0" step="0.01" placeholder="0">
+              </div>
+
+              <div class="field">
+                <label for="offerCurrency">Devise</label>
+                <select id="offerCurrency">
+                  <option value="XOF">FCFA (XOF)</option>
+                  <option value="EUR">EUR</option>
+                  <option value="USD">USD</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid">
+              <div class="field">
+                <label for="offerStock">Stock (facultatif)</label>
+                <input id="offerStock" type="number" min="0" step="1" placeholder="Non renseigné">
+              </div>
+
+              <div class="field">
+                <label for="offerImage">Lien de l'image (facultatif)</label>
+                <input id="offerImage" type="url" placeholder="https://...">
+              </div>
+            </div>
+
+            <button type="submit" class="primary" id="offerButton">Soumettre l'offre</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Mes offres déposées</h2>
+        <div id="offersList" class="list">
+          <div class="empty">Chargement des offres...</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>ADDIBA — Espace partenaires</footer>
+
+  <script type="module" src="/src/domains/app/scripts/espace-partenaires.js"></script>
+</body>
+</html>

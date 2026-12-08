@@ -7,171 +7,24 @@
 <title>ADDIBA | Un groupe. Plusieurs marques.</title>
 <meta name="description" content="Découvrez ADDIBA : un portail unifié qui rassemble ses marques, ses domaines d’activité, ses projets et les espaces dédiés aux entreprises.">
 
-<style>
-:root{--navy:#101f3c;--navy2:#1b365c;--green:#20bd83;--ink:#17243c;--muted:#647087;--paper:#f5f7fb}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Inter,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
-header{position:sticky;top:0;z-index:20;background:rgba(9,23,46,.97);backdrop-filter:blur(14px);padding:13px 5.5%;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 8px 30px rgba(5,15,33,.15)}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:27px;font-weight:900;letter-spacing:1px;white-space:nowrap}
-.logo svg{width:46px;height:46px;flex-shrink:0}
-.logo>span{color:#fff}.logo>span span{color:var(--green)}
-header nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.5vw,23px);flex-wrap:wrap}
-header nav a{color:#e8eef8;text-decoration:none;font-size:13px;font-weight:700;transition:.2s}
-@media (hover:hover) and (pointer:fine){header nav a:hover:not(.nav-register){color:var(--green)}}
-header nav a:last-child{background:var(--green);color:#08213a;padding:11px 16px;border-radius:8px}
-header nav a:last-child:hover{background:#48dba5;color:#08213a}
-.hero{position:relative;overflow:hidden;min-height:500px;padding:75px 7%;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:35px;text-align:left;color:#fff;background:radial-gradient(ellipse at 78% 30%,rgba(39,112,184,.45),transparent 42%),linear-gradient(120deg,#08172f 0%,#102b50 58%,#173d68 100%)}
-.hero:before{content:"";position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,#000)}
-.hero-copy,.hero-visual{position:relative;z-index:1}
-.hero-kicker{display:inline-flex;align-items:center;gap:10px;color:#8de8c4;text-transform:uppercase;letter-spacing:2.2px;font-size:11px;font-weight:800}
-.hero-kicker:before{content:"";width:34px;height:3px;background:var(--green);border-radius:5px}
-.hero h1{font-size:clamp(37px,4.5vw,62px);line-height:1.08;letter-spacing:-1.8px;margin:20px 0}
-.hero h1 em{font-style:normal;color:#36d69e}
-.hero p{max-width:570px;color:#d1dced;font-size:16px;line-height:1.8}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:29px}
-.hero-actions a{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:8px;background:var(--green);color:#08213a;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 9px 24px rgba(32,189,131,.2)}
-.hero-actions a.secondary{background:transparent;border:1px solid rgba(255,255,255,.48);color:white;box-shadow:none}
-.hero-visual{min-height:345px;border:1px solid rgba(255,255,255,.18);border-radius:22px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025));box-shadow:0 28px 70px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
-.visual-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:rgba(32,189,131,.2);filter:blur(55px);right:10%;top:5%}
-.visual-building{position:absolute;bottom:0;left:8%;right:8%;height:72%;display:flex;align-items:flex-end;justify-content:center;gap:8px;perspective:600px}
-.tower{position:relative;width:22%;height:74%;border:1px solid rgba(174,222,255,.5);background:linear-gradient(110deg,rgba(66,137,196,.65),rgba(11,37,70,.92));box-shadow:inset 0 0 24px rgba(115,196,255,.15);transform:skewY(-3deg)}
-.tower:after{content:"";position:absolute;inset:12px 8px;background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(129,207,255,.42) 18px 19px),repeating-linear-gradient(90deg,transparent 0 17px,rgba(129,207,255,.35) 18px 19px)}
-.tower.tall{height:100%;width:29%;background:linear-gradient(110deg,rgba(43,106,166,.9),rgba(7,27,56,.98))}
-.tower.short{height:56%}
-.visual-sign{position:absolute;z-index:2;top:19%;left:50%;transform:translateX(-50%);text-align:center;width:100%}
-.visual-sign strong{display:block;font-size:clamp(27px,3vw,43px);letter-spacing:3px;color:#fff;text-shadow:0 5px 18px rgba(0,0,0,.3)}
-.visual-sign span{color:#9cebd0;font-size:11px;letter-spacing:2px;text-transform:uppercase}
-.visual-orbit{position:absolute;z-index:2;width:190px;height:190px;border:1px solid rgba(74,220,167,.45);border-radius:50%;top:11%;left:50%;transform:translateX(-50%);box-shadow:0 0 45px rgba(32,189,131,.1)}
-section{padding:75px 7%}
-.section-title{text-align:center;margin-bottom:38px}
-.section-title h2{font-size:clamp(27px,3vw,36px);color:var(--navy);letter-spacing:-.7px}
-.section-title span{display:block;width:48px;height:4px;background:var(--green);margin:12px auto;border-radius:5px}
-.section-title p{color:var(--muted);font-size:15px}
-.brands{background:#fff}
-.brand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.brand-card{position:relative;overflow:hidden;min-height:225px;padding:28px;border:1px solid #e5eaf2;border-radius:16px;background:linear-gradient(145deg,#fff,#f4f7fb);box-shadow:0 12px 32px rgba(17,33,63,.07);transition:transform .25s,box-shadow .25s}
-.brand-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(17,33,63,.12)}
-.brand-card:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-45px;top:-45px;background:rgba(32,189,131,.08)}
-.brand-mark{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:13px;background:var(--navy);color:#fff;font-weight:900;font-size:22px;margin-bottom:19px;box-shadow:0 8px 20px rgba(16,31,60,.15)}
-.brand-card:nth-child(2) .brand-mark{background:#1678b9}.brand-card:nth-child(3) .brand-mark{background:#eaf1f8;color:var(--navy);border:1px solid #dbe4ef}
-.brand-card h3{font-size:22px;letter-spacing:.4px;color:var(--navy);margin-bottom:8px}
-.brand-card p{color:var(--muted);font-size:14px;max-width:330px}
-.brand-card a{display:inline-flex;margin-top:18px;color:#108b63;text-decoration:none;font-weight:800;font-size:13px}
-.founder{background:linear-gradient(135deg,#101f3c,#1b365c);color:white;text-align:center}
-.founder .section-title h2{color:#fff}.founder .section-title p{color:#d2deed}
-.founder p{max-width:690px;margin:auto;color:#d3deeb}
-.access-link{display:inline-flex;align-items:center;gap:10px;margin:25px auto 0;padding:13px 22px;border-radius:8px;background:var(--green);color:#09223a;text-decoration:none;font-weight:800}
-.access-icon{font-size:21px;line-height:1}
-footer{background:#081529;color:#dce5f3;text-align:center;padding:32px 15px;font-size:13px}
-footer strong{color:var(--green)}
-.footer-access{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 24px;margin:18px auto}
-.footer-access a{display:inline-flex;align-items:center;gap:8px;color:#dce5f3;text-decoration:none;font-weight:700}
-.footer-access a:hover{color:var(--green)}
-.footer-access svg{width:19px;height:19px;color:var(--green)}
-.social-area{margin:22px auto 4px}.social-icons{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
-.social-item{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(220,229,243,.25);border-radius:50%;color:var(--green);background:rgba(255,255,255,.04)}
-.social-item svg{width:21px;height:21px;display:block}
-@media(max-width:950px){header{justify-content:center}header nav{justify-content:center}.hero{grid-template-columns:1fr;padding-top:60px}.hero-visual{min-height:280px}.brand-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){header{padding:12px 5%;gap:12px}.logo{font-size:24px}.logo svg{width:40px;height:40px}header nav{gap:10px 14px}header nav a{font-size:12px}.hero{padding:55px 6%;min-height:auto}.hero h1{font-size:38px}.hero p{font-size:15px}.hero-visual{min-height:240px}.visual-building{height:65%}.visual-orbit{width:150px;height:150px}section{padding:55px 6%}.brand-grid{grid-template-columns:1fr}.brand-card{min-height:0}}
-
-/* Ajustements d'alignement : composition centrée et équilibrée */
-header{justify-content:center;gap:22px}
-header nav{justify-content:center}
-.hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:68px 7% 58px;gap:30px}
-.hero-copy{width:100%;max-width:850px;margin:0 auto}
-.hero-kicker{justify-content:center}
-.hero-kicker:before{width:30px}
-.hero h1{margin-left:auto;margin-right:auto}
-.hero p{margin-left:auto;margin-right:auto;max-width:720px}
-.hero-actions{justify-content:center}
-.hero-visual{width:min(100%,900px);min-height:300px;margin:0 auto}
-.visual-building{max-width:720px;margin:0 auto}
-.section-title{max-width:760px;margin-left:auto;margin-right:auto}
-.brand-grid{max-width:1120px;margin:0 auto}
-.brand-card{text-align:center;display:flex;flex-direction:column;align-items:center}
-.brand-mark{margin-left:auto;margin-right:auto}
-.brand-card p{margin:0 auto}
-.brand-card a{justify-content:center}
-.founder p{margin-left:auto;margin-right:auto}
-
-.footer-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 22px;margin:22px auto 0;padding-top:18px;border-top:1px solid rgba(220,229,243,.18);max-width:900px}
-.footer-links a{color:#ffffff !important;text-decoration:none;font-weight:700;opacity:1;text-shadow:0 1px 2px rgba(0,0,0,.25)}
-.footer-links a:hover{color:var(--green)}
-@media(max-width:600px){.footer-links{gap:12px 18px;padding-left:8px;padding-right:8px}}
-footer .footer-access{width:100%;max-width:900px}
-@media(max-width:600px){
- header{gap:10px}
- header nav{width:100%}
- .hero{padding:48px 6% 44px;gap:22px}
- .hero h1{font-size:34px;letter-spacing:-1px}
- .hero-visual{min-height:230px}
- .brand-grid{max-width:430px}
- .brand-card{padding:25px 20px}
-}
-
-
-/* Navigation responsive : ordinateur, tablette et téléphone */
-.menu-toggle{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.06);padding:0;color:#fff;font-size:27px;line-height:1;font-weight:700;cursor:pointer}
-header nav{flex:1;min-width:0}
-header nav a{white-space:nowrap}
-header nav a.nav-register{background:var(--green);color:#08213a;padding:10px 13px;border-radius:8px}
-header nav a.nav-register:hover{background:#48dba5;color:#08213a}
-@media(max-width:1100px){
- header{position:sticky;justify-content:space-between;gap:14px;padding:10px 5%;flex-wrap:wrap}
- header{position:relative}
- .menu-toggle{display:flex;align-items:center;justify-content:center;position:absolute!important;top:12px!important;right:5%!important;bottom:auto!important;left:auto!important;transform:none!important;margin:0;z-index:1002}
- header nav{display:none;flex:0 0 100%;width:100%;padding:12px 0 8px;flex-direction:column;align-items:stretch;gap:4px;border-top:1px solid rgba(255,255,255,.12)}
- header nav.is-open{display:flex}
- header nav a{display:block;width:100%;padding:11px 13px;border-radius:7px;font-size:14px}
- header nav a:hover:not(.nav-register){color:#e8eef8;background:rgba(255,255,255,.08)}
- header nav a.nav-register{margin-top:6px;text-align:center;padding:12px}
-}
-@media(min-width:1101px) and (max-width:1350px){
- header{padding-left:3%;padding-right:3%;gap:14px}
- .logo{font-size:24px}
- .logo svg{width:41px;height:41px}
- header nav{gap:10px}
- header nav a{font-size:11px}
- header nav a.nav-register{padding:9px 10px}
-}
-
-
-/* Accessibilité et présentation du portail unifié */
-.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;padding:10px 14px;background:#fff;color:var(--navy);border-radius:8px;font-weight:800}
-.skip-link:focus{top:12px}
-:focus-visible{outline:3px solid #20bd83;outline-offset:3px}
-.portal-overview{background:#fff}
-.portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1120px;margin:0 auto}
-.portal-card{position:relative;padding:28px;border:1px solid #e4eaf2;border-radius:16px;background:linear-gradient(145deg,#fff,#f7f9fc);box-shadow:0 12px 32px rgba(17,33,63,.055);text-align:left}
-.portal-number{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:#e6f8f1;color:#08764f;font-size:13px;font-weight:900}
-.portal-card h3{margin:18px 0 8px;color:var(--navy);font-size:20px}
-.portal-card p{color:var(--muted);font-size:14px;line-height:1.75}
-.portal-card a{display:inline-flex;margin-top:18px;color:#087c57;text-decoration:none;font-size:13px;font-weight:800}
-.portal-card a:hover{text-decoration:underline}
-@media(max-width:760px){.portal-grid{grid-template-columns:1fr;max-width:520px}.portal-card{padding:24px}}
-
-
-/* Réserve un espace sous le pied de page pour que le flottant Installer ADDIBA ne recouvre aucun lien, notamment Contact. */
-body.addiba-home-page footer { padding-bottom: 82px !important; }
-</style>
+<link rel="stylesheet" href="/src/domains/group/styles/index.css">
 
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ADDIBA">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/addiba-192.png" type="image/png" sizes="192x192">
-<link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icons/addiba-192.png">
-<link rel="stylesheet" href="./src/pwa/addiba-mobile.css?v=20261202-install-size-5">
-  <link rel="stylesheet" href="./src/pwa/addiba-navigation.css?v=20261202-registration-green-3">
-<link rel="stylesheet" href="./src/pwa/addiba-brand-polish.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/addiba-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/icons/addiba-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/addiba-192.png">
+<link rel="stylesheet" href="/src/shared/styles/mobile.css?v=20261202-install-size-5">
+  <link rel="stylesheet" href="/src/shared/styles/navigation.css?v=20261202-registration-green-3">
+<link rel="stylesheet" href="/src/shared/styles/brand-polish.css">
 
-  <link rel="stylesheet" href="./src/pwa/addiba-unified-identity.css?v=20261201-identity-1">
+  <link rel="stylesheet" href="/src/shared/styles/unified-identity.css?v=20261201-identity-1">
 </head>
 
-<body class="addiba-home-page">
+<body class="addiba-home-page" data-brand="group" data-home="addiba">
 <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
 
 <header>
@@ -188,16 +41,16 @@ body.addiba-home-page footer { padding-bottom: 82px !important; }
   <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-navigation">☰</button>
   <nav id="main-navigation" aria-label="Navigation principale">
     <a href="#accueil">Accueil</a>
-    <a href="a-propos.html">À propos</a>
+    <a href="/pages/group/a-propos.html">À propos</a>
     <a href="#marques">Nos marques</a>
-    <a href="domaines.html">Tous les domaines</a>
-    <a href="finance/index.html">ADDIBA FINANCE</a>
-    <a href="mission.html">Notre mission</a>
-    <a href="projets.html">Projets</a>
+    <a href="/pages/group/domaines.html">Tous les domaines</a>
+    <a href="/pages/finance/index.html">ADDIBA FINANCE</a>
+    <a href="/pages/group/mission.html">Notre mission</a>
+    <a href="/pages/group/projets.html">Projets</a>
     <a href="#fondateur">Espace fondateur</a>
-    <a href="connexion.html">Espace entreprise</a>
-    <a href="contact.html">Contact</a>
-    <a class="nav-register" href="inscription.html">Inscrire mon entreprise</a>
+    <a href="/pages/auth/connexion.html">Espace entreprise</a>
+    <a href="/pages/group/contact.html">Contact</a>
+    <a class="nav-register" href="/pages/auth/inscription.html">Inscrire mon entreprise</a>
   </nav>
 </header>
 
@@ -208,7 +61,7 @@ body.addiba-home-page footer { padding-bottom: 82px !important; }
     <span class="hero-kicker">Un groupe. Plusieurs marques.</span>
     <h1>Construire aujourd'hui<br>les opportunités de <em>demain.</em></h1>
     <p>ADDIBA rassemble des marques et des projets autour d'une ambition commune : entreprendre, innover et contribuer à un avenir plus connecté, depuis l'Afrique.</p>
-    <div class="hero-actions"><a href="domaines.html">Explorer nos domaines&nbsp; →</a><a class="secondary" href="inscription.html">Inscrire mon entreprise</a></div>
+    <div class="hero-actions"><a href="/pages/group/domaines.html">Explorer nos domaines&nbsp; →</a><a class="secondary" href="/pages/auth/inscription.html">Inscrire mon entreprise</a></div>
   </div>
   <div class="hero-visual" aria-label="Univers graphique institutionnel ADDIBA">
     <div class="visual-glow"></div><div class="visual-orbit"></div>
@@ -220,22 +73,22 @@ body.addiba-home-page footer { padding-bottom: 82px !important; }
 <section class="brands" id="marques">
   <div class="section-title"><h2>Nos marques</h2><span></span><p>Des univers distincts, réunis par une même vision.</p></div>
   <div class="brand-grid">
-    <div class="brand-card"><div class="brand-mark">Z</div><h3>ZAAMARKET</h3><p>Le commerce sans frontières. Une ambition de marketplace tournée vers les échanges et les opportunités en Afrique.</p><a href="zaamarket.html">Découvrir ZAAMARKET&nbsp; →</a></div>
-    <div class="brand-card"><div class="brand-mark">A</div><h3>ALTEVA</h3><p>Innovation et performance. Un univers en développement au sein du groupe ADDIBA.</p><a href="alteva.html">Découvrir ALTEVA&nbsp; →</a></div>
-    <div class="brand-card"><div class="brand-mark">T</div><h3>TURINEX</h3><p>Connecter, développer, grandir. Une marque tournée vers les solutions et les perspectives d'avenir.</p><a href="turinex.html">Découvrir TURINEX&nbsp; →</a></div>
+    <div class="brand-card"><div class="brand-mark">Z</div><h3>ZAAMARKET</h3><p>Le commerce sans frontières. Une ambition de marketplace tournée vers les échanges et les opportunités en Afrique.</p><a href="/pages/zaamarket/index.html">Découvrir ZAAMARKET&nbsp; →</a></div>
+    <div class="brand-card"><div class="brand-mark">A</div><h3>ALTEVA</h3><p>Innovation et performance. Un univers en développement au sein du groupe ADDIBA.</p><a href="/pages/alteva/index.html">Découvrir ALTEVA&nbsp; →</a></div>
+    <div class="brand-card"><div class="brand-mark">T</div><h3>TURINEX</h3><p>Connecter, développer, grandir. Une marque tournée vers les solutions et les perspectives d'avenir.</p><a href="/pages/turinex/index.html">Découvrir TURINEX&nbsp; →</a></div>
   </div>
 </section>
 
 <section class="portal-overview" aria-labelledby="portal-title">
   <div class="section-title"><h2 id="portal-title">Un portail, plusieurs univers</h2><span></span><p>Une expérience centralisée, avec des espaces et des informations adaptés à chaque besoin.</p></div>
   <div class="portal-grid">
-    <article class="portal-card"><span class="portal-number">01</span><h3>Découvrir</h3><p>Explorez les marques ADDIBA, leurs activités et les projets présentés au public.</p><a href="marques.html">Voir les marques →</a></article>
-    <article class="portal-card"><span class="portal-number">02</span><h3>Rejoindre</h3><p>Les entreprises peuvent déposer une demande d’inscription et suivre le processus de validation.</p><a href="inscription.html">Inscrire mon entreprise →</a></article>
-    <article class="portal-card"><span class="portal-number">03</span><h3>Piloter</h3><p>Après validation, les membres autorisés accèdent à leur espace professionnel selon leurs permissions.</p><a href="connexion.html">Accéder à mon espace →</a></article>
+    <article class="portal-card"><span class="portal-number">01</span><h3>Découvrir</h3><p>Explorez les marques ADDIBA, leurs activités et les projets présentés au public.</p><a href="/pages/app/marques.html">Voir les marques →</a></article>
+    <article class="portal-card"><span class="portal-number">02</span><h3>Rejoindre</h3><p>Les entreprises peuvent déposer une demande d’inscription et suivre le processus de validation.</p><a href="/pages/auth/inscription.html">Inscrire mon entreprise →</a></article>
+    <article class="portal-card"><span class="portal-number">03</span><h3>Piloter</h3><p>Après validation, les membres autorisés accèdent à leur espace professionnel selon leurs permissions.</p><a href="/pages/auth/connexion.html">Accéder à mon espace →</a></article>
   </div>
 </section>
 
-<section style="padding:48px 7%;background:#eef3f8;text-align:center"><div class="section-title"><h2>Une seule plateforme, tous vos domaines</h2><span></span><p>Technologies, intelligence artificielle, cybersécurité, commerce, finance, éducation, innovation, services professionnels et logistique : retrouvez le portail central des activités ADDIBA.</p><a href="domaines.html" style="display:inline-flex;margin-top:18px;padding:13px 22px;border-radius:8px;background:#20bd83;color:#09223a;text-decoration:none;font-weight:800">Explorer tous les domaines →</a></div></section>
+<section style="padding:48px 7%;background:#eef3f8;text-align:center"><div class="section-title"><h2>Une seule plateforme, tous vos domaines</h2><span></span><p>Technologies, intelligence artificielle, cybersécurité, commerce, finance, éducation, innovation, services professionnels et logistique : retrouvez le portail central des activités ADDIBA.</p><a href="/pages/group/domaines.html" style="display:inline-flex;margin-top:18px;padding:13px 22px;border-radius:8px;background:#20bd83;color:#09223a;text-decoration:none;font-weight:800">Explorer tous les domaines →</a></div></section>
 
 <section class="founder" id="fondateur">
   <div class="section-title">
@@ -247,7 +100,7 @@ body.addiba-home-page footer { padding-bottom: 82px !important; }
     Un espace réservé à l’administration et au pilotage du groupe ADDIBA.
     Connectez-vous pour accéder à votre espace sécurisé de fondateur.
   </p>
-  <a class="access-link founder-access" href="connexion.html">
+  <a class="access-link founder-access" href="/pages/auth/connexion.html">
     <span class="access-icon" aria-hidden="true">♙</span>
     Accéder à l’espace fondateur
   </a>
@@ -259,9 +112,9 @@ body.addiba-home-page footer { padding-bottom: 82px !important; }
   <p>© 2026 <strong>ADDIBA</strong>. Tous droits réservés.</p>
   <p>Un groupe. Plusieurs marques. Une vision commune.</p>
   <nav class="footer-access" aria-label="Accès aux espaces ADDIBA">
-    <a href="connexion.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Espace fondateur</a>
-    <a href="connexion.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg>Espace entreprise</a>
-    <a href="inscription.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Inscrire mon entreprise</a>
+    <a href="/pages/auth/connexion.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Espace fondateur</a>
+    <a href="/pages/auth/connexion.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg>Espace entreprise</a>
+    <a href="/pages/auth/inscription.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Inscrire mon entreprise</a>
   </nav>
   <div class="social-area" aria-label="Réseaux sociaux ADDIBA">
     <div class="social-icons">
@@ -272,17 +125,17 @@ body.addiba-home-page footer { padding-bottom: 82px !important; }
     </div>
   </div>
   <nav class="footer-links" aria-label="Navigation des pages" style="display:flex!important;visibility:visible!important;opacity:1!important;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px 22px;margin:24px auto 0;padding:0; border:0;background:transparent;max-width:900px">
-    <a href="./zaamarket.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">Accueil</a>
-    <a href="./zaamarket-apropos.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">À propos</a>
-    <a href="./zaamarket-categories.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">Catégories</a>
-    <a href="./zaamarket-services.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">Services</a>
-    <a href="./zaamarket-vendeurs.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">Vendeurs</a>
-    <a href="./index.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">Groupe ADDIBA</a>
-    <a href="./contact.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">Contact</a>
+    <a href="/pages/zaamarket/index.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">Accueil</a>
+    <a href="/pages/zaamarket/apropos.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">À propos</a>
+    <a href="/pages/zaamarket/categories.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">Catégories</a>
+    <a href="/pages/zaamarket/services.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">Services</a>
+    <a href="/pages/zaamarket/vendeurs.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">Vendeurs</a>
+    <a href="/index.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">Groupe ADDIBA</a>
+    <a href="/pages/group/contact.html" style="display:inline-block!important;visibility:visible!important;color:#ffffff!important;font-size:15px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important">Contact</a>
   </nav>
 </footer>
 
-<script src="./src/pwa/addiba-pwa.js?v=20261202-install-size-6" defer></script>
-  <script src="./src/pwa/addiba-navigation.js?v=20261202-home-original-menu-1" defer></script>
+<script src="/src/shared/pwa/addiba-pwa.js?v=20261202-install-size-6" defer></script>
+  <script src="/src/shared/pwa/addiba-navigation.js?v=20261202-home-original-menu-1" defer></script>
 </body>
 </html>

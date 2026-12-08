@@ -1,0 +1,1 @@
+.profile{width:min(100% - 32px,680px);margin:30px auto 70px}.profile h1{color:var(--navy)}.meta{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;font-size:13px}.meta strong{display:block;color:var(--navy);font-size:11px;text-transform:uppercase;letter-spacing:.5px}.profile .btn{cursor:pointer}.profile .btn:disabled{opacity:.6}

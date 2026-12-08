@@ -1,25 +1,31 @@
 # Code source de l'application ADDIBA
 
-Ce dossier contient les modules de l'application SaaS ADDIBA. Les pages HTML publiques existantes sont conservées et ne sont pas remplacées par cette architecture.
+Ce dossier contient le code applicatif des pages statiques : client Supabase, navigation, PWA, styles et scripts par domaine. Les pages HTML correspondantes sont dans `/pages/<domaine>/`.
 
 ## Structure
 
-- `app/` : initialisation et navigation.
-- `components/` : éléments d'interface partagés.
-- `pages/` : pages publiques et espaces authentifiés.
-- `features/auth/` : inscription, connexion et sessions.
-- `features/companies/` : demandes et gestion des entreprises.
-- `features/founder/` : espace fondateur.
-- `features/brands/` : gestion des marques.
-- `features/projects/` : projets et publication.
-- `features/finance/` : suivi financier.
-- `features/documents/` : documents et accès.
-- `lib/` : client Supabase et fonctions communes.
-- `styles/` : thèmes et styles globaux.
+- `core/` : client et configuration Supabase partagés.
+- `shared/pwa/` : navigation globale, enregistrement des service workers, assistants d'installation.
+- `shared/styles/` : styles strictement partagés (navigation, mobile, identité de marque).
+- `domains/group/` : scripts et styles des pages publiques du groupe.
+- `domains/auth/` : logique d'inscription, connexion, sessions et demandes d'entreprise.
+- `domains/app/` : tableaux de bord et espaces authentifiés (entreprise, fondateur, partenaires).
+- `domains/zaamarket/` : catalogue, panier, commandes, espace vendeur et styles de la marketplace.
+- `domains/alteva/` : outils, ateliers, espace client et styles ALTEVA.
+- `domains/turinex/` : activités, opérations, espace client et styles TURINEX.
+- `domains/finance/` : application ADDIBA FINANCE (client, modules, workspace, styles et données).
+- `domains/company/`, `domains/contact/`, `domains/founder/`, `domains/network/`, `domains/projects/` : modules transverses ou spécialisés.
+
+## Conventions
+
+- Les imports JavaScript utilisent des chemins absolus (`/src/...`).
+- Chaque page HTML déclare son domaine via `data-brand` sur `<body>`.
+- Les modules partagés ne doivent pas dépendre d'un domaine particulier.
+- Les styles spécifiques restent dans le dossier `styles/` de leur domaine ; les styles identiques dans plusieurs domaines sont déplacés vers `shared/styles/`.
 
 ## État réel de l'implémentation
 
-Les modules du tableau de bord fondateur sont déjà reliés au client Supabase dans `src/features/founder/`. Ils ne doivent donc pas être décrits comme entièrement inactifs.
+Les modules du tableau de bord fondateur sont reliés au client Supabase dans `domains/founder/`. Ils ne doivent pas être décrits comme entièrement inactifs.
 
 Les sections présentes dans l'espace fondateur comprennent notamment la gestion des entreprises, des marques, de la direction, des ressources humaines, des projets, des finances, des documents et des messages de contact.
 

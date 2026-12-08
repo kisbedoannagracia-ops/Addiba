@@ -1,0 +1,144 @@
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f2f5f9;
+      color: #17243b;
+    }
+
+    header {
+      background: #101f3c;
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #36c98a;
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 35px 20px;
+    }
+
+    h1 {
+      color: #101f3c;
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      color: #68758a;
+      margin-bottom: 25px;
+    }
+
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 3px 12px #0000000b;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d5dce5;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      border-radius: 7px;
+      padding: 12px 17px;
+      background: #20a875;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .cancel {
+      background: #68758a;
+      margin-left: 8px;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .brand {
+      border: 1px solid #e0e5ec;
+      border-radius: 9px;
+      padding: 18px;
+      margin-top: 15px;
+    }
+
+    .brand h3 {
+      color: #101f3c;
+      margin-bottom: 8px;
+    }
+
+    .brand p {
+      color: #68758a;
+      margin: 7px 0;
+    }
+
+    .status {
+      display: inline-block;
+      background: #e7f8f0;
+      color: #147a54;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .actions button {
+      margin-right: 8px;
+    }
+
+    .delete {
+      background: #c0392b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #68758a;
+    }

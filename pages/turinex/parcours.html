@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101f3c">
+<meta name="description" content="TURINEX, marque du groupe ADDIBA tournée vers les projets de mobilité, transport et logistique.">
+<title>TURINEX | Mobilité, transport & logistique | Parcours</title>
+<link rel="stylesheet" href="/src/domains/turinex/styles/parcours.css">
+
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/addiba-192.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/shared/styles/mobile.css?v=20261201-install-size-4">
+  <link rel="stylesheet" href="/src/shared/styles/navigation.css?v=20261130-menu-4">
+<link rel="stylesheet" href="/src/shared/styles/brand-polish.css?v=20261129a">
+
+<link rel="stylesheet" href="/src/shared/styles/layout.css">
+  <link rel="stylesheet" href="/src/shared/styles/unified-identity.css?v=20261201-identity-1">
+</head>
+<body class="addiba-alteva-layout turinex-page" data-brand="turinex">
+<header><div class="wrap nav">
+<a class="logo" href="#accueil">TURIN<span>EX</span></a>
+<button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav aria-label="Navigation TURINEX"><a href="/pages/turinex/index.html">Accueil</a><a href="/pages/turinex/apropos.html">À propos</a><a href="/pages/turinex/activites.html">Activités</a><a href="/pages/turinex/engagement.html">Engagement</a><a href="/pages/turinex/solutions.html">Solutions</a><a href="/pages/turinex/parcours.html">Parcours</a><a href="/pages/turinex/espace-client.html">Espace client</a><a class="nav-back" href="/index.html">← Groupe ADDIBA</a></nav>
+</div></header>
+<main>
+
+
+
+
+
+
+<section id="parcours"><div class="wrap"><div class="section-head"><span class="eyebrow">Parcours de service</span><h2>De la demande à la réalisation</h2><p>Une organisation lisible pour les clients et les partenaires.</p></div><div class="grid">
+<article class="card"><div class="icon">A</div><h3>1. Exprimer un besoin</h3><p>Préciser le service, le lieu, la date et les informations nécessaires.</p></article>
+<article class="card"><div class="icon">B</div><h3>2. Étudier la demande</h3><p>Vérifier la zone couverte, la disponibilité et la capacité d'un opérateur.</p></article>
+<article class="card"><div class="icon">C</div><h3>3. Confirmer et suivre</h3><p>Après validation opérationnelle, confirmer les conditions et communiquer les étapes.</p></article>
+</div><div class="notice"><strong>État actuel :</strong> TURINEX accepte les demandes d'étude et de devis. Une demande envoyée n'est pas une réservation confirmée ; aucun paiement n'est prélevé.</div></div></section>
+<section id="demande-service" class="service-request"><div class="wrap">
+<div class="section-head"><span class="eyebrow">Demande de service</span><h2>Décrivez votre besoin de mobilité ou de logistique</h2><p>Notre équipe pourra examiner votre demande et vous contacter pour préciser la faisabilité, les disponibilités et le tarif.</p></div>
+<form id="turinex-request-form" class="service-form">
+<div class="service-fields">
+<label>Type de service *<select name="service_type" required><option value="">Choisir</option><option value="transport_personnes">Transport de personnes</option><option value="location_vehicule">Location de véhicule</option><option value="livraison_colis">Livraison / colis</option><option value="transport_marchandises">Transport de marchandises</option><option value="logistique">Logistique / entreposage</option><option value="mobilite_intelligente">Mobilité intelligente / solution numérique</option><option value="partenariat">Partenariat transporteur</option></select></label>
+<label>Type de demande<select name="request_type"><option value="devis">Demande de devis</option><option value="information">Demande d'information</option><option value="partenariat">Partenariat</option></select></label>
+<label>Nom complet *<input name="full_name" maxlength="120" autocomplete="name" required></label>
+<label>E-mail *<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+<label>Téléphone<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+<label>Organisation / entreprise<input name="organization" maxlength="160" autocomplete="organization"></label>
+<label>Urgence<select name="urgency"><option value="faible">Faible</option><option value="normale" selected>Normale</option><option value="haute">Élevée</option></select></label>
+<label>Pays *<input name="country" maxlength="100" value="Burkina Faso" required></label>
+<label>Ville<input name="city" maxlength="120"></label>
+<label>Date souhaitée<input name="requested_date" type="date" ></label>
+<label>Lieu de départ / enlèvement<input name="origin" maxlength="180"></label>
+<label>Destination / livraison<input name="destination" maxlength="180"></label>
+<label data-service-field="passengers">Nombre de passagers<input name="passengers" type="number" min="1" max="1000"></label>
+<label data-service-field="vehicle">Type de véhicule souhaité<input name="vehicle_type" maxlength="100" placeholder="Ex. berline, minibus, camion"></label>
+<label class="wide" data-service-field="parcel">Description du colis<input name="parcel_description" maxlength="500" placeholder="Nature, dimensions ou poids approximatif"></label>
+<label class="wide" data-service-field="cargo">Description des marchandises<input name="cargo_description" maxlength="1000" placeholder="Nature, volume, poids et contraintes"></label>
+<label class="wide">Décrivez votre besoin *<textarea name="description" rows="4" minlength="10" maxlength="5000" required></textarea></label>
+</div>
+<p class="form-privacy">N'indiquez aucun mot de passe ni donnée bancaire. L'envoi de ce formulaire ne confirme pas une réservation et ne déclenche aucun paiement.</p>
+<div id="turinex-request-feedback" role="status" aria-live="polite" class="form-feedback"></div>
+<button type="submit" class="btn service-submit">Envoyer ma demande →</button>
+</form></div></section>
+
+<section class="contact"><div class="wrap"><div class="section-head"><span class="eyebrow">Entrons en contact</span><h2>Parlons mobilité et partenariats</h2></div><p>Pour toute demande d'information, proposition de transporteur, partenariat logistique ou collaboration technologique concernant TURINEX, prenez contact avec le groupe ADDIBA.</p><a class="btn" href="/pages/turinex/parcours.html#demande-service">Faire une demande TURINEX →</a><a class="btn alt" href="mailto:kisbedoannagraciaAddiba@gmail.com?subject=TURINEX%20-%20Prise%20de%20contact">Contacter ADDIBA</a></div></section>
+</main>
+<footer><p>© 2026 <strong>TURINEX</strong>. Une marque du groupe ADDIBA.</p><p>Un groupe. Plusieurs marques. Une vision commune.</p></footer>
+
+<script type="module" src="/src/domains/turinex/requests.js?v=20261201-service-validation-1"></script><script src="/src/shared/pwa/addiba-pwa.js" defer></script>
+  <script src="/src/shared/pwa/addiba-navigation.js?v=20261130-menu-4" defer></script>
+</body></html>
