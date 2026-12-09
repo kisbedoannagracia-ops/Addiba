@@ -186,7 +186,7 @@
 
       toggle.addEventListener("click", event => {
         event.preventDefault();
-        event.stopImmediatePropagation();
+        event.stopPropagation();
         const opening = toggle.getAttribute("aria-expanded") !== "true";
         if (opening) {
           const menuTop = brand === null ? Math.ceil(header.getBoundingClientRect().bottom) : 0;
@@ -215,7 +215,7 @@
         } else {
           close();
         }
-      }, true);
+      }, false);
 
       nav.addEventListener("click", event => {
         if (event.target.closest("a")) close();
