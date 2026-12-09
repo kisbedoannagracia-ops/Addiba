@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c"><meta name="description" content="Espace vendeur ZAAMARKET : demande de partenariat, gestion du catalogue et suivi des produits.">
+<title>Espace vendeur ZAAMARKET | ADDIBA</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/addiba-192.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/domains/zaamarket/styles/espace-vendeur.css">
+<link rel="stylesheet" href="/src/shared/styles/brand-polish.css">
+    <link rel="stylesheet" href="/src/domains/zaamarket/styles/platform.css?v=20261201-menu-8">
+</head>
+<body class="zaamarket-page" data-brand="zaamarket" data-private="true" data-zaamarket-internal="true">
+<header><a href="/pages/zaamarket/index.html">ZAAMARKET / Espace vendeur</a><nav class="row"><a href="/pages/zaamarket/vendeurs.html">Devenir vendeur</a><a href="/index.html">ADDIBA</a></nav></header>
+<main>
+<section class="panel"><h1>Espace vendeur ZAAMARKET</h1><p class="muted">Gérez votre demande de partenariat et préparez votre catalogue. Les produits soumis restent en attente de validation. La marque est encore en phase de préparation : aucune vente ni aucun paiement n'est ouvert.</p><div id="notice" class="notice" role="status" aria-live="polite"></div><div id="session"><p>Vérification de votre session…</p></div></section>
+<section id="partnership" class="panel hidden"><h2>Entreprise et partenariat</h2><p class="hint">Seuls le propriétaire ou un gestionnaire autorisé de l'entreprise peuvent demander un partenariat. ADDIBA doit approuver la demande avant l'ajout de produits.</p><div class="field"><label for="company">Entreprise</label><select id="company"></select></div><div id="partnershipState" class="small"></div><div class="row"><button id="requestPartnership" type="button">Demander le partenariat ZAAMARKET</button><button id="refresh" type="button" class="secondary">Actualiser</button></div></section>
+<section id="catalogue" class="panel hidden"><h2>Ajouter un produit</h2><form id="productForm"><div class="grid">
+<div class="field"><label for="productName">Nom du produit *</label><input id="productName" maxlength="140" required></div>
+<div class="field"><label for="category">Catégorie *</label><select id="category" required><option value="">Chargement…</option></select></div>
+<div class="field"><label for="price">Prix en FCFA (XOF) *</label><input id="price" type="number" min="1" max="1000000000" step="1" required></div>
+<div class="field"><label for="stock">Stock disponible *</label><input id="stock" type="number" min="0" max="1000000" step="1" value="0" required></div>
+<div class="field"><label for="condition">État</label><select id="condition"><option value="neuf">Neuf</option><option value="occasion">Occasion</option></select></div>
+<div class="field"><label for="photo">Photo principale (JPG, PNG, WebP — 5 Mo max.)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></div>
+</div><div class="field"><label for="description">Description</label><textarea id="description" maxlength="4000"></textarea></div><p class="small">Chaque produit est envoyé à ADDIBA pour validation. Une photo éventuelle est conservée dans le stockage privé ZAAMARKET.</p><button id="saveProduct" type="submit">Soumettre le produit</button></form></section>
+<section id="products" class="panel hidden"><h2>Mes produits</h2><div id="productList" class="muted">Chargement…</div></section>
+</main>
+<script type="module" src="/src/domains/zaamarket/scripts/espace-vendeur.js"></script>
+<script src="/src/shared/pwa/addiba-pwa.js?v=20261201-menu-fix-2" defer></script>
+
+  
+  <script src="/src/domains/zaamarket/navigation.js?v=20261201-menu-top-row-2" defer></script>
+
+<script src="/src/domains/zaamarket/install.js?v=20261201-install-size-direct-2" defer></script>
+</body></html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101f3c">
+<title>Messages reçus | ADDIBA</title>
+
+<link rel="stylesheet" href="/src/domains/app/styles/messages.css">
+
+<link rel="stylesheet" href="/src/shared/styles/layout.css">
+  <link rel="stylesheet" href="/src/shared/styles/unified-identity.css?v=20261201-identity-1">
+</head>
+
+<body class="addiba-alteva-layout" data-brand="group" data-private="true">
+
+<header>
+  <a href="/pages/app/dashboard.html" class="logo">ADDI<span>BA</span></a>
+  <a href="/pages/app/dashboard.html">← Retour à l'administration</a>
+</header>
+
+<main>
+
+  <div class="top">
+    <div>
+      <h1>Messages reçus</h1>
+      <p class="subtitle">
+        Boîte de réception privée du groupe ADDIBA.
+      </p>
+    </div>
+
+    <div class="actions">
+      <button class="secondary" id="refresh" type="button">
+        Actualiser
+      </button>
+
+      <a class="linkbtn primary" href="/pages/group/contact.html">
+        Voir la page Contact
+      </a>
+    </div>
+  </div>
+
+  <div id="info" class="info" role="alert"></div>
+
+  <div class="stats">
+    <div class="stat">
+      <span>Total des messages</span>
+      <strong id="total">—</strong>
+    </div>
+
+    <div class="stat">
+      <span>Messages nouveaux</span>
+      <strong id="newCount">—</strong>
+    </div>
+  </div>
+
+  <div id="list" class="list">
+    <div class="empty">
+      Vérification de votre accès...
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 ADDIBA — Messagerie privée du fondateur
+</footer>
+
+<script type="module" src="/src/domains/app/scripts/messages.js"></script>
+
+</body>
+</html>
+  

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c">
+<meta name="description" content="Panier ZAAMARKET et commande avec paiement à la livraison.">
+<title>ZAAMARKET | Mon panier</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/src/domains/zaamarket/styles/panier.css">
+      <link rel="stylesheet" href="/src/domains/zaamarket/styles/platform.css?v=20261201-menu-9">
+
+
+</head>
+<body class="zaamarket-page" data-brand="zaamarket">
+<header class="site-header zaamarket-site-header" aria-label="En-tête ZAAMARKET"></header>
+<main class="wrap">
+<h1>Mon panier</h1><p class="lead">Vérifie tes articles et renseigne l'adresse de livraison. Le paiement à la livraison est proposé pendant le pré-lancement contrôlé. Aucun paiement en ligne n'est activé.</p>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<div class="layout">
+<section class="panel"><h2>Articles sélectionnés</h2><div id="cart-items"><p class="empty">Chargement du panier…</p></div><div class="total"><span>Total des articles</span><span id="cart-total">—</span></div><p class="small">Les frais de livraison ne sont pas encore calculés par zone. Le total final peut être confirmé par ZAAMARKET avant expédition.</p><div id="confirmation"></div></section>
+<aside>
+<section class="panel" id="account-panel"><h2>Compte client</h2><p id="auth-status" class="small">Connexion nécessaire pour commander.</p><div class="auth-grid">
+<form id="login-form"><h3>Connexion</h3><div class="field"><label for="login-email">E-mail</label><input id="login-email" type="email" autocomplete="email" required></div><div class="field"><label for="login-password">Mot de passe</label><input id="login-password" type="password" autocomplete="current-password" required></div><button id="login-button" class="primary" type="submit">Se connecter</button></form>
+<form id="register-form"><h3>Créer un compte</h3><div class="field"><label for="register-name">Nom complet</label><input id="register-name" maxlength="120" required></div><div class="field"><label for="register-email">E-mail</label><input id="register-email" type="email" autocomplete="email" required></div><div class="field"><label for="register-password">Mot de passe (8 caractères min.)</label><input id="register-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></div><div class="field"><label for="register-confirm">Confirmer le mot de passe</label><input id="register-confirm" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></div><button id="register-button" class="primary" type="submit">Créer mon compte</button></form>
+</div></section>
+<section class="panel hidden" id="checkout-panel"><h2>Adresse de livraison</h2><p id="checkout-auth-status" class="small"></p><button type="button" id="logout-button" class="primary" style="background:#edf2f7;margin-bottom:14px">Se déconnecter</button>
+<form id="checkout-form">
+<div class="field"><label for="ship-name">Nom du destinataire *</label><input id="ship-name" maxlength="120" required autocomplete="name"></div>
+<div class="field"><label for="ship-phone">Téléphone du destinataire *</label><input id="ship-phone" type="tel" maxlength="30" required autocomplete="tel"></div>
+<div class="field"><label for="ship-country">Pays *</label><input id="ship-country" value="Burkina Faso" maxlength="100" required autocomplete="country-name"></div>
+<div class="field"><label for="ship-city">Ville *</label><input id="ship-city" maxlength="100" required autocomplete="address-level2"></div>
+<div class="field"><label for="ship-area">Secteur / quartier *</label><input id="ship-area" maxlength="120" required></div>
+<div class="field"><label for="ship-details">Adresse détaillée *</label><textarea id="ship-details" maxlength="1000" required placeholder="Rue, repère, indications utiles…"></textarea></div>
+<div class="field"><label for="ship-note">Note au vendeur (facultatif)</label><textarea id="ship-note" maxlength="1000"></textarea></div>
+<p class="small"><strong>Mode de paiement :</strong> paiement à la livraison. Le paiement Mobile Money et la carte bancaire ne sont pas encore connectés.</p>
+<button id="checkout-button" class="primary" type="submit" disabled>Confirmer la commande (paiement à la livraison)</button>
+</form></section>
+</aside>
+</div>
+</main>
+<script type="module" src="/src/domains/zaamarket/storefront.js?v=20261130-client-signup-9"></script>
+<script src="/src/shared/pwa/addiba-pwa.js?v=20261201-install-compact-1" defer></script>
+
+  
+  <script src="/src/shared/pwa/addiba-navigation.js?v=20261201-nav-12" defer></script>
+
+<script src="/src/domains/zaamarket/install.js?v=20261201-install-compact-1" defer></script>
+</body></html>

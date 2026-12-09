@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f3c"><meta name="description" content="Espace client ALTEVA : créez votre compte et suivez vos demandes."><title>Espace client ALTEVA | ADDIBA</title>
+<link rel="stylesheet" href="/src/domains/alteva/styles/espace-client.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/addiba-192.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/shared/styles/mobile.css?v=20261201-install-size-4">
+  <link rel="stylesheet" href="/src/shared/styles/navigation.css?v=20261130-menu-4">
+<link rel="stylesheet" href="/src/shared/styles/brand-polish.css">
+
+<link rel="stylesheet" href="/src/shared/styles/layout.css">
+  <link rel="stylesheet" href="/src/shared/styles/unified-identity.css?v=20261201-identity-1">
+</head><body class="addiba-alteva-layout" data-brand="alteva" data-private="true">
+<header><a class="brand" href="/index.html">ADDIBA / ALTEVA</a><nav class="client-top-links" aria-label="Navigation client"><a href="/index.html">← Groupe ADDIBA</a><a href="/pages/alteva/index.html">← ALTEVA</a></nav></header>
+<main><div class="shell">
+<aside class="side"><div><span class="eyebrow">VOTRE ESPACE PERSONNEL</span><h1>Votre projet, en toute clarté.</h1><p>Créez votre compte client ALTEVA pour retrouver vos demandes et consulter leur avancement depuis un seul espace.</p><ul><li>Historique des demandes</li><li>Suivi des statuts</li><li>Références de dossier</li><li>Accès sécurisé</li></ul></div><small>Une marque du groupe ADDIBA · ALTEVA</small></aside>
+<section class="content">
+<div id="auth-panel">
+<div class="tabs"><button type="button" id="tab-login" class="active">Connexion</button><button type="button" id="tab-register">Créer un compte</button></div>
+<div id="login-panel"><h2>Bon retour.</h2><p class="intro">Connectez-vous pour consulter vos demandes ALTEVA.</p><form id="login-form"><label for="login-email">Adresse e-mail</label><input id="login-email" name="email" type="email" autocomplete="username" required><label for="login-password">Mot de passe</label><input id="login-password" name="password" type="password" autocomplete="current-password" required><div id="login-message" class="message" role="status" aria-live="polite"></div><button class="primary" type="submit">Se connecter</button></form></div>
+<div id="register-panel" class="hidden"><h2>Créer votre compte.</h2><p class="intro">L'inscription est gratuite. Vous pourrez ensuite rattacher vos nouvelles demandes à votre compte.</p><form id="register-form"><label for="register-name">Nom complet</label><input id="register-name" name="name" autocomplete="name" maxlength="120" required><label for="register-email">Adresse e-mail</label><input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" required><label for="register-password">Mot de passe (8 caractères minimum)</label><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required><label for="register-confirm">Confirmer le mot de passe</label><input id="register-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" required><div id="register-message" class="message" role="status" aria-live="polite"></div><button class="primary" type="submit">Créer mon compte</button></form><p class="help">Un e-mail de confirmation peut être nécessaire avant la première connexion. Vérifiez aussi vos courriers indésirables.</p></div>
+</div>
+<div id="dashboard" class="dashboard"><div class="welcome"><div><span class="eyebrow">ESPACE CLIENT ALTEVA</span><h2 id="client-name">Bonjour.</h2><p class="intro">Retrouvez ici vos demandes envoyées à ALTEVA.</p></div><button class="logout" id="logout" type="button">Se déconnecter</button></div><div class="summary">Pour rattacher une demande à votre compte, connectez-vous avant de remplir le formulaire sur la page ALTEVA.</div><section class="profile-card" aria-labelledby="profile-title">
+  <div class="profile-head"><div><span class="eyebrow">VOTRE IDENTITÉ CLIENT</span><h3 id="profile-title">Mon profil international</h3><p>Complétez vos coordonnées pour faciliter les échanges avec ALTEVA, où que vous soyez.</p></div><span id="profile-status" class="profile-status prospect">Prospect</span></div>
+  <div id="profile-message" class="message" role="status" aria-live="polite"></div>
+  <form id="profile-form">
+    <div class="profile-grid">
+      <div><label for="profile-name">Nom complet / personne de contact</label><input id="profile-name" name="nom_complet" maxlength="120" autocomplete="name" required></div>
+      <div><label for="profile-phone">Téléphone international</label><input id="profile-phone" name="telephone" type="tel" maxlength="40" autocomplete="tel" placeholder="+226 …"></div>
+      <div><label for="profile-type">Type de profil</label><select id="profile-type" name="type_client"><option value="particulier">Particulier</option><option value="entreprise">Entreprise / organisation</option></select></div>
+      <div><label for="profile-org">Entreprise / organisation</label><input id="profile-org" name="organisation" maxlength="180" autocomplete="organization"></div>
+      <div><label for="profile-country">Pays / territoire</label><input id="profile-country" name="pays" maxlength="100" autocomplete="country-name" placeholder="Burkina Faso" required></div>
+      <div><label for="profile-language">Langue préférée</label><select id="profile-language" name="langue_preferee"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="zh">中文</option><option value="ja">日本語</option></select></div>
+      <div><label for="profile-timezone">Fuseau horaire (IANA)</label><input id="profile-timezone" name="fuseau_horaire" maxlength="80" placeholder="Africa/Ouagadougou" autocomplete="off"></div>
+      <div><label for="profile-site">Site web professionnel</label><input id="profile-site" name="site_web" type="url" maxlength="500" placeholder="https://exemple.com" autocomplete="url"></div>
+      <div><label for="profile-address">Adresse</label><input id="profile-address" name="adresse" maxlength="250" autocomplete="street-address"></div>
+      <div><label for="profile-city">Ville</label><input id="profile-city" name="ville" maxlength="120" autocomplete="address-level2"></div>
+      <div><label for="profile-region">Région / État / Province</label><input id="profile-region" name="region" maxlength="120" autocomplete="address-level1"></div>
+      <div><label for="profile-postal">Code postal</label><input id="profile-postal" name="code_postal" maxlength="24" autocomplete="postal-code"></div>
+    </div>
+    <p class="profile-privacy">Votre profil est privé. Seul votre compte et l'administration autorisée peuvent consulter ces informations.</p>
+    <button class="primary profile-save" type="submit">Enregistrer mon profil</button>
+  </form>
+</section>
+<h3 style="color:#101f3c">Mes demandes</h3><div id="client-message" class="message" role="status" aria-live="polite"></div><div id="client-requests" class="requests"><p class="intro">Chargement…</p></div><a class="primary" style="display:block;text-align:center;text-decoration:none" href="/pages/alteva/index.html#demande">Présenter un nouveau besoin</a></div>
+</section></div></main><footer>ADDIBA — Un groupe. Plusieurs marques. Une vision commune.</footer>
+<script type="module" src="/src/domains/alteva/client-account.js?v=20261130-alteva-pagination-11"></script><script src="/src/shared/pwa/addiba-pwa.js" defer></script>
+  <script src="/src/shared/pwa/addiba-navigation.js?v=20261130-menu-4" defer></script>
+</body></html>
+<link rel="stylesheet" href="/src/domains/alteva/styles/espace-client-2.css">

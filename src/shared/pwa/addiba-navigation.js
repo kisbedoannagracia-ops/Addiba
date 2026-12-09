@@ -1,0 +1,239 @@
+(() => {
+  "use strict";
+
+  // Navigation par domaine. Les pages déclarent leur domaine via data-brand.
+  const GLOBAL = [
+    ["Accueil", "/index.html#accueil"], ["À propos", "/pages/group/a-propos.html"],
+    ["Nos marques", "/index.html#marques"], ["Tous les domaines", "/pages/group/domaines.html"],
+    ["Notre mission", "/pages/group/mission.html"], ["Projets", "/pages/group/projets.html"],
+    ["Espace fondateur", "/index.html#fondateur"], ["Espace entreprise", "/pages/auth/connexion.html"],
+    ["Contact", "/pages/group/contact.html"], ["Inscrire mon entreprise", "/pages/auth/inscription.html"]
+  ];
+
+  const BRAND = {
+    ZAAMARKET: [
+      ["Accueil", "/pages/zaamarket/index.html"], ["À propos", "/pages/zaamarket/apropos.html"],
+      ["Notre approche", "/pages/zaamarket/approche.html"], ["Catégories", "/pages/zaamarket/categories.html"],
+      ["Services", "/pages/zaamarket/services.html"], ["Vendeurs", "/pages/zaamarket/vendeurs.html"],
+      ["Mon panier", "/pages/zaamarket/panier.html"], ["Groupe ADDIBA", "/index.html"]
+    ],
+    ALTEVA: [
+      ["Accueil", "/pages/alteva/index.html"], ["À propos", "/pages/alteva/apropos.html"],
+      ["Domaines", "/pages/alteva/domaines.html"], ["Vision & engagement", "/pages/alteva/vision.html"],
+      ["Faire une demande", "/pages/alteva/demande.html"], ["Studio ALTEVA", "/pages/alteva/outils.html"],
+      ["Studio Web", "/pages/alteva/studio-web.html"], ["Atelier mobile", "/pages/alteva/atelier-mobile.html"],
+      ["Laboratoire IA", "/pages/alteva/laboratoire-ia.html"], ["Cybersécurité", "/pages/alteva/audit-cybersecurite.html"],
+      ["Atelier processus", "/pages/alteva/atelier-processus.html"], ["Carnet de recherche", "/pages/alteva/carnet-recherche.html"],
+      ["Espace client", "/pages/alteva/espace-client.html"], ["Groupe ADDIBA", "/index.html"]
+    ],
+    TURINEX: [
+      ["Accueil", "/pages/turinex/index.html"], ["À propos", "/pages/turinex/apropos.html"],
+      ["Activités", "/pages/turinex/activites.html"], ["Engagements", "/pages/turinex/engagement.html"],
+      ["Solutions", "/pages/turinex/solutions.html"], ["Parcours & demandes", "/pages/turinex/parcours.html"],
+      ["Opérations", "/pages/turinex/operations.html"], ["Espace client", "/pages/turinex/espace-client.html"],
+      ["Groupe ADDIBA", "/index.html"]
+    ]
+  };
+
+  const STYLES = {
+    "navigation.css": "/src/shared/styles/navigation.css",
+    "mobile.css": "/src/shared/styles/mobile.css",
+    "brand-polish.css": "/src/shared/styles/brand-polish.css"
+  };
+
+  const brandFromBody = () => {
+    const value = (document.body?.dataset.brand || "").toLowerCase();
+    return value === "zaamarket" ? "ZAAMARKET" : value === "alteva" ? "ALTEVA" : value === "turinex" ? "TURINEX" : null;
+  };
+
+  function loadStyle(path) {
+    const href = STYLES[path];
+    if (!href) return;
+    const existing = [...document.querySelectorAll('link[rel="stylesheet"]')]
+      .find(link => link.getAttribute("href")?.includes(href));
+    if (existing) {
+      if (path === "brand-polish.css" || path === "navigation.css") document.head.append(existing);
+      return;
+    }
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.append(link);
+  }
+
+  function init() {
+    // Les espaces privés gardent leurs menus et leurs contrôles propres.
+    if (document.body?.dataset.private === "true") return;
+
+    const brand = brandFromBody();
+    document.body.classList.toggle("addiba-brand-group", brand === null);
+    document.body.classList.toggle("addiba-brand-zaamarket", brand === "ZAAMARKET");
+    document.body.classList.toggle("zaamarket-page", brand === "ZAAMARKET");
+    document.body.classList.toggle("addiba-brand-alteva", brand === "ALTEVA");
+    document.body.classList.toggle("addiba-brand-turinex", brand === "TURINEX");
+
+    loadStyle("navigation.css");
+    loadStyle("mobile.css");
+    loadStyle("brand-polish.css");
+    loadStyle("navigation.css");
+
+    const header = document.querySelector("body > header, body > .site-header");
+    if (!header) return;
+
+    header.classList.add("addiba-global-header");
+    let container = header.querySelector(":scope > .wrap.nav, :scope > .nav, :scope > .container, :scope > .header-inner, :scope > .bar, :scope > .addiba-header-inner");
+    if (!container) {
+      container = document.createElement("div");
+      container.className = "addiba-header-inner";
+      while (header.firstChild) container.append(header.firstChild);
+      header.append(container);
+    } else {
+      container.classList.add("addiba-header-inner");
+    }
+
+    let logo = container.querySelector(":scope > .logo, :scope > .addiba-global-logo, :scope > a[aria-label*='accueil']");
+    if (!logo) {
+      logo = document.createElement("a");
+      logo.className = "logo";
+      logo.href = brand === "ZAAMARKET" ? "/pages/zaamarket/index.html"
+        : brand === "ALTEVA" ? "/pages/alteva/index.html"
+        : brand === "TURINEX" ? "/pages/turinex/index.html" : "/index.html";
+      logo.innerHTML = brand === "ZAAMARKET" ? 'ZAA<span>MARKET</span>'
+        : brand === "ALTEVA" ? 'ALT<span>EVA</span>'
+        : brand === "TURINEX" ? 'TURIN<span>EX</span>' : 'ADDI<span>BA</span>';
+      container.insertBefore(logo, container.firstChild);
+    }
+
+    if (brand === "ZAAMARKET") {
+      logo.href = "/pages/zaamarket/index.html";
+      logo.innerHTML = 'ZAA<span>MARKET</span>';
+      logo.setAttribute("aria-label", "ZAAMARKET, accueil");
+    }
+
+    let nav = container.querySelector(":scope > nav, nav.addiba-global-nav, .main-nav, #mainNav");
+    if (!nav) {
+      nav = document.createElement("nav");
+      container.append(nav);
+    }
+
+    const links = brand ? BRAND[brand] : GLOBAL;
+    if (brand !== null) {
+      nav.replaceChildren(...links.map(([label, href]) => {
+        const link = document.createElement("a");
+        link.href = href;
+        link.textContent = label;
+        return link;
+      }));
+    }
+    nav.querySelectorAll("a[href]").forEach(link => {
+      const target = new URL(link.getAttribute("href"), location.href);
+      const samePath = target.pathname.replace(/\/$/, "") === location.pathname.replace(/\/$/, "");
+      const samePage = samePath && (
+        !target.hash ||
+        (location.hash ? target.hash === location.hash : target.hash === "#accueil")
+      );
+      if (samePage) {
+        link.classList.add("is-current");
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.classList.remove("is-current");
+        link.removeAttribute("aria-current");
+      }
+    });
+    nav.classList.add("addiba-global-nav");
+    nav.setAttribute("aria-label", brand ? "Navigation " + brand : "Navigation ADDIBA");
+    nav.setAttribute("aria-hidden", String(window.innerWidth <= 1100));
+    if (!nav.id) nav.id = "addiba-global-menu";
+
+    let toggle = container.querySelector(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle")
+      || header.querySelector(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle");
+    if (!toggle) {
+      toggle = document.createElement("button");
+      container.insertBefore(toggle, nav);
+    } else if (toggle.parentElement !== container) {
+      container.insertBefore(toggle, nav);
+    }
+
+    header.querySelectorAll(".addiba-global-toggle, .menu-toggle, .market-menu-toggle, #menuToggle").forEach(candidate => {
+      if (candidate !== toggle) candidate.remove();
+    });
+
+    toggle.classList.add("addiba-global-toggle");
+    toggle.type = "button";
+    toggle.innerHTML = '<span></span><span></span><span></span>';
+    toggle.setAttribute("aria-controls", nav.id);
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Ouvrir le menu");
+
+    const close = (restoreFocus = false) => {
+      nav.classList.remove("is-open", "open");
+      header.classList.remove("menu-open");
+      document.body.classList.remove("addiba-menu-open");
+      nav.setAttribute("aria-hidden", String(window.innerWidth <= 1100));
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Ouvrir le menu");
+      if (window.innerWidth <= 1100) {
+        nav.style.setProperty("display", "none", "important");
+      } else {
+        nav.style.removeProperty("display");
+      }
+      if (restoreFocus) toggle.focus();
+    };
+
+    if (!toggle.dataset.addibaBound) {
+      toggle.dataset.addibaBound = "1";
+
+      toggle.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const opening = toggle.getAttribute("aria-expanded") !== "true";
+        if (opening) {
+          nav.classList.add("is-open", "open");
+          header.classList.add("menu-open");
+          document.body.classList.add("addiba-menu-open");
+          nav.style.setProperty("display", "flex", "important");
+          nav.style.setProperty("visibility", "visible", "important");
+          nav.style.setProperty("opacity", "1", "important");
+          nav.style.setProperty("pointer-events", "auto", "important");
+          if (brand === null) {
+            nav.style.setProperty("max-height", "calc(100dvh - 105px)", "important");
+            nav.style.setProperty("overflow-y", "auto", "important");
+            nav.style.setProperty("overscroll-behavior", "contain", "important");
+            nav.style.setProperty("-webkit-overflow-scrolling", "touch", "important");
+          }
+          toggle.setAttribute("aria-expanded", "true");
+          nav.setAttribute("aria-hidden", "false");
+          toggle.setAttribute("aria-label", "Fermer le menu");
+        } else {
+          close();
+        }
+      }, true);
+
+      nav.addEventListener("click", event => {
+        if (event.target.closest("a")) close();
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") close(true);
+      });
+
+      document.addEventListener("click", event => {
+        if (toggle.getAttribute("aria-expanded") === "true" &&
+            !toggle.contains(event.target) && !nav.contains(event.target)) close();
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.matchMedia("(min-width: 1101px)").matches) close();
+        else if (toggle.getAttribute("aria-expanded") === "true") {
+          nav.style.setProperty("display", "flex", "important");
+        }
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();

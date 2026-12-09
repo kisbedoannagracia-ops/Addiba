@@ -41,8 +41,9 @@ for (const file of htmlFiles) {
 }
 
 const required = [
-  "index.html", "connexion.html", "inscription.html", "espace-fondateur.html",
-  "nos-projets.html", "src/lib/supabase-client.js", "src/lib/supabase-config.js",
+  "index.html", "pages/auth/connexion.html", "pages/auth/inscription.html",
+  "pages/app/espace-fondateur.html", "pages/group/nos-projets.html",
+  "src/core/supabase-client.js", "src/core/supabase-config.js",
   "service-worker.js"
 ];
 for (const item of required) {
@@ -61,7 +62,7 @@ if (fs.existsSync(serviceWorkerPath)) {
     for (const entry of entries) {
       if (/^(?:https?:|data:)/i.test(entry) || entry.startsWith("//")) continue;
       // Les paramètres de version (?v=, ?rev=) ne font pas partie du chemin du fichier.
-      const localPath = (entry.startsWith("./") ? entry.slice(2) : entry).split(/[?#]/, 1)[0];
+      const localPath = (entry.startsWith("/") ? entry.slice(1) : entry.startsWith("./") ? entry.slice(2) : entry).split(/[?#]/, 1)[0];
       const resolved = path.resolve(root, localPath);
       if (!resolved.startsWith(root + path.sep) && resolved !== root) {
         failures.push("service-worker.js: precache path escapes repository -> " + entry);
