@@ -144,3 +144,42 @@ header nav a.nav-register:hover{background:#48dba5;color:#08213a}
 
 /* Réserve un espace sous le pied de page pour que le flottant Installer ADDIBA ne recouvre aucun lien, notamment Contact. */
 body.addiba-home-page footer { padding-bottom: 82px !important; }
+
+/* ADDIBA accueil — menu mobile : conserver le menu visible et permettre
+   un vrai défilement jusqu'au dernier lien, sans couper l'inscription. */
+@media (max-width: 1100px) {
+  body.addiba-home-page > header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 12000 !important;
+    align-items: center !important;
+    overflow: visible !important;
+  }
+  body.addiba-home-page > header nav#main-navigation {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-height: min(70dvh, 620px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain !important;
+    touch-action: pan-y !important;
+    scroll-behavior: smooth;
+    padding: 10px 0 14px !important;
+  }
+  body.addiba-home-page > header nav#main-navigation a {
+    flex: 0 0 auto !important;
+    min-height: 46px !important;
+    white-space: normal !important;
+  }
+  body.addiba-home-page > header nav#main-navigation a.nav-register {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 8px 0 4px !important;
+    min-height: 48px !important;
+    justify-content: center !important;
+    background: #20bd83 !important;
+    color: #08213a !important;
+  }
+}
