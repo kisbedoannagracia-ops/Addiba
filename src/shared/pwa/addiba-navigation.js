@@ -189,7 +189,6 @@
         event.stopPropagation();
         const opening = toggle.getAttribute("aria-expanded") !== "true";
         if (opening) {
-          const menuTop = brand === null ? Math.ceil(header.getBoundingClientRect().bottom) : 0;
           nav.classList.add("is-open", "open");
           header.classList.add("menu-open");
           document.body.classList.add("addiba-menu-open");
@@ -197,18 +196,8 @@
           nav.style.setProperty("visibility", "visible", "important");
           nav.style.setProperty("opacity", "1", "important");
           nav.style.setProperty("pointer-events", "auto", "important");
-          if (brand === null) {
-            nav.style.setProperty("position", "fixed", "important");
-            nav.style.setProperty("top", menuTop + "px", "important");
-            nav.style.setProperty("left", "0", "important");
-            nav.style.setProperty("right", "0", "important");
-            nav.style.setProperty("bottom", "0", "important");
-            nav.style.setProperty("width", "100vw", "important");
-            nav.style.setProperty("max-height", "calc(100dvh - " + menuTop + "px)", "important");
-            nav.style.setProperty("overflow-y", "auto", "important");
-            nav.style.setProperty("overscroll-behavior", "contain", "important");
-            nav.style.setProperty("-webkit-overflow-scrolling", "touch", "important");
-          }
+          // Le menu reste dans le flux du header : pas de panneau fixe plein écran
+          // susceptible de recouvrir et de bloquer toute la page sur mobile.
           toggle.setAttribute("aria-expanded", "true");
           nav.setAttribute("aria-hidden", "false");
           toggle.setAttribute("aria-label", "Fermer le menu");
