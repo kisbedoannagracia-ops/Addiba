@@ -172,6 +172,7 @@
       nav.setAttribute("aria-hidden", String(window.innerWidth <= 1100));
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Ouvrir le menu");
+      ["position","top","left","right","bottom","width","max-height","overflow-y","overscroll-behavior","-webkit-overflow-scrolling"].forEach(property => nav.style.removeProperty(property));
       if (window.innerWidth <= 1100) {
         nav.style.setProperty("display", "none", "important");
       } else {
@@ -188,6 +189,7 @@
         event.stopImmediatePropagation();
         const opening = toggle.getAttribute("aria-expanded") !== "true";
         if (opening) {
+          const menuTop = brand === null ? Math.ceil(header.getBoundingClientRect().bottom) : 0;
           nav.classList.add("is-open", "open");
           header.classList.add("menu-open");
           document.body.classList.add("addiba-menu-open");
@@ -196,7 +198,13 @@
           nav.style.setProperty("opacity", "1", "important");
           nav.style.setProperty("pointer-events", "auto", "important");
           if (brand === null) {
-            nav.style.setProperty("max-height", "calc(100dvh - 105px)", "important");
+            nav.style.setProperty("position", "fixed", "important");
+            nav.style.setProperty("top", menuTop + "px", "important");
+            nav.style.setProperty("left", "0", "important");
+            nav.style.setProperty("right", "0", "important");
+            nav.style.setProperty("bottom", "0", "important");
+            nav.style.setProperty("width", "100vw", "important");
+            nav.style.setProperty("max-height", "calc(100dvh - " + menuTop + "px)", "important");
             nav.style.setProperty("overflow-y", "auto", "important");
             nav.style.setProperty("overscroll-behavior", "contain", "important");
             nav.style.setProperty("-webkit-overflow-scrolling", "touch", "important");
