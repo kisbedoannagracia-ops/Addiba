@@ -504,3 +504,51 @@ body.turinex-page header.site-header nav[aria-label="Navigation TURINEX"] a {
     -webkit-tap-highlight-color:transparent!important;
   }
 }
+
+/* Accueil ADDIBA mobile : panneau de navigation indépendant de la hauteur du header.
+   Le menu reste dans une zone fixe défilante, sans être coupé par les conteneurs. */
+@media (max-width: 1100px) {
+  body.addiba-menu-open {
+    overflow: hidden !important;
+  }
+  body.addiba-home-page.addiba-menu-open > header.addiba-global-header {
+    z-index: 12000 !important;
+    overflow: visible !important;
+  }
+  body.addiba-home-page.addiba-menu-open > header.addiba-global-header #main-navigation {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 12001 !important;
+    box-sizing: border-box !important;
+    width: 100vw !important;
+    margin: 0 !important;
+    padding: 8px 0 calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    background: #101f3c !important;
+    border-top: 1px solid rgba(255,255,255,.16) !important;
+  }
+  body.addiba-home-page.addiba-menu-open > header.addiba-global-header #main-navigation > a {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    height: auto !important;
+  }
+  body.addiba-home-page.addiba-menu-open > header.addiba-global-header #main-navigation > a.nav-register {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 8px 13px 4px !important;
+    width: calc(100% - 26px) !important;
+    min-height: 50px !important;
+    justify-content: center !important;
+    background: #20bd83 !important;
+    color: #08213a !important;
+    -webkit-text-fill-color: #08213a !important;
+  }
+}
