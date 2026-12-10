@@ -1,6 +1,9 @@
 (() => {
   "use strict";
 
+  const SITE_BASE = new URL("../../../", document.currentScript?.src || location.href).pathname;
+  const sitePath = (path) => SITE_BASE + String(path).replace(/^\\/+/, "");
+
   // Navigation par domaine. Les pages déclarent leur domaine via data-brand.
   const GLOBAL = [
     ["Accueil", "/index.html#accueil"], ["À propos", "/pages/group/a-propos.html"],
@@ -95,9 +98,9 @@
     if (!logo) {
       logo = document.createElement("a");
       logo.className = "logo";
-      logo.href = brand === "ZAAMARKET" ? "/pages/zaamarket/index.html"
+      logo.href = sitePath(brand === "ZAAMARKET" ? "/pages/zaamarket/index.html"
         : brand === "ALTEVA" ? "/pages/alteva/index.html"
-        : brand === "TURINEX" ? "/pages/turinex/index.html" : "/index.html";
+        : brand === "TURINEX" ? "/pages/turinex/index.html" : "/index.html");
       logo.innerHTML = brand === "ZAAMARKET" ? 'ZAA<span>MARKET</span>'
         : brand === "ALTEVA" ? 'ALT<span>EVA</span>'
         : brand === "TURINEX" ? 'TURIN<span>EX</span>' : 'ADDI<span>BA</span>';
@@ -105,7 +108,7 @@
     }
 
     if (brand === "ZAAMARKET") {
-      logo.href = "/pages/zaamarket/index.html";
+      logo.href = sitePath("/pages/zaamarket/index.html");
       logo.innerHTML = 'ZAA<span>MARKET</span>';
       logo.setAttribute("aria-label", "ZAAMARKET, accueil");
     }
@@ -120,12 +123,14 @@
     if (brand !== null) {
       nav.replaceChildren(...links.map(([label, href]) => {
         const link = document.createElement("a");
-        link.href = href;
+        link.href = sitePath(href);
         link.textContent = label;
         return link;
       }));
     }
     nav.querySelectorAll("a[href]").forEach(link => {
+      const rawHref = link.getAttribute("href");
+      if (rawHref?.startsWith("/") && !rawHref.startsWith(SITE_BASE)) link.setAttribute("href", sitePath(rawHref));
       const target = new URL(link.getAttribute("href"), location.href);
       const samePath = target.pathname.replace(/\/$/, "") === location.pathname.replace(/\/$/, "");
       const samePage = samePath && (
