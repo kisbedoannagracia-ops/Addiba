@@ -60,7 +60,7 @@
     }
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = href;
+    link.href = sitePath(href);
     document.head.append(link);
   }
 
