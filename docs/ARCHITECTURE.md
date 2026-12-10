@@ -66,7 +66,6 @@ Visiteurs / entreprises / fondateur
 │       ├── turinex/            # espaces TURINEX
 │       ├── finance/            # application financière (modules, styles, données)
 │       └── ...                 # company, contact, founder, network, projects
-├── assets/                     # images et ressources statiques
 ├── icons/                      # icônes PWA
 ├── service-worker.js           # cache PWA du site principal
 ├── manifest.webmanifest        # manifeste PWA principal

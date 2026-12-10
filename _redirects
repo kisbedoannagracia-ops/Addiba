@@ -2,10 +2,10 @@
 /finance/ /pages/finance/ 301
 /finance /pages/finance/ 301
 /a-propos.html /pages/group/a-propos.html 301
-/àpropos.html /pages/group/apropos.html 301
+/àpropos.html /pages/group/a-propos.html 301
 /mission.html /pages/group/mission.html 301
 /projets.html /pages/group/projets.html 301
-/nos-projets.html /pages/group/nos-projets.html 301
+/nos-projets.html /pages/group/projets.html 301
 /domaines.html /pages/group/domaines.html 301
 /nos-marques.html /pages/group/nos-marques.html 301
 /contact.html /pages/group/contact.html 301
@@ -15,7 +15,7 @@
 /inscription.html /pages/auth/inscription.html 301
 /attente-validation.html /pages/auth/attente-validation.html 301
 /demande-attente.html /pages/auth/demande-attente.html 301
-/dashboard.html /pages/app/dashboard.html 301
+/dashboard.html /pages/app/espace-fondateur.html 301
 /espace-fondateur.html /pages/app/espace-fondateur.html 301
 /espace-entreprise.html /pages/app/espace-entreprise.html 301
 /espace-partenaires.html /pages/app/espace-partenaires.html 301

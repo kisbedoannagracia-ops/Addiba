@@ -10,7 +10,7 @@
 ## Current baseline (2026-11-29)
 - Static HTML/CSS/JavaScript application; no root package manifest was present in the inspected tree.
 - Existing feature modules: auth, company, founder, projects, ALTEVA, TURINEX, ZAAMARKET and contact.
-- Two overlapping founder interfaces exist: `dashboard.html` and `espace-fondateur.html`. Consolidate only after mapping features and links.
+- L'ancienne console fondateur `dashboard.html` a été supprimée au profit de `espace-fondateur.html`, qui couvre les mêmes sections.
 - Supabase is already integrated. Preserve its project and records.
 - Service worker caches local assets; cache versioning and offline behavior need explicit regression tests.
 - Existing brand and service pages must be mapped to real capabilities before any are labelled production-ready.

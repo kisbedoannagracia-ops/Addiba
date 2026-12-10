@@ -21,7 +21,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Vérifier les références HTML locales
+      - name: Vérifier les références HTML, les feuilles de style et le précache
         run: node scripts/audit-static.mjs
       - name: Vérifier que le script SQL d'audit reste strictement en lecture seule
         run: node scripts/audit-supabase-sql.mjs
