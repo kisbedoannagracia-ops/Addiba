@@ -21,7 +21,7 @@ Le workflow **ADDIBA Android APK** construit un APK de débogage :
 5. Ouvrir cette exécution et télécharger l'artefact **ADDIBA-Android-debug**.
 6. Extraire le ZIP puis installer `app-debug.apk` sur un téléphone Android. Android peut demander d'autoriser temporairement l'installation depuis cette source.
 
-Lien direct : https://github.com/kisbedoanna932-stack/ADDIBA/actions/workflows/android-apk.yml
+Lien direct : https://github.com/kisbedoannagracia-ops/Addiba/actions/workflows/android-apk.yml
 
 **Important :** cet APK de débogage sert aux essais. Il n'est pas destiné à Google Play. Pour la publication, il faudra générer un Android App Bundle (`.aab`) de production, le signer avec une clé de publication conservée en sécurité, puis tester la version signée.
 
