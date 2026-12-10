@@ -1,4 +1,4 @@
-import { supabase } from "/src/core/supabase-client.js";
+import { supabase } from "/Addiba/src/core/supabase-client.js";
 
   const form = document.getElementById("brand-form");
   const message = document.getElementById("message");
@@ -27,7 +27,7 @@ import { supabase } from "/src/core/supabase-client.js";
     const { data, error } = await supabase.auth.getUser();
 
     if (error || !data.user) {
-      window.location.href = "/pages/auth/connexion.html";
+      window.location.href = "/Addiba/pages/auth/connexion.html";
       return false;
     }
 
@@ -39,7 +39,7 @@ import { supabase } from "/src/core/supabase-client.js";
 
     if (profileError || profile?.role !== "fondateur") {
       await supabase.auth.signOut();
-      window.location.href = "/pages/auth/connexion.html";
+      window.location.href = "/Addiba/pages/auth/connexion.html";
       return false;
     }
 
