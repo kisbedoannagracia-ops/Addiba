@@ -26,7 +26,7 @@
 
   if (!isNativeApp && "serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/service-worker.js", { scope: "/", updateViaCache: "none" })
+      navigator.serviceWorker.register(new URL("../../../service-worker.js", document.currentScript?.src || location.href), { scope: new URL("../../../", document.currentScript?.src || location.href).pathname, updateViaCache: "none" })
         .then((registration) => {
           registration.update().catch(() => {});
           registration.addEventListener("updatefound", () => {
@@ -43,7 +43,8 @@
   }
 
   let installPrompt = null;
-  const isAddibaHome = location.pathname === "/" || location.pathname === "/index.html";
+  const siteBasePath = new URL("../../../", document.currentScript?.src || location.href).pathname;
+  const isAddibaHome = location.pathname === siteBasePath || location.pathname === siteBasePath + "index.html";
   const createInstallButton = () => {
     // Installer ADDIBA est demandé uniquement sur la page d'accueil du groupe.
     if (!isAddibaHome) {
