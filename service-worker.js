@@ -1,4 +1,5 @@
-const CACHE_NAME = "addiba-shell-v80";
+const CACHE_NAME = "addiba-shell-v81";
+const BASE_PATH = new URL("./", self.registration.scope).pathname;
 const CORE_FILES = [
   "/",
   "/index.html",
@@ -221,7 +222,7 @@ const CORE_FILES = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_FILES))
+      .then((cache) => cache.addAll(CORE_FILES.map((file) => BASE_PATH + (file.startsWith("/") ? file.slice(1) : file))))
       .then(() => self.skipWaiting())
   );
 });
@@ -253,7 +254,7 @@ self.addEventListener("fetch", (event) => {
         return response;
       }).catch(async () => {
         const cached = await caches.match(request);
-        return cached || await caches.match("/index.html") ||
+        return cached || await caches.match(BASE_PATH + "index.html") ||
           new Response("ADDIBA est temporairement hors connexion. Reconnectez-vous pour actualiser les informations.", {
             status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
           });

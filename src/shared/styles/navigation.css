@@ -67,7 +67,7 @@
   color: #20bd83;
 }
 @media (hover: hover) and (pointer: fine) {
-  .addiba-global-header nav.addiba-global-nav a:hover:not([href="/pages/auth/inscription.html"]) {
+  .addiba-global-header nav.addiba-global-nav a:hover:not([href$="/pages/auth/inscription.html"]) {
     color: #20bd83;
   }
 }
@@ -76,7 +76,7 @@
   outline: 3px solid #20bd83;
   outline-offset: 3px;
 }
-.addiba-global-header nav.addiba-global-nav a[href="/pages/auth/inscription.html"] {
+.addiba-global-header nav.addiba-global-nav a[href$="/pages/auth/inscription.html"] {
   padding: 9px 12px;
   background: #20bd83;
   color: #08213a;
@@ -170,7 +170,7 @@
     white-space: normal;
     font-size: 14px;
   }
-  .addiba-global-header nav.addiba-global-nav a[href="/pages/auth/inscription.html"] {
+  .addiba-global-header nav.addiba-global-nav a[href$="/pages/auth/inscription.html"] {
     justify-content: center;
     margin-top: 5px;
   }
@@ -297,18 +297,18 @@
 .addiba-brand-group .addiba-global-header nav.addiba-global-nav a.is-current,
 .addiba-brand-group .addiba-global-header nav.addiba-global-nav a[aria-current="page"] { color:#fff !important; background:transparent !important; }
 /* TURINEX : seul le lien Accueil reste vert, même lorsque l'utilisateur est sur une autre page. */
-.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[href="/pages/turinex/index.html"] { color:#20bd83 !important; }
-.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a.is-current:not([href="/pages/turinex/index.html"]),
-.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[aria-current="page"]:not([href="/pages/turinex/index.html"]) { color:#fff !important; }
+.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[href$="/pages/turinex/index.html"] { color:#20bd83 !important; }
+.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a.is-current:not([href$="/pages/turinex/index.html"]),
+.addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[aria-current="page"]:not([href$="/pages/turinex/index.html"]) { color:#fff !important; }
 .addiba-global-header nav.addiba-global-nav a { min-height:44px; padding:10px 9px; }
 .addiba-global-header .addiba-global-toggle { width:44px !important; min-width:44px !important; height:44px !important; min-height:44px !important; }
 @media(max-width:1100px){
  .addiba-global-header nav.addiba-global-nav a { min-height:48px !important; padding:11px 14px !important; font-size:16px !important; }
  .addiba-brand-group .addiba-global-header nav.addiba-global-nav a.is-current,
  .addiba-brand-group .addiba-global-header nav.addiba-global-nav a[aria-current="page"] { color:#fff !important; background:transparent !important; }
- .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[href="/pages/turinex/index.html"] { color:#20bd83 !important; }
- .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a.is-current:not([href="/pages/turinex/index.html"]),
- .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[aria-current="page"]:not([href="/pages/turinex/index.html"]) { color:#fff !important; }
+ .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[href$="/pages/turinex/index.html"] { color:#20bd83 !important; }
+ .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a.is-current:not([href$="/pages/turinex/index.html"]),
+ .addiba-brand-turinex .addiba-global-header nav.addiba-global-nav a[aria-current="page"]:not([href$="/pages/turinex/index.html"]) { color:#fff !important; }
 }
 
 
@@ -317,7 +317,7 @@
 .addiba-global-header nav.addiba-global-nav a[aria-current="page"]{
   color:#fff!important;background:transparent!important;
 }
-.addiba-global-header nav.addiba-global-nav a:hover:not([href="/pages/auth/inscription.html"]),
+.addiba-global-header nav.addiba-global-nav a:hover:not([href$="/pages/auth/inscription.html"]),
 .addiba-global-header nav.addiba-global-nav a:focus-visible{
   color:#20bd83!important;
 }
@@ -369,7 +369,7 @@
 .addiba-global-header nav.addiba-global-nav a[aria-current="page"]{
   color:#fff!important;-webkit-text-fill-color:#fff!important;background:rgba(255,255,255,.10)!important;
 }
-.addiba-global-header nav.addiba-global-nav a[href="/pages/auth/inscription.html"]{
+.addiba-global-header nav.addiba-global-nav a[href$="/pages/auth/inscription.html"]{
   background:#20bd83!important;color:#08213a!important;-webkit-text-fill-color:#08213a!important;
 }
 .addiba-global-header .addiba-global-toggle{display:none!important}
@@ -405,7 +405,7 @@
     justify-content:flex-start!important;padding:11px 14px!important;
     white-space:normal!important;font-size:16px!important;
   }
-  .addiba-global-header nav.addiba-global-nav a[href="/pages/auth/inscription.html"]{justify-content:center!important}
+  .addiba-global-header nav.addiba-global-nav a[href$="/pages/auth/inscription.html"]{justify-content:center!important}
 }
 @media(min-width:1101px){
   .addiba-global-header .addiba-global-toggle{display:none!important}
@@ -415,7 +415,7 @@
 
 /* Menu commun à toutes les pages publiques : seul le texte devient vert au survol.
    Aucun fond, contour ou encadrement ne doit apparaître autour des liens. */
-body header.addiba-global-header nav.addiba-global-nav a:hover:not([href="/pages/auth/inscription.html"]) {
+body header.addiba-global-header nav.addiba-global-nav a:hover:not([href$="/pages/auth/inscription.html"]) {
   color:#20bd83!important;
   -webkit-text-fill-color:#20bd83!important;
   background:transparent!important;
@@ -508,7 +508,7 @@ body.zaamarket-page > header.addiba-global-header .addiba-header-inner {
     border-radius:0!important;
     font-size:16px!important;
   }
-  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:hover:not([href="/pages/auth/inscription.html"]) {
+  body.zaamarket-page > header.addiba-global-header nav.addiba-global-nav a:hover:not([href$="/pages/auth/inscription.html"]) {
     color:#20bd83!important;
     -webkit-text-fill-color:#20bd83!important;
     background:transparent!important;
@@ -518,7 +518,7 @@ body.zaamarket-page > header.addiba-global-header .addiba-header-inner {
 /* Navigation mobile : menu compact, sans état gris ni fond au survol. */
 body header.addiba-global-header nav.addiba-global-nav a,body .zaamarket-site-header nav.main-nav a{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;background:transparent!important;transition:color .16s ease!important}
 body header.addiba-global-header nav.addiba-global-nav a.is-current,body header.addiba-global-header nav.addiba-global-nav a[aria-current="page"],body .zaamarket-site-header nav.main-nav a[aria-current="page"]{background:transparent!important;color:#edf3fb!important;-webkit-text-fill-color:#edf3fb!important}
-body header.addiba-global-header nav.addiba-global-nav a:hover:not([href="/pages/auth/inscription.html"]),body .zaamarket-site-header nav.main-nav a:hover,body .zaamarket-site-header nav.main-nav a:focus-visible{background:transparent!important;color:#20bd83!important;-webkit-text-fill-color:#20bd83!important;border:0!important;outline:none!important;box-shadow:none!important}
+body header.addiba-global-header nav.addiba-global-nav a:hover:not([href$="/pages/auth/inscription.html"]),body .zaamarket-site-header nav.main-nav a:hover,body .zaamarket-site-header nav.main-nav a:focus-visible{background:transparent!important;color:#20bd83!important;-webkit-text-fill-color:#20bd83!important;border:0!important;outline:none!important;box-shadow:none!important}
 @media(max-width:1100px){
  body header.addiba-global-header nav.addiba-global-nav{gap:2px!important;margin:6px 0 0!important;padding:6px 0!important;max-height:58vh!important;overflow-y:auto!important;overscroll-behavior:contain!important}
  body header.addiba-global-header nav.addiba-global-nav a{min-height:42px!important;height:auto!important;padding:8px 12px!important;line-height:1.25!important}
@@ -530,16 +530,16 @@ body header.addiba-global-header nav.addiba-global-nav a:hover:not([href="/pages
 
 /* Correction définitive du menu partagé : pas de fond sur l'élément actif,
    au focus ou pendant l'appui ; le survol ne colore que le texte en vert. */
-body .addiba-global-header nav.addiba-global-nav a:not([href="/pages/auth/inscription.html"]),
-body .addiba-global-header nav.addiba-global-nav a:not([href="/pages/auth/inscription.html"]):is(:hover,:focus,:focus-visible,:active),
-body .addiba-global-header nav.addiba-global-nav a:not([href="/pages/auth/inscription.html"]).is-current,
-body .addiba-global-header nav.addiba-global-nav a:not([href="/pages/auth/inscription.html"])[aria-current="page"]{
+body .addiba-global-header nav.addiba-global-nav a:not([href$="/pages/auth/inscription.html"]),
+body .addiba-global-header nav.addiba-global-nav a:not([href$="/pages/auth/inscription.html"]):is(:hover,:focus,:focus-visible,:active),
+body .addiba-global-header nav.addiba-global-nav a:not([href$="/pages/auth/inscription.html"]).is-current,
+body .addiba-global-header nav.addiba-global-nav a:not([href$="/pages/auth/inscription.html"])[aria-current="page"]{
   background:transparent!important;
   border:0!important;
   outline:none!important;
   box-shadow:none!important;
 }
-body .addiba-global-header nav.addiba-global-nav a:not([href="/pages/auth/inscription.html"]):hover{
+body .addiba-global-header nav.addiba-global-nav a:not([href$="/pages/auth/inscription.html"]):hover{
   color:#20bd83!important;
   -webkit-text-fill-color:#20bd83!important;
 }
@@ -556,7 +556,7 @@ body .addiba-global-header nav.addiba-global-nav a:not([href="/pages/auth/inscri
     max-height:58vh!important;
     overflow-y:auto!important;
   }
-  body .addiba-global-header nav.addiba-global-nav a:not([href="/pages/auth/inscription.html"]){
+  body .addiba-global-header nav.addiba-global-nav a:not([href$="/pages/auth/inscription.html"]){
     display:flex!important;
     align-items:center!important;
     justify-content:flex-start!important;
@@ -570,9 +570,9 @@ body .addiba-global-header nav.addiba-global-nav a:not([href="/pages/auth/inscri
     background:transparent!important;
     font-size:16px!important;
   }
-  body .addiba-global-header nav.addiba-global-nav a:not([href="/pages/auth/inscription.html"]):is(:hover,:focus,:focus-visible,:active),
-  body .addiba-global-header nav.addiba-global-nav a:not([href="/pages/auth/inscription.html"]).is-current,
-  body .addiba-global-header nav.addiba-global-nav a:not([href="/pages/auth/inscription.html"])[aria-current="page"]{
+  body .addiba-global-header nav.addiba-global-nav a:not([href$="/pages/auth/inscription.html"]):is(:hover,:focus,:focus-visible,:active),
+  body .addiba-global-header nav.addiba-global-nav a:not([href$="/pages/auth/inscription.html"]).is-current,
+  body .addiba-global-header nav.addiba-global-nav a:not([href$="/pages/auth/inscription.html"])[aria-current="page"]{
     background:transparent!important;
     border:0!important;
     outline:none!important;
@@ -582,7 +582,7 @@ body .addiba-global-header nav.addiba-global-nav a:not([href="/pages/auth/inscri
 
 
 /* SURVOL VERT CONFIRMÉ — tous les liens des menus ADDIBA, y compris au toucher. */
-body header.addiba-global-header nav.addiba-global-nav a:not([href="/pages/auth/inscription.html"]):is(:hover,:focus,:focus-visible,:active),
+body header.addiba-global-header nav.addiba-global-nav a:not([href$="/pages/auth/inscription.html"]):is(:hover,:focus,:focus-visible,:active),
 body .zaamarket-site-header nav.main-nav a:is(:hover,:focus,:focus-visible,:active),
 body.zaamarket-page header nav.main-nav a:is(:hover,:focus,:focus-visible,:active),
 body.zaamarket-page #mainNav a:is(:hover,:focus,:focus-visible,:active),
@@ -743,7 +743,7 @@ body.addiba-brand-turinex #mainNav a:hover{
     padding: 9px 12px !important;
     line-height: 1.25 !important;
   }
-  body.addiba-brand-group .addiba-global-header nav.addiba-global-nav a[href="/pages/auth/inscription.html"] {
+  body.addiba-brand-group .addiba-global-header nav.addiba-global-nav a[href$="/pages/auth/inscription.html"] {
     display: flex !important;
     min-height: 48px !important;
     margin-top: 4px !important;
@@ -761,7 +761,7 @@ body.addiba-menu-open .zaamarket-install-button {
 /* Accueil ADDIBA : conserver le bouton d'inscription vert dans le menu mobile. */
 @media (max-width: 1100px) {
   body.addiba-home-page > header.addiba-global-header #main-navigation a.nav-register,
-  body.addiba-home-page > header.addiba-global-header #main-navigation a[href="/pages/auth/inscription.html"].nav-register {
+  body.addiba-home-page > header.addiba-global-header #main-navigation a[href$="/pages/auth/inscription.html"].nav-register {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
