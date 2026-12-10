@@ -1,4 +1,4 @@
-import { supabase } from "/Addiba/src/core/supabase-client.js";
+import { supabase } from "/src/core/supabase-client.js";
 const state=document.querySelector("#projects-state");
 const grid=document.querySelector("#projects-grid");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

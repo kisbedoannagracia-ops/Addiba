@@ -1,4 +1,4 @@
-import { supabase } from "/Addiba/src/core/supabase-client.js";
+import { supabase } from "/src/core/supabase-client.js";
 
 const $ = (selector) => document.querySelector(selector);
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({

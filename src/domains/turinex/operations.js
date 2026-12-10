@@ -1,4 +1,4 @@
-import { supabase } from "/Addiba/src/core/supabase-client.js";
+import { supabase } from "/src/core/supabase-client.js";
 const $=s=>document.querySelector(s);let user=null,isFounder=false,availableVehicles=[];
 const requestedService=new URLSearchParams(location.search).get("service");
 if(requestedService && Object.prototype.hasOwnProperty.call({transport_personnes:1,location_vehicule:1,livraison_colis:1,transport_marchandises:1,logistique:1,mobilite_intelligente:1},requestedService)) $("#service").value=requestedService;

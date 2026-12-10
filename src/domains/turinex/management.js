@@ -1,4 +1,4 @@
-import { supabase } from "/Addiba/src/core/supabase-client.js";
+import { supabase } from "/src/core/supabase-client.js";
 const $=s=>document.querySelector(s);
 const root=$("#requests");
 const statuses=[["nouvelle","Nouvelle"],["en_examen","En examen"],["besoin_precision","Précisions requises"],["acceptee","Acceptée"],["en_cours","En cours"],["terminee","Terminée"],["refusee","Refusée"]];

@@ -1,4 +1,4 @@
-import { supabase } from "/Addiba/src/core/supabase-client.js";
+import { supabase } from "/src/core/supabase-client.js";
 
 const $ = (selector) => document.querySelector(selector);
 const notice = $("#company-notice");
@@ -56,7 +56,7 @@ function bindNavigation() {
   $("#company-logout")?.addEventListener("click", async () => {
     const { error } = await supabase.auth.signOut();
     if (error) return fail(error);
-    location.href = "/Addiba/pages/auth/connexion.html";
+    location.href = "/pages/auth/connexion.html";
   });
 }
 async function openView(name) {
@@ -78,12 +78,12 @@ async function loadView(name) {
 }
 async function loadContext() {
   const { data: { user }, error: authError } = await supabase.auth.getUser();
-  if (authError || !user) { location.replace("/Addiba/pages/auth/connexion.html"); return false; }
+  if (authError || !user) { location.replace("/pages/auth/connexion.html"); return false; }
   currentUser = user;
   const { data: profile, error: profileError } = await supabase.from("profils")
     .select("id,nom_complet,role").eq("id", user.id).maybeSingle();
   if (profileError) throw profileError;
-  if (profile?.role === "fondateur") { location.replace("/Addiba/pages/app/espace-fondateur.html"); return false; }
+  if (profile?.role === "fondateur") { location.replace("/pages/app/espace-fondateur.html"); return false; }
 
   const { data: memberRows, error: memberError } = await supabase.from("membres_entreprises")
     .select("id,entreprise_id,role,statut,created_at").eq("utilisateur_id", user.id).order("created_at", {ascending:true});
@@ -99,7 +99,7 @@ async function loadContext() {
     companies = (companyRows || []).filter(row => row.statut === "approuvee");
     if (!companies.length) {
       const pending = (companyRows || []).some(row => row.statut === "en_attente");
-      if (pending) location.replace("/Addiba/pages/auth/demande-attente.html");
+      if (pending) location.replace("/pages/auth/demande-attente.html");
       else say("Aucune entreprise approuvée n’est accessible avec ce compte. Contactez le fondateur ADDIBA.");
       return false;
     }
@@ -110,7 +110,7 @@ async function loadContext() {
       .select("id,nom,secteur,pays,email,telephone,statut,created_by")
       .eq("created_by", user.id).order("created_at", {ascending:false}).limit(1).maybeSingle();
     if (ownError) throw ownError;
-    if (ownCompany?.statut === "en_attente") { location.replace("/Addiba/pages/auth/demande-attente.html"); return false; }
+    if (ownCompany?.statut === "en_attente") { location.replace("/pages/auth/demande-attente.html"); return false; }
     if (ownCompany?.statut === "refusee" || ownCompany?.statut === "suspendue") {
       say("L’accès professionnel de cette entreprise est suspendu ou refusé. Contactez l’administration ADDIBA.");
       return false;
@@ -119,7 +119,7 @@ async function loadContext() {
     return false;
   }
 
-  if (currentCompany.statut === "en_attente") { location.replace("/Addiba/pages/auth/demande-attente.html"); return false; }
+  if (currentCompany.statut === "en_attente") { location.replace("/pages/auth/demande-attente.html"); return false; }
   if (currentCompany.statut !== "approuvee" || currentMembership?.statut !== "actif") {
     say("L’accès à cette entreprise n’est pas actif. Contactez l’administration ADDIBA.");
     return false;
