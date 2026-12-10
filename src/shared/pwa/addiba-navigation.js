@@ -2,7 +2,7 @@
   "use strict";
 
   const SITE_BASE = new URL("../../../", document.currentScript?.src || location.href).pathname;
-  const sitePath = (path) => SITE_BASE + String(path).replace(/^\\/+/, "");
+  const sitePath = (path) => SITE_BASE + String(path).split("/").filter(Boolean).join("/");
 
   // Navigation par domaine. Les pages déclarent leur domaine via data-brand.
   const GLOBAL = [
