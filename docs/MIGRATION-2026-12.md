@@ -45,7 +45,7 @@ Quelques exemples :
 | Ancienne URL | Nouvelle URL |
 | --- | --- |
 | `/connexion.html` | `/pages/auth/connexion.html` |
-| `/dashboard.html` | `/pages/app/dashboard.html` |
+| `/dashboard.html` | `/pages/app/espace-fondateur.html` |
 | `/zaamarket.html` | `/pages/zaamarket/index.html` |
 | `/alteva.html` | `/pages/alteva/index.html` |
 | `/turinex.html` | `/pages/turinex/index.html` |

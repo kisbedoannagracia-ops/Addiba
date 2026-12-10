@@ -15,7 +15,7 @@
 /inscription.html /pages/auth/inscription.html 301
 /attente-validation.html /pages/auth/attente-validation.html 301
 /demande-attente.html /pages/auth/demande-attente.html 301
-/dashboard.html /pages/app/dashboard.html 301
+/dashboard.html /pages/app/espace-fondateur.html 301
 /espace-fondateur.html /pages/app/espace-fondateur.html 301
 /espace-entreprise.html /pages/app/espace-entreprise.html 301
 /espace-partenaires.html /pages/app/espace-partenaires.html 301

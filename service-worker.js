@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v78";
+const CACHE_NAME = "addiba-shell-v79";
 const CORE_FILES = [
   "/",
   "/index.html",
@@ -23,9 +23,8 @@ const CORE_FILES = [
   "/pages/alteva/outils.html",
   "/pages/alteva/studio-web.html",
   "/pages/alteva/vision.html",
-  "/pages/app/dashboard.html",
-  "/pages/app/espace-entreprise.html",
   "/pages/app/espace-fondateur.html",
+  "/pages/app/espace-entreprise.html",
   "/pages/app/espace-partenaires.html",
   "/pages/app/marques.html",
   "/pages/app/messages.html",
@@ -122,11 +121,9 @@ const CORE_FILES = [
   "/src/domains/alteva/styles/index.css",
   "/src/domains/alteva/styles/outils.css",
   "/src/domains/alteva/workspace.js",
-  "/src/domains/app/scripts/dashboard.js",
   "/src/domains/app/scripts/espace-partenaires.js",
   "/src/domains/app/scripts/marques.js",
   "/src/domains/app/scripts/messages.js",
-  "/src/domains/app/styles/dashboard.css",
   "/src/domains/app/styles/espace-fondateur.css",
   "/src/domains/app/styles/espace-partenaires.css",
   "/src/domains/app/styles/marques.css",
