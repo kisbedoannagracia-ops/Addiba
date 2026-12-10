@@ -225,7 +225,7 @@
           nav.style.setProperty("pointer-events", "auto", "important");
           // Styles inline prioritaires : le menu reste réellement défilable
           // sur mobile même si une ancienne règle CSS de Jules est encore chargée.
-          if (window.innerWidth <= 1100) {
+          if (window.innerWidth <= 1100 && brand === null) {
             nav.style.setProperty("position", "relative", "important");
             nav.style.setProperty("max-height", "calc(100dvh - 120px)", "important");
             nav.style.setProperty("overflow-y", "auto", "important");
