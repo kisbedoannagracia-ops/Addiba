@@ -8,6 +8,7 @@
   const GLOBAL = [
     ["Accueil", "/index.html#accueil"], ["À propos", "/pages/group/a-propos.html"],
     ["Nos marques", "/index.html#marques"], ["Tous les domaines", "/pages/group/domaines.html"],
+    ["ADDIBA FINANCE", "/pages/finance/index.html"],
     ["Notre mission", "/pages/group/mission.html"], ["Projets", "/pages/group/projets.html"],
     ["Espace fondateur", "/index.html#fondateur"], ["Espace entreprise", "/pages/auth/connexion.html"],
     ["Contact", "/pages/group/contact.html"], ["Inscrire mon entreprise", "/pages/auth/inscription.html"]
@@ -120,14 +121,14 @@
     }
 
     const links = brand ? BRAND[brand] : GLOBAL;
-    if (brand !== null) {
-      nav.replaceChildren(...links.map(([label, href]) => {
-        const link = document.createElement("a");
-        link.href = sitePath(href);
-        link.textContent = label;
-        return link;
-      }));
-    }
+    // Les pages publiques du groupe partagent toutes le même menu complet.
+    // Les pages de marque conservent leur navigation propre à leur domaine.
+    nav.replaceChildren(...links.map(([label, href]) => {
+      const link = document.createElement("a");
+      link.href = sitePath(href);
+      link.textContent = label;
+      return link;
+    }));
     nav.querySelectorAll("a[href]").forEach(link => {
       const rawHref = link.getAttribute("href");
       if (rawHref?.startsWith("/") && !rawHref.startsWith(SITE_BASE)) link.setAttribute("href", sitePath(rawHref));
