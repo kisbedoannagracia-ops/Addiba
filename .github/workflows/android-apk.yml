@@ -124,7 +124,8 @@ jobs:
           PY
 
       - name: Générer les icônes natives ADDIBA
-        run: npx capacitor-assets generate --android --iconBackgroundColor '#101f3c' --iconBackgroundColorDark '#101f3c' --splashBackgroundColor '#101f3c' --splashBackgroundColorDark '#101f3c'
+        run: test -s assets/logo.svg || { echo 'Logo source ADDIBA manquant : arrêt de la compilation.'; exit 1; }
+          npx capacitor-assets generate --android --assetPath assets --iconBackgroundColor '#101f3c' --iconBackgroundColorDark '#101f3c' --splashBackgroundColor '#101f3c' --splashBackgroundColorDark '#101f3c'
 
       - name: Synchroniser Capacitor
         run: npx cap sync android
