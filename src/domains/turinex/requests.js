@@ -1,4 +1,4 @@
-import { supabase } from "/src/core/supabase-client.js";
+import { supabase } from "/Addiba/src/core/supabase-client.js";
 
 const form=document.querySelector("#turinex-request-form");
 const feedback=document.querySelector("#turinex-request-feedback");

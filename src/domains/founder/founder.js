@@ -1,5 +1,5 @@
-import { supabase } from "/src/core/supabase-client.js";
-import { bindPeopleForms, loadLeaders, loadEmployees } from "/src/domains/founder/people.js";
+import { supabase } from "/Addiba/src/core/supabase-client.js";
+import { bindPeopleForms, loadLeaders, loadEmployees } from "/Addiba/src/domains/founder/people.js";
 const $ = (s) => document.querySelector(s);
 const notice = $("#notice");
 const say = (msg, ok=false) => { notice.textContent=msg; notice.className="notice show"+(ok?" success":""); };
@@ -9,9 +9,9 @@ const date = (v) => v ? new Date(v+"T00:00:00").toLocaleDateString("fr-FR") : "�
 const money = (v) => Number(v||0).toLocaleString("fr-FR")+" FCFA";
 let founderId=null;
 async function init(){
- const {data:{user},error}=await supabase.auth.getUser(); if(error||!user){location.replace("/pages/auth/connexion.html");return;}
+ const {data:{user},error}=await supabase.auth.getUser(); if(error||!user){location.replace("/Addiba/pages/auth/connexion.html");return;}
  const {data:profile,error:pe}=await supabase.from("profils").select("id,nom_complet,role").eq("id",user.id).single();
- if(pe||profile?.role!=="fondateur"){await supabase.auth.signOut();location.replace("/pages/auth/connexion.html");return;}
+ if(pe||profile?.role!=="fondateur"){await supabase.auth.signOut();location.replace("/Addiba/pages/auth/connexion.html");return;}
  founderId=user.id; $("#founder-name").textContent=profile.nom_complet||"Fondateur ADDIBA";
  bindNav(); bindPeopleForms({ founderId, say, fail }); await loadOverview();
 }
@@ -24,7 +24,7 @@ function bindNav(){
  document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{openView(b.dataset.view);closeMobileMenu();}));
  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>openView(b.dataset.go)));
  document.querySelectorAll("[data-refresh]").forEach(b=>b.addEventListener("click",()=>loadView(b.dataset.refresh)));
- $("#logout-button").addEventListener("click",async()=>{await supabase.auth.signOut();location.href="/pages/auth/connexion.html";});
+ $("#logout-button").addEventListener("click",async()=>{await supabase.auth.signOut();location.href="/Addiba/pages/auth/connexion.html";});
 }
 async function openView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#view-title").textContent=({overview:"Vue générale",companies:"Gestion des entreprises",brands:"Gestion des marques",projects:"Gestion des projets",finance:"Suivi financier",documents:"Documents",messages:"Messages reçus",login:"Connexion",reports:"Rapports",security:"Sécurité",direction:"Direction du groupe",rh:"Ressources humaines"})[name]||name;await loadView(name);}
 async function loadView(name){try{if(name==="overview")await loadOverview();if(name==="companies")await loadCompanies();if(name==="brands")await loadBrands();if(name==="direction")await loadLeaders();if(name==="rh")await loadEmployees();if(name==="projects")await loadProjects();if(name==="finance")await loadFinance();if(name==="documents")await loadDocuments();if(name==="messages")await loadMessages();if(name==="login")await loadLogin();if(name==="reports")await loadReports();if(name==="security")await loadSecurity();}catch(e){fail(e);}}

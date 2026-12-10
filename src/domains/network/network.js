@@ -1,4 +1,4 @@
-import { supabase } from "/src/core/supabase-client.js";
+import { supabase } from "/Addiba/src/core/supabase-client.js";
 
 const $ = (selector) => document.querySelector(selector);
 const notice = $("#network-notice");
@@ -20,7 +20,7 @@ async function loadCompanyContext() {
   if(!user){
     say("Vous n’êtes pas connecté à ADDIBA. Connectez-vous pour accéder au Réseau professionnel.");
     const directory = $("#network-directory");
-    if (directory) directory.innerHTML = '<div class="empty">Connexion requise pour consulter l’annuaire. <a href="/pages/auth/connexion.html">Se connecter à ADDIBA</a>, puis revenir ici depuis votre espace entreprise.</div>';
+    if (directory) directory.innerHTML = '<div class="empty">Connexion requise pour consulter l’annuaire. <a href="/Addiba/pages/auth/connexion.html">Se connecter à ADDIBA</a>, puis revenir ici depuis votre espace entreprise.</div>';
     $("#network-count").textContent = "Connexion requise";
     return false;
   }

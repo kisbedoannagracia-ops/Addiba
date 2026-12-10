@@ -1,4 +1,4 @@
-import { supabase } from "/src/core/supabase-client.js?v=20261129fix5";
+import { supabase } from "/Addiba/src/core/supabase-client.js?v=20261129fix5";
 const $=s=>document.querySelector(s);
 const diag=(label,detail="")=>{try{window.__altevaDiagnostic?.(label,detail);}catch{}};
 diag("Module Studio Web chargé");
