@@ -836,3 +836,20 @@ body.addiba-menu-open .zaamarket-install-button {
     -webkit-text-fill-color: #08213a !important;
   }
 }
+
+
+/* Menu principal ADDIBA : fond vert translucide au survol, libellés blancs.
+   Les menus propres aux marques restent inchangés. */
+body.addiba-brand-group header.addiba-global-header nav.addiba-global-nav
+a:not([href$="/pages/auth/inscription.html"]):is(:hover,:focus,:focus-visible,:active) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: rgba(32,189,131,.28) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.addiba-brand-group header.addiba-global-header nav.addiba-global-nav
+a:not([href$="/pages/auth/inscription.html"]):focus-visible {
+  outline: 2px solid rgba(32,189,131,.9) !important;
+  outline-offset: 2px !important;
+}
