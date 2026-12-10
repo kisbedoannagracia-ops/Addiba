@@ -1,4 +1,4 @@
-import { supabase } from "/src/core/supabase-client.js";
+import { supabase } from "/Addiba/src/core/supabase-client.js";
 const $=s=>document.querySelector(s);
 const services=[
 ["developpement_web","Développement web","Sites, pages, fonctionnalités et projets SaaS."],
