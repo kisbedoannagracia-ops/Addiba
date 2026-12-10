@@ -33,16 +33,19 @@ public_definers AS (
   WHERE n.nspname = 'public'
     AND p.prosecdef
 ),
+-- Toutes les fonctions du schéma interne sont listées, y compris celles qui
+-- ne sont pas SECURITY DEFINER : un helper non SECURITY DEFINER serait une
+-- dérive de configuration que cet audit doit rendre visible et non masquer.
 internal_helpers AS (
   SELECT p.oid, n.nspname, p.proname,
          pg_get_function_identity_arguments(p.oid) AS arguments,
+         p.prosecdef AS is_security_definer,
          p.proacl AS execute_acl,
          p.proconfig AS function_config,
          pg_get_functiondef(p.oid) AS definition
   FROM pg_proc p
   JOIN pg_namespace n ON n.oid = p.pronamespace
   WHERE n.nspname = 'addiba_internal'
-    AND p.prosecdef
 )
 SELECT jsonb_pretty(jsonb_build_object(
   'generated_at_utc', now() AT TIME ZONE 'UTC',
@@ -78,9 +81,10 @@ SELECT jsonb_pretty(jsonb_build_object(
        'execute_acl', execute_acl, 'configuration', function_config,
        'definition', definition
      ) ORDER BY proname), '[]'::jsonb) FROM public_definers),
-  'internal_security_definer_helpers',
+  'internal_helpers',
     (SELECT coalesce(jsonb_agg(jsonb_build_object(
        'name', proname, 'arguments', arguments,
+       'is_security_definer', is_security_definer,
        'execute_acl', execute_acl, 'configuration', function_config,
        'definition', definition
      ) ORDER BY proname), '[]'::jsonb) FROM internal_helpers),
