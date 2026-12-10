@@ -222,7 +222,7 @@ const CORE_FILES = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_FILES.map((file) => BASE_PATH + file.replace(/^\\/+/, ""))))
+      .then((cache) => cache.addAll(CORE_FILES.map((file) => BASE_PATH + (file.startsWith("/") ? file.slice(1) : file))))
       .then(() => self.skipWaiting())
   );
 });
