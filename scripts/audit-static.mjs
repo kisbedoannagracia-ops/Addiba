@@ -42,7 +42,7 @@ for (const file of htmlFiles) {
 
 const required = [
   "index.html", "pages/auth/connexion.html", "pages/auth/inscription.html",
-  "pages/app/espace-fondateur.html", "pages/group/nos-projets.html",
+  "pages/app/espace-fondateur.html", "pages/group/projets.html",
   "src/core/supabase-client.js", "src/core/supabase-config.js",
   "service-worker.js"
 ];

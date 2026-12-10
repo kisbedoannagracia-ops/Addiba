@@ -59,7 +59,7 @@ La table complète se trouve dans `_redirects`. Les redirections sont de type 30
 - Les pages doivent conserver leur attribut `data-brand` pour que la navigation partagée fonctionne.
 - Le service worker principal est enregistré avec `scope: "/"` ; ne pas le déplacer hors de la racine.
 - Le service worker finance est enregistré uniquement depuis `pages/finance/index.html`.
-- Les pages `pages/group/apropos.html` et `pages/group/nos-projets.html` sont des stubs de redirection vers les pages canoniques.
+- Les anciennes pages `pages/group/apropos.html` et `pages/group/nos-projets.html` ont été supprimées : `_redirects` pointe désormais directement vers `a-propos.html` et `projets.html`.
 - Ne pas modifier les sélecteurs CSS de navigation sans vérifier les hrefs absolus générés par `src/shared/pwa/addiba-navigation.js`.
 
 ## Vérifications effectuées

@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v79";
+const CACHE_NAME = "addiba-shell-v80";
 const CORE_FILES = [
   "/",
   "/index.html",
@@ -56,13 +56,11 @@ const CORE_FILES = [
   "/pages/finance/wallet.html",
   "/pages/finance/zones.html",
   "/pages/group/a-propos.html",
-  "/pages/group/apropos.html",
   "/pages/group/contact.html",
   "/pages/group/domaines.html",
   "/pages/group/finance.html",
   "/pages/group/mission.html",
   "/pages/group/nos-marques.html",
-  "/pages/group/nos-projets.html",
   "/pages/group/projets.html",
   "/pages/group/reseau-addiba.html",
   "/pages/turinex/activites.html",
@@ -166,9 +164,7 @@ const CORE_FILES = [
   "/src/domains/founder/founder.css",
   "/src/domains/founder/founder.js",
   "/src/domains/founder/people.js",
-  "/src/domains/group/scripts/apropos.js",
   "/src/domains/group/scripts/nos-marques.js",
-  "/src/domains/group/scripts/nos-projets.js",
   "/src/domains/group/styles/base.css",
   "/src/domains/group/styles/contact.css",
   "/src/domains/group/styles/domaines-2.css",
