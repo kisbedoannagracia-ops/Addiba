@@ -21,7 +21,6 @@ Le site est un ensemble statique de pages HTML, CSS et JavaScript natifs, organi
 │   ├── core/                   # client et configuration Supabase
 │   ├── shared/                 # PWA, navigation et styles partagés
 │   └── domains/                # styles, scripts et données par domaine
-├── assets/                     # images et ressources statiques
 ├── icons/                      # icônes PWA
 ├── scripts/                    # audits et build mobile
 ├── supabase/                   # migrations et tests SQL

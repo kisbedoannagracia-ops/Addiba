@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v77";
+const CACHE_NAME = "addiba-shell-v78";
 const CORE_FILES = [
   "/",
   "/index.html",
@@ -212,13 +212,9 @@ const CORE_FILES = [
   "/src/domains/zaamarket/styles/commandes.css",
   "/src/domains/zaamarket/styles/espace-vendeur.css",
   "/src/domains/zaamarket/styles/gestion.css",
-  "/src/domains/zaamarket/styles/home.css",
   "/src/domains/zaamarket/styles/index.css",
-  "/src/domains/zaamarket/styles/menu-fix.css",
-  "/src/domains/zaamarket/styles/navigation.css",
   "/src/domains/zaamarket/styles/panier.css",
   "/src/domains/zaamarket/styles/platform.css",
-  "/src/domains/zaamarket/styles/theme.css",
   "/src/shared/pwa/addiba-navigation.js",
   "/src/shared/pwa/addiba-pwa.js",
   "/src/shared/styles/brand-polish.css",
