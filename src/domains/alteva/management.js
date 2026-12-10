@@ -1,4 +1,4 @@
-import { supabase } from "/Addiba/src/core/supabase-client.js";
+import { supabase } from "/src/core/supabase-client.js";
 
 const $ = (s) => document.querySelector(s);
 const list = $("#requests");
@@ -32,12 +32,12 @@ const types = {information:"Information",devis:"Devis",partenariat:"Partenariat"
 
 async function init() {
   const {data:{user},error} = await supabase.auth.getUser();
-  if (error || !user) { location.replace("/Addiba/pages/auth/connexion.html"); return; }
+  if (error || !user) { location.replace("/pages/auth/connexion.html"); return; }
   founderUser = user;
   const {data:profile,error:profileError} = await supabase.from("profils").select("role").eq("id",user.id).maybeSingle();
   if (profileError || profile?.role !== "fondateur") {
     await supabase.auth.signOut();
-    location.replace("/Addiba/pages/auth/connexion.html");
+    location.replace("/pages/auth/connexion.html");
     return;
   }
   $("#refresh").addEventListener("click",load);

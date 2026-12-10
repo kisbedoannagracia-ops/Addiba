@@ -1,4 +1,4 @@
-import { supabase } from "/Addiba/src/core/supabase-client.js";
+import { supabase } from "/src/core/supabase-client.js";
 
 const form = document.querySelector("#contact-form");
 const notice = document.querySelector("#contact-notice");

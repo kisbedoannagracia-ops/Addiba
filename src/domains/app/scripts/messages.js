@@ -1,4 +1,4 @@
-import { supabase } from "/Addiba/src/core/supabase-client.js";
+import { supabase } from "/src/core/supabase-client.js";
 
 const list = document.getElementById("list");
 const info = document.getElementById("info");
@@ -49,7 +49,7 @@ async function loadMessages(){
     if(sessionError) throw sessionError;
 
     if(!session){
-      window.location.href = "/Addiba/pages/auth/connexion.html";
+      window.location.href = "/pages/auth/connexion.html";
       return;
     }
 
@@ -66,7 +66,7 @@ async function loadMessages(){
 
     if(!profile || profile.role !== "fondateur"){
       await supabase.auth.signOut();
-      window.location.href = "/Addiba/pages/auth/connexion.html";
+      window.location.href = "/pages/auth/connexion.html";
       return;
     }
 

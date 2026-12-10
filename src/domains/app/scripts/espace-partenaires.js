@@ -1,4 +1,4 @@
-import { supabase } from '/Addiba/src/core/supabase-client.js';
+import { supabase } from '/src/core/supabase-client.js';
 
     let currentUser = null;
     let companies = [];
