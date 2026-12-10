@@ -67,7 +67,7 @@ npm run cap:sync         # build + synchronisation native
 
 ## Déploiement
 
-Le dépôt est publié comme site statique (Netlify, configuration dans `netlify.toml`). Les chemins de fichiers doivent conserver leur casse et leur orthographe. Les redirections de l'ancienne arborescence sont définies dans `_redirects`.
+Le site public ADDIBA est publié avec GitHub Pages à l’adresse `https://kisbedoannagracia-ops.github.io/Addiba/`. Il s’agit d’un site de projet : les ressources publiques doivent respecter le préfixe `/Addiba/`. Le déploiement public ne doit pas dépendre de Netlify. Les chemins de fichiers doivent conserver leur casse et leur orthographe.
 
 ## Sécurité
 
