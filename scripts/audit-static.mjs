@@ -13,6 +13,10 @@
  *
  * Les dossiers de sortie de build et de dépendances sont ignorés : sinon
  * `www/` (généré par `npm run build:mobile`) doublerait tous les compteurs.
+ *
+ * Un site déployé dans un sous-dossier (GitHub Pages : `/Addiba/...`) est
+ * supporté : la base est déduite automatiquement, ou imposée par
+ * `ADDIBA_BASE_PATH=/Addiba`.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -51,6 +55,42 @@ const scriptFiles = files.filter((file) => [".js", ".mjs"].includes(extension(fi
 
 const failures = [];
 const warnings = [];
+const exists = (relativePath) => fs.existsSync(path.join(root, relativePath));
+
+/**
+ * Un site publié dans un sous-dossier (GitHub Pages « projet » :
+ * https://utilisateur.github.io/Addiba/) référence ses fichiers par
+ * `/Addiba/...`. Cette base de déploiement est acceptée :
+ * - explicitement via ADDIBA_BASE_PATH (ex. `ADDIBA_BASE_PATH=/Addiba`) ;
+ * - sinon si le premier segment est le nom du dossier du dépôt, ce qui
+ *   correspond au cas GitHub Pages et ne peut pas masquer une autre erreur.
+ */
+const detectDeploymentBase = () => {
+  const explicit = (process.env.ADDIBA_BASE_PATH || "").trim().replace(/^\/+|\/+$/g, "");
+  if (explicit) return explicit;
+  const segments = new Set();
+  const collect = (source, pattern) => {
+    for (const match of source.matchAll(pattern)) {
+      const reference = match[1].trim();
+      if (!reference.startsWith("/") || reference.startsWith("//")) continue;
+      if (/^(?:https?:|data:|mailto:|tel:|javascript:)/i.test(reference)) continue;
+      const segment = reference.replace(/^\/+/, "").split(/[/?#]/, 1)[0];
+      if (segment) segments.add(segment);
+    }
+  };
+  for (const file of [...htmlFiles, ...cssFiles]) {
+    const source = fs.readFileSync(file, "utf8");
+    collect(source, /\b(?:src|href)\s*=\s*["']([^"']+)["']/gi);
+    collect(source, /url\(\s*["']?([^"')]+)/gi);
+    collect(source, /@import\s+(?:url\(\s*)?["']([^"']+)["']/gi);
+  }
+  return segments.has(path.basename(root)) ? path.basename(root) : "";
+};
+const deploymentBase = detectDeploymentBase();
+if (deploymentBase) {
+  console.log("Déploiement en sous-dossier détecté : /" + deploymentBase +
+    " (les références /" + deploymentBase + "/... sont résolues depuis la racine du dépôt).");
+}
 
 /** Résout une référence en chemin POSIX relatif à la racine, ou null. */
 const resolveReference = (fromFile, reference) => {
@@ -62,15 +102,19 @@ const resolveReference = (fromFile, reference) => {
   target = target.split(/[?#]/, 1)[0];
   if (!target) return null;
 
-  const base = target.startsWith("/")
-    ? target.replace(/^\/+/, "")
-    : path.posix.join(path.posix.dirname(rel(fromFile)), target);
+  let base;
+  if (target.startsWith("/")) {
+    base = target.replace(/^\/+/, "");
+    if (deploymentBase && (base === deploymentBase || base.startsWith(deploymentBase + "/"))) {
+      base = base.slice(deploymentBase.length).replace(/^\/+/, "");
+    }
+  } else {
+    base = path.posix.join(path.posix.dirname(rel(fromFile)), target);
+  }
   const normalized = path.posix.normalize(base);
   if (normalized === ".." || normalized.startsWith("../")) return { escape: true, target };
   return { path: normalized, target };
 };
-
-const exists = (relativePath) => fs.existsSync(path.join(root, relativePath));
 
 // --- 1 à 3 : pages HTML -----------------------------------------------------
 let references = 0;
@@ -187,7 +231,10 @@ if (exists("service-worker.js")) {
     const seen = new Set();
     for (const entry of entries) {
       if (/^(?:https?:|data:)/i.test(entry) || entry.startsWith("//")) continue;
-      const localPath = (entry.startsWith("/") ? entry.slice(1) : entry.startsWith("./") ? entry.slice(2) : entry).split(/[?#]/, 1)[0];
+      let localPath = (entry.startsWith("/") ? entry.slice(1) : entry.startsWith("./") ? entry.slice(2) : entry).split(/[?#]/, 1)[0];
+      if (deploymentBase && (localPath === deploymentBase || localPath.startsWith(deploymentBase + "/"))) {
+        localPath = localPath.slice(deploymentBase.length).replace(/^\/+/, "");
+      }
       const resolved = path.resolve(root, localPath);
       if (!resolved.startsWith(root + path.sep) && resolved !== root) {
         failures.push("service-worker.js: precache path escapes repository -> " + entry);
