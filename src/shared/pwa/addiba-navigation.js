@@ -55,13 +55,15 @@
     if (!href) return;
     const existing = [...document.querySelectorAll('link[rel="stylesheet"]')]
       .find(link => link.getAttribute("href")?.includes(href));
+    const versionedHref = sitePath(href) + "?v=20261210-nav-cache-2";
     if (existing) {
-      if (path === "brand-polish.css" || path === "navigation.css") document.head.append(existing);
+      if (existing.href !== new URL(versionedHref, location.href).href) existing.href = versionedHref;
+      document.head.append(existing);
       return;
     }
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = sitePath(href);
+    link.href = versionedHref;
     document.head.append(link);
   }
 
