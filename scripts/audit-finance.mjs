@@ -5,9 +5,18 @@
  */
 import fs from "node:fs";
 
-const read = (file) => fs.readFileSync(file, "utf8");
 const failures = [];
-const check = (condition, message) => { if (!condition) failures.push(message); };
+let checks = 0;
+const check = (condition, message) => { checks++; if (!condition) failures.push(message); };
+// Un fichier manquant doit produire un échec lisible, pas une trace de pile.
+const read = (file) => {
+  try {
+    return fs.readFileSync(file, "utf8");
+  } catch {
+    failures.push("Fichier introuvable ou illisible : " + file);
+    return "";
+  }
+};
 
 const wallet = read("pages/finance/wallet.html") + "\n" + read("src/domains/finance/scripts/wallet.js");
 check(wallet.includes('.from("finance_ledger_entries")'), "WALLET doit lire le registre comptable.");
@@ -55,6 +64,6 @@ for (const flag of ["realTransactionsEnabled", "moneyTransferEnabled", "cardIssu
 }
 
 console.log("ADDIBA FINANCE audit : contrôles du portefeuille, du client public, du cache PWA, des modules et des garde-fous.");
-console.log("Échecs : " + failures.length);
+console.log("Contrôles exécutés : " + checks + " | Échecs : " + failures.length);
 for (const failure of failures) console.error("FAIL " + failure);
 if (failures.length) process.exitCode = 1;
