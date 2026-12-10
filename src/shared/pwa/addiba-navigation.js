@@ -129,9 +129,23 @@
       const link = document.createElement("a");
       link.href = sitePath(href);
       link.textContent = label;
-      if (href === "/pages/auth/inscription.html") link.classList.add("nav-register");
+      if (href === "/pages/auth/inscription.html") {
+        link.classList.add("nav-register");
+        link.setAttribute("data-registration-link", "true");
+      }
       return link;
     }));
+
+    // Garde-fou : le lien d'inscription doit exister même si une future
+    // modification de la liste GLOBAL l'oublie par erreur.
+    if (!nav.querySelector("[data-registration-link], .nav-register, a[href$='/pages/auth/inscription.html']")) {
+      const register = document.createElement("a");
+      register.href = sitePath("/pages/auth/inscription.html");
+      register.textContent = "Inscrire mon entreprise";
+      register.className = "nav-register";
+      register.setAttribute("data-registration-link", "true");
+      nav.append(register);
+    }
     nav.querySelectorAll("a[href]").forEach(link => {
       const rawHref = link.getAttribute("href");
       if (rawHref?.startsWith("/") && !rawHref.startsWith(SITE_BASE)) link.setAttribute("href", sitePath(rawHref));
@@ -181,7 +195,10 @@
       nav.setAttribute("aria-hidden", String(window.innerWidth <= 1100));
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Ouvrir le menu");
-      ["position","top","left","right","bottom","width","max-height","overflow-y","overscroll-behavior","-webkit-overflow-scrolling"].forEach(property => nav.style.removeProperty(property));
+      ["position","top","left","right","bottom","width","max-height","overflow-y","overflow-x","overscroll-behavior","-webkit-overflow-scrolling","touch-action","gap"].forEach(property => nav.style.removeProperty(property));
+      nav.querySelectorAll("a").forEach(link => {
+        ["display","flex","min-height","height","margin","padding","box-sizing","position","bottom","z-index","background","color","-webkit-text-fill-color","border-radius","justify-content"].forEach(property => link.style.removeProperty(property));
+      });
       document.querySelectorAll(".addiba-install, .zaamarket-install-button").forEach(button => button.style.removeProperty("display"));
       if (window.innerWidth <= 1100) {
         nav.style.setProperty("display", "none", "important");
@@ -206,6 +223,42 @@
           nav.style.setProperty("visibility", "visible", "important");
           nav.style.setProperty("opacity", "1", "important");
           nav.style.setProperty("pointer-events", "auto", "important");
+          // Styles inline prioritaires : le menu reste réellement défilable
+          // sur mobile même si une ancienne règle CSS de Jules est encore chargée.
+          if (window.innerWidth <= 1100) {
+            nav.style.setProperty("position", "relative", "important");
+            nav.style.setProperty("max-height", "calc(100dvh - 120px)", "important");
+            nav.style.setProperty("overflow-y", "auto", "important");
+            nav.style.setProperty("overflow-x", "hidden", "important");
+            nav.style.setProperty("overscroll-behavior-y", "contain", "important");
+            nav.style.setProperty("-webkit-overflow-scrolling", "touch", "important");
+            nav.style.setProperty("touch-action", "pan-y", "important");
+            nav.style.setProperty("gap", "0", "important");
+            nav.querySelectorAll("a").forEach(link => {
+              link.style.setProperty("display", "flex", "important");
+              link.style.setProperty("flex", "0 0 auto", "important");
+              link.style.setProperty("box-sizing", "border-box", "important");
+              link.style.setProperty("min-height", "40px", "important");
+              link.style.setProperty("height", "auto", "important");
+              link.style.setProperty("margin", "0", "important");
+              link.style.setProperty("padding", "6px 13px", "important");
+            });
+            const register = nav.querySelector("[data-registration-link], .nav-register, a[href$='/pages/auth/inscription.html']");
+            if (register) {
+              register.style.setProperty("position", "sticky", "important");
+              register.style.setProperty("bottom", "0", "important");
+              register.style.setProperty("z-index", "2", "important");
+              register.style.setProperty("min-height", "44px", "important");
+              register.style.setProperty("margin", "5px 13px 2px", "important");
+              register.style.setProperty("padding", "8px 14px", "important");
+              register.style.setProperty("background", "#20bd83", "important");
+              register.style.setProperty("color", "#08213a", "important");
+              register.style.setProperty("-webkit-text-fill-color", "#08213a", "important");
+              register.style.setProperty("border-radius", "8px", "important");
+              register.style.setProperty("justify-content", "center", "important");
+            }
+            nav.scrollTop = 0;
+          }
           document.querySelectorAll(".addiba-install, .zaamarket-install-button").forEach(button => button.style.setProperty("display", "none", "important"));
           // Le menu reste dans le flux du header : pas de panneau fixe plein écran
           // susceptible de recouvrir et de bloquer toute la page sur mobile.
