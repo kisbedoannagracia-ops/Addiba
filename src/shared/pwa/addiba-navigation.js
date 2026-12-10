@@ -127,6 +127,7 @@
       const link = document.createElement("a");
       link.href = sitePath(href);
       link.textContent = label;
+      if (href === "/pages/auth/inscription.html") link.classList.add("nav-register");
       return link;
     }));
     nav.querySelectorAll("a[href]").forEach(link => {
@@ -179,6 +180,7 @@
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Ouvrir le menu");
       ["position","top","left","right","bottom","width","max-height","overflow-y","overscroll-behavior","-webkit-overflow-scrolling"].forEach(property => nav.style.removeProperty(property));
+      document.querySelectorAll(".addiba-install, .zaamarket-install-button").forEach(button => button.style.removeProperty("display"));
       if (window.innerWidth <= 1100) {
         nav.style.setProperty("display", "none", "important");
       } else {
@@ -202,6 +204,7 @@
           nav.style.setProperty("visibility", "visible", "important");
           nav.style.setProperty("opacity", "1", "important");
           nav.style.setProperty("pointer-events", "auto", "important");
+          document.querySelectorAll(".addiba-install, .zaamarket-install-button").forEach(button => button.style.setProperty("display", "none", "important"));
           // Le menu reste dans le flux du header : pas de panneau fixe plein écran
           // susceptible de recouvrir et de bloquer toute la page sur mobile.
           toggle.setAttribute("aria-expanded", "true");
