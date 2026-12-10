@@ -47,7 +47,7 @@ walk(root);
 const extension = (file) => path.extname(file).toLowerCase();
 const htmlFiles = files.filter((file) => extension(file) === ".html");
 const cssFiles = files.filter((file) => extension(file) === ".css");
-const jsFiles = files.filter((file) => extension(file) === ".js");
+const scriptFiles = files.filter((file) => [".js", ".mjs"].includes(extension(file)));
 
 const failures = [];
 const warnings = [];
@@ -125,7 +125,18 @@ for (const file of cssFiles) {
 }
 
 // --- 5 : feuilles de style orphelines ---------------------------------------
-const cssMentionSources = [...htmlFiles, ...jsFiles];
+// Un fichier présent uniquement dans le précache du service worker n'est pas
+// « utilisé » : le service worker ne fait que le télécharger. C'est exactement
+// la signature du code mort qui a été retiré (theme/home/menu-fix/navigation.css).
+// Les scripts de validation eux-mêmes sont exclus : citer un nom de fichier
+// dans un commentaire ou une règle ne signifie pas que la page le charge.
+const isServiceWorker = (file) => /(^|\/)service-worker\.js$/i.test(file);
+const selfAudit = "scripts/audit-static.mjs";
+const isUsageSource = (file) => {
+  const name = rel(file);
+  return !isServiceWorker(name) && name !== selfAudit;
+};
+const cssMentionSources = [...htmlFiles, ...scriptFiles.filter(isUsageSource)];
 const cssByBasename = new Map();
 for (const file of cssFiles) {
   const base = path.posix.basename(rel(file));
