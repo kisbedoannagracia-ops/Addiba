@@ -59,9 +59,9 @@ async function normalizeProjectBaseForNative(directory) {
     }
     if (!entry.isFile() || !NATIVE_TEXT_EXTENSIONS.has(path.extname(entry.name).toLowerCase())) continue;
     const source = await readFile(target, "utf8");
-    const normalized = source.replace(/(["'(\\x60=\\s])\\/Addiba\\//g, "$1/");
+    const normalized = source.replaceAll("/Addiba/", "/");
     if (normalized !== source) await writeFile(target, normalized, "utf8");
-    if (/(["'(\\x60=\\s])\\/Addiba\\//.test(normalized)) {
+    if (normalized.includes("/Addiba/")) {
       throw new Error("Préfixe GitHub Pages /Addiba/ restant dans le bundle natif : " + path.relative(output, target));
     }
   }
