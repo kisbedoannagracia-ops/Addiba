@@ -1,4 +1,4 @@
-import { supabase } from "/src/core/supabase-client.js";
+import { supabase } from "/Addiba/src/core/supabase-client.js";
 
 const $ = (selector) => document.querySelector(selector);
 const notice = $("#notice");
@@ -219,7 +219,7 @@ if (registerForm) {
         email,
         password,
         options: {
-          emailRedirectTo: new URL("/pages/auth/demande-attente.html", window.location.href).href,
+          emailRedirectTo: new URL("/Addiba/pages/auth/demande-attente.html", window.location.href).href,
           data: { nomResponsable, nom, pays, secteur, telephone, emailEntreprise: email }
         }
       });
@@ -228,7 +228,7 @@ if (registerForm) {
 
       // Le trigger privé creer_profil_apres_inscription() crée les données du nouvel utilisateur.
       if (data.session) {
-        window.location.href = "/pages/auth/demande-attente.html";
+        window.location.href = "/Addiba/pages/auth/demande-attente.html";
         return;
       }
 
@@ -275,7 +275,7 @@ if (loginForm) {
           ]);
           const safeAltevaDestination =
             destination.origin === window.location.origin &&
-            destination.pathname === "/pages/alteva/outils.html" &&
+            destination.pathname === "/Addiba/pages/alteva/outils.html" &&
             allowedTools.has(destination.searchParams.get("outil"));
           if (safeAltevaDestination) {
             window.location.assign(destination.pathname + destination.search);
@@ -287,9 +287,9 @@ if (loginForm) {
       }
 
       const state = await getAccountState(data.user.id);
-      if (state.kind === "company_pending") window.location.href = "/pages/auth/demande-attente.html";
-      else if (state.kind === "founder") window.location.href = "/pages/app/espace-fondateur.html";
-      else if (state.kind === "company_approved") window.location.href = "/pages/app/espace-entreprise.html";
+      if (state.kind === "company_pending") window.location.href = "/Addiba/pages/auth/demande-attente.html";
+      else if (state.kind === "founder") window.location.href = "/Addiba/pages/app/espace-fondateur.html";
+      else if (state.kind === "company_approved") window.location.href = "/Addiba/pages/app/espace-entreprise.html";
       else if (state.kind === "company_refused") showNotice("La demande de votre entreprise a été refusée. Contactez l’administration ADDIBA.");
       else if (state.kind === "company_suspended" || state.kind === "company_unavailable") showNotice("L’accès professionnel de votre entreprise n’est pas actif. Contactez l’administration ADDIBA.");
       else if (state.kind === "no_company") showNotice("Compte connecté. Aucun dossier entreprise n'est associé à ce compte.", "success");
@@ -340,7 +340,7 @@ logoutButton?.addEventListener("click", async () => {
   try {
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
-    window.location.href = "/pages/auth/connexion.html";
+    window.location.href = "/Addiba/pages/auth/connexion.html";
   } catch (error) {
     console.error("Erreur de déconnexion ADDIBA", error);
     showNotice("La déconnexion a échoué. Vérifiez votre connexion puis réessayez.");
