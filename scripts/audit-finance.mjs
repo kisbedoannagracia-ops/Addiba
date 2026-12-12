@@ -33,7 +33,7 @@ check(/SUPABASE_URL\s*=\s*"https:\/\/[a-z0-9-]+\.supabase\.co"/i.test(config), "
 const workspace = read("src/domains/finance/workspace.js");
 const assistant = read("src/domains/finance/assistant.js");
 const assistantPage = read("pages/finance/assistant.html");
-check(workspace.includes('from "./client.js"') || workspace.includes('from "/src/domains/finance/client.js"') || workspace.includes('from "/Addiba/src/domains/finance/client.js"'), "Les espaces de travail doivent utiliser le client Finance.");
+check(workspace.includes('from "./client.js"') || workspace.includes('from "/src/domains/finance/client.js"'), "Les espaces de travail doivent utiliser le client Finance.");
 check(workspace.includes('entry_status","posted"'), "Les rapports doivent filtrer les écritures comptabilisées.");
 check(!/\.insert\(|\.update\(|\.delete\(|rpc\(/.test(workspace), "Les espaces de préparation ne doivent pas exécuter d'opération serveur non autorisée.");
 check(assistant.includes('finance_ledger_entries') && assistant.includes('entry_status","posted"'), "L'assistant doit analyser uniquement le registre comptabilisé.");
@@ -41,18 +41,18 @@ check(assistantPage.includes("aucune donnée financière n'est envoyée à un se
 check(!/sk-[A-Za-z0-9]{20,}|service_role|sb_secret_/i.test(assistant + assistantPage), "Aucun secret IA ou Supabase ne doit être exposé.");
 for (const file of ["pages/finance/transferts.html","pages/finance/beneficiaires.html","pages/finance/factures.html","pages/finance/budgets.html","pages/finance/depenses.html","pages/finance/rapports.html"]) {
   const page = read(file);
-  check((page.includes('src="/src/domains/finance/workspace.js"') || page.includes('src="/Addiba/src/domains/finance/workspace.js"')), file + " doit charger son espace interactif.");
+  check(page.includes('src="/src/domains/finance/workspace.js"'), file + " doit charger son espace interactif.");
   check(!page.includes("Fonction prévue — non activée"), file + " ne doit pas répéter les anciens badges de fonction prévue.");
 }
 const worker = read("pages/finance/service-worker.js");
 for (const asset of ["/pages/finance/wallet.html", "/pages/finance/pay.html", "/pages/finance/cards.html", "/src/domains/finance/modules.js", "/src/domains/finance/client.js", "/src/domains/finance/workspace.js", "/src/domains/finance/assistant.js", "/pages/finance/assistant.html"]) {
-  check((worker.includes('"' + asset + '"') || worker.includes('"/Addiba' + asset + '"')), "Ressource absente du cache PWA Finance : " + asset);
+  check(worker.includes('"' + asset + '"'), "Ressource absente du cache PWA Finance : " + asset);
 }
 
 for (const [file, moduleName] of [["pages/finance/pay.html", "pay"], ["pages/finance/cards.html", "cards"], ["pages/finance/business.html", "business"]]) {
   const page = read(file);
   check(page.includes('data-module="' + moduleName + '"'), file + " doit déclarer son module.");
-  check((page.includes('src="/src/domains/finance/modules.js"') || page.includes('src="/Addiba/src/domains/finance/modules.js"')), file + " doit charger le contrôleur des modules.");
+  check(page.includes('src="/src/domains/finance/modules.js"'), file + " doit charger le contrôleur des modules.");
 }
 
 const rules = read("src/domains/finance/data/account-rules.js");
