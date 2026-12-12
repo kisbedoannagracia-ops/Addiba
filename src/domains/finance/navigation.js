@@ -10,7 +10,7 @@
     ["WALLET", "wallet.html"],
     ["PAY", "pay.html"],
     ["CARDS", "cards.html"],
-    ["ADDIBA BUSINESS", "business.html"],
+    ["BUSINESS", "business.html"],
     ["Assistant IA", "assistant.html"],
     ["Transferts", "transferts.html"],
     ["Bénéficiaires", "beneficiaires.html"],

@@ -19,7 +19,7 @@
       ["Accueil", "/Addiba/pages/zaamarket/index.html"], ["À propos", "/Addiba/pages/zaamarket/apropos.html"],
       ["Notre approche", "/Addiba/pages/zaamarket/approche.html"], ["Catégories", "/Addiba/pages/zaamarket/categories.html"],
       ["Services", "/Addiba/pages/zaamarket/services.html"], ["Vendeurs", "/Addiba/pages/zaamarket/vendeurs.html"],
-      ["Mon panier", "/Addiba/pages/zaamarket/panier.html"], ["Inscrire mon entreprise", "/Addiba/pages/auth/inscription.html"], ["Groupe ADDIBA", "/Addiba/index.html"]
+      ["Mon panier", "/Addiba/pages/zaamarket/panier.html"], ["Groupe ADDIBA", "/Addiba/index.html"]
     ],
     ALTEVA: [
       ["Accueil", "/Addiba/pages/alteva/index.html"], ["À propos", "/Addiba/pages/alteva/apropos.html"],
@@ -28,14 +28,14 @@
       ["Studio Web", "/Addiba/pages/alteva/studio-web.html"], ["Atelier mobile", "/Addiba/pages/alteva/atelier-mobile.html"],
       ["Laboratoire IA", "/Addiba/pages/alteva/laboratoire-ia.html"], ["Cybersécurité", "/Addiba/pages/alteva/audit-cybersecurite.html"],
       ["Atelier processus", "/Addiba/pages/alteva/atelier-processus.html"], ["Carnet de recherche", "/Addiba/pages/alteva/carnet-recherche.html"],
-      ["Espace client", "/Addiba/pages/alteva/espace-client.html"], ["Inscrire mon entreprise", "/Addiba/pages/auth/inscription.html"], ["Groupe ADDIBA", "/Addiba/index.html"]
+      ["Espace client", "/Addiba/pages/alteva/espace-client.html"], ["Groupe ADDIBA", "/Addiba/index.html"]
     ],
     TURINEX: [
       ["Accueil", "/Addiba/pages/turinex/index.html"], ["À propos", "/Addiba/pages/turinex/apropos.html"],
       ["Activités", "/Addiba/pages/turinex/activites.html"], ["Engagements", "/Addiba/pages/turinex/engagement.html"],
       ["Solutions", "/Addiba/pages/turinex/solutions.html"], ["Parcours & demandes", "/Addiba/pages/turinex/parcours.html"],
       ["Opérations", "/Addiba/pages/turinex/operations.html"], ["Espace client", "/Addiba/pages/turinex/espace-client.html"],
-      ["Inscrire mon entreprise", "/Addiba/pages/auth/inscription.html"], ["Groupe ADDIBA", "/Addiba/index.html"]
+      ["Groupe ADDIBA", "/Addiba/index.html"]
     ]
   };
 
