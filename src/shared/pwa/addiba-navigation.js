@@ -6,43 +6,43 @@
 
   // Navigation par domaine. Les pages déclarent leur domaine via data-brand.
   const GLOBAL = [
-    ["Accueil", "/index.html#accueil"], ["À propos", "/pages/group/a-propos.html"],
-    ["Nos marques", "/index.html#marques"], ["Tous les domaines", "/pages/group/domaines.html"],
-    ["ADDIBA FINANCE", "/pages/finance/index.html"],
-    ["Notre mission", "/pages/group/mission.html"], ["Projets", "/pages/group/projets.html"],
-    ["Espace fondateur", "/index.html#fondateur"], ["Espace entreprise", "/pages/auth/connexion.html"],
-    ["Contact", "/pages/group/contact.html"], ["Inscrire mon entreprise", "/pages/auth/inscription.html"]
+    ["Accueil", "/Addiba/index.html#accueil"], ["À propos", "/Addiba/pages/group/a-propos.html"],
+    ["Nos marques", "/Addiba/index.html#marques"], ["Tous les domaines", "/Addiba/pages/group/domaines.html"],
+    ["ADDIBA FINANCE", "/Addiba/pages/finance/index.html"],
+    ["Notre mission", "/Addiba/pages/group/mission.html"], ["Projets", "/Addiba/pages/group/projets.html"],
+    ["Espace fondateur", "/Addiba/index.html#fondateur"], ["Espace entreprise", "/Addiba/pages/auth/connexion.html"],
+    ["Contact", "/Addiba/pages/group/contact.html"], ["Inscrire mon entreprise", "/Addiba/pages/auth/inscription.html"]
   ];
 
   const BRAND = {
     ZAAMARKET: [
-      ["Accueil", "/pages/zaamarket/index.html"], ["À propos", "/pages/zaamarket/apropos.html"],
-      ["Notre approche", "/pages/zaamarket/approche.html"], ["Catégories", "/pages/zaamarket/categories.html"],
-      ["Services", "/pages/zaamarket/services.html"], ["Vendeurs", "/pages/zaamarket/vendeurs.html"],
-      ["Mon panier", "/pages/zaamarket/panier.html"], ["Groupe ADDIBA", "/index.html"]
+      ["Accueil", "/Addiba/pages/zaamarket/index.html"], ["À propos", "/Addiba/pages/zaamarket/apropos.html"],
+      ["Notre approche", "/Addiba/pages/zaamarket/approche.html"], ["Catégories", "/Addiba/pages/zaamarket/categories.html"],
+      ["Services", "/Addiba/pages/zaamarket/services.html"], ["Vendeurs", "/Addiba/pages/zaamarket/vendeurs.html"],
+      ["Mon panier", "/Addiba/pages/zaamarket/panier.html"], ["Groupe ADDIBA", "/Addiba/index.html"]
     ],
     ALTEVA: [
-      ["Accueil", "/pages/alteva/index.html"], ["À propos", "/pages/alteva/apropos.html"],
-      ["Domaines", "/pages/alteva/domaines.html"], ["Vision & engagement", "/pages/alteva/vision.html"],
-      ["Faire une demande", "/pages/alteva/demande.html"], ["Studio ALTEVA", "/pages/alteva/outils.html"],
-      ["Studio Web", "/pages/alteva/studio-web.html"], ["Atelier mobile", "/pages/alteva/atelier-mobile.html"],
-      ["Laboratoire IA", "/pages/alteva/laboratoire-ia.html"], ["Cybersécurité", "/pages/alteva/audit-cybersecurite.html"],
-      ["Atelier processus", "/pages/alteva/atelier-processus.html"], ["Carnet de recherche", "/pages/alteva/carnet-recherche.html"],
-      ["Espace client", "/pages/alteva/espace-client.html"], ["Groupe ADDIBA", "/index.html"]
+      ["Accueil", "/Addiba/pages/alteva/index.html"], ["À propos", "/Addiba/pages/alteva/apropos.html"],
+      ["Domaines", "/Addiba/pages/alteva/domaines.html"], ["Vision & engagement", "/Addiba/pages/alteva/vision.html"],
+      ["Faire une demande", "/Addiba/pages/alteva/demande.html"], ["Studio ALTEVA", "/Addiba/pages/alteva/outils.html"],
+      ["Studio Web", "/Addiba/pages/alteva/studio-web.html"], ["Atelier mobile", "/Addiba/pages/alteva/atelier-mobile.html"],
+      ["Laboratoire IA", "/Addiba/pages/alteva/laboratoire-ia.html"], ["Cybersécurité", "/Addiba/pages/alteva/audit-cybersecurite.html"],
+      ["Atelier processus", "/Addiba/pages/alteva/atelier-processus.html"], ["Carnet de recherche", "/Addiba/pages/alteva/carnet-recherche.html"],
+      ["Espace client", "/Addiba/pages/alteva/espace-client.html"], ["Groupe ADDIBA", "/Addiba/index.html"]
     ],
     TURINEX: [
-      ["Accueil", "/pages/turinex/index.html"], ["À propos", "/pages/turinex/apropos.html"],
-      ["Activités", "/pages/turinex/activites.html"], ["Engagements", "/pages/turinex/engagement.html"],
-      ["Solutions", "/pages/turinex/solutions.html"], ["Parcours & demandes", "/pages/turinex/parcours.html"],
-      ["Opérations", "/pages/turinex/operations.html"], ["Espace client", "/pages/turinex/espace-client.html"],
-      ["Groupe ADDIBA", "/index.html"]
+      ["Accueil", "/Addiba/pages/turinex/index.html"], ["À propos", "/Addiba/pages/turinex/apropos.html"],
+      ["Activités", "/Addiba/pages/turinex/activites.html"], ["Engagements", "/Addiba/pages/turinex/engagement.html"],
+      ["Solutions", "/Addiba/pages/turinex/solutions.html"], ["Parcours & demandes", "/Addiba/pages/turinex/parcours.html"],
+      ["Opérations", "/Addiba/pages/turinex/operations.html"], ["Espace client", "/Addiba/pages/turinex/espace-client.html"],
+      ["Groupe ADDIBA", "/Addiba/index.html"]
     ]
   };
 
   const STYLES = {
-    "navigation.css": "/src/shared/styles/navigation.css",
-    "mobile.css": "/src/shared/styles/mobile.css",
-    "brand-polish.css": "/src/shared/styles/brand-polish.css"
+    "navigation.css": "/Addiba/src/shared/styles/navigation.css",
+    "mobile.css": "/Addiba/src/shared/styles/mobile.css",
+    "brand-polish.css": "/Addiba/src/shared/styles/brand-polish.css"
   };
 
   const brandFromBody = () => {
@@ -101,9 +101,9 @@
     if (!logo) {
       logo = document.createElement("a");
       logo.className = "logo";
-      logo.href = sitePath(brand === "ZAAMARKET" ? "/pages/zaamarket/index.html"
-        : brand === "ALTEVA" ? "/pages/alteva/index.html"
-        : brand === "TURINEX" ? "/pages/turinex/index.html" : "/index.html");
+      logo.href = sitePath(brand === "ZAAMARKET" ? "/Addiba/pages/zaamarket/index.html"
+        : brand === "ALTEVA" ? "/Addiba/pages/alteva/index.html"
+        : brand === "TURINEX" ? "/Addiba/pages/turinex/index.html" : "/Addiba/index.html");
       logo.innerHTML = brand === "ZAAMARKET" ? 'ZAA<span>MARKET</span>'
         : brand === "ALTEVA" ? 'ALT<span>EVA</span>'
         : brand === "TURINEX" ? 'TURIN<span>EX</span>' : 'ADDI<span>BA</span>';
@@ -111,7 +111,7 @@
     }
 
     if (brand === "ZAAMARKET") {
-      logo.href = sitePath("/pages/zaamarket/index.html");
+      logo.href = sitePath("/Addiba/pages/zaamarket/index.html");
       logo.innerHTML = 'ZAA<span>MARKET</span>';
       logo.setAttribute("aria-label", "ZAAMARKET, accueil");
     }
@@ -129,7 +129,7 @@
       const link = document.createElement("a");
       link.href = sitePath(href);
       link.textContent = label;
-      if (href === "/pages/auth/inscription.html") {
+      if (href === "/Addiba/pages/auth/inscription.html") {
         link.classList.add("nav-register");
         link.setAttribute("data-registration-link", "true");
       }
@@ -138,9 +138,9 @@
 
     // Garde-fou : le lien d'inscription doit exister même si une future
     // modification de la liste GLOBAL l'oublie par erreur.
-    if (!nav.querySelector("[data-registration-link], .nav-register, a[href$='/pages/auth/inscription.html']")) {
+    if (!nav.querySelector("[data-registration-link], .nav-register, a[href$='/Addiba/pages/auth/inscription.html']")) {
       const register = document.createElement("a");
-      register.href = sitePath("/pages/auth/inscription.html");
+      register.href = sitePath("/Addiba/pages/auth/inscription.html");
       register.textContent = "Inscrire mon entreprise";
       register.className = "nav-register";
       register.setAttribute("data-registration-link", "true");
@@ -243,7 +243,7 @@
               link.style.setProperty("margin", "0", "important");
               link.style.setProperty("padding", "6px 13px", "important");
             });
-            const register = nav.querySelector("[data-registration-link], .nav-register, a[href$='/pages/auth/inscription.html']");
+            const register = nav.querySelector("[data-registration-link], .nav-register, a[href$='/Addiba/pages/auth/inscription.html']");
             if (register) {
               register.style.setProperty("position", "sticky", "important");
               register.style.setProperty("bottom", "0", "important");
