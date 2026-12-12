@@ -8,7 +8,7 @@ const fail = (e) => {
  // Ne jamais laisser un indicateur « Chargement… » affiché indéfiniment.
  // Si une requête Supabase échoue, la vue active affiche un état explicite.
  document.querySelectorAll(".view.active [id]").forEach(node=>{
-  if(/^Chargement(?:\\s|…|\\.)/i.test((node.textContent||"").trim())){
+  if(/^Chargement(?:\s|…|\.)/i.test((node.textContent||"").trim())){
    node.textContent="Données indisponibles. Vérifiez vos autorisations puis réessayez avec le bouton « Vérifier ».";
    node.classList.add("empty");
   }
