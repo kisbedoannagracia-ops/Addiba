@@ -9,3 +9,9 @@ main{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 button,input,select,textarea{font:inherit}
 input,select,textarea{max-width:100%}
 @media(max-width:600px){.finance-nav{gap:4px;margin-top:2px;padding-bottom:2px}.finance-nav a{padding:8px 9px;font-size:11px}.top{padding-left:14px;padding-right:14px}}
+/* Password fields with accessible visibility toggle */
+.password-field{display:flex;align-items:stretch;gap:8px}
+.password-field input{min-width:0;flex:1}
+.password-toggle{flex:0 0 auto;min-width:88px;padding:0 12px;border:1px solid #d7dfeb;border-radius:9px;background:#f5f7fb;color:#101f3c;font:700 12px Inter,Arial,sans-serif;cursor:pointer}
+.password-toggle:hover{border-color:#20bd83;background:#eaf8f2}
+.password-toggle:focus-visible{outline:3px solid #20bd8370;outline-offset:3px}
