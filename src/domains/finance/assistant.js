@@ -1,5 +1,6 @@
 import { financeSupabase } from "/Addiba/src/domains/finance/client.js";
 const $=id=>document.getElementById(id);
+const withTimeout=(promise,message,ms=15000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(message)),ms))]);
 const fmt=(v,c)=>new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(v)+" "+c;
 const add=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const messages=$("assistantMessages");
@@ -42,9 +43,9 @@ async function start(){
  document.querySelectorAll("[data-question]").forEach(button=>button.addEventListener("click",()=>{const input=$("assistantQuestion");input.value=button.dataset.question;$("assistantForm").requestSubmit();}));
  $("assistantForm").addEventListener("submit",e=>{e.preventDefault();const input=$("assistantQuestion"),q=input.value.trim(),topic=$("assistantCategory")?.value||"Question générale";if(!q)return;say("user",topic+" — "+q);say("assistant",answer(q));input.value="";});
  say("assistant","Bienvenue dans l’espace central ADDIBA FINANCE. Tu peux poser tes questions sur WALLET, PAY, CARDS, BUSINESS, les transferts, bénéficiaires, factures, budgets, dépenses, rapports, comptes, offres, pays et sécurité. Les questions générales sont accessibles sans connexion. Pour consulter des données financières personnelles, connecte-toi : seules les données autorisées de ton compte pourront être chargées. Je ne réalise aucune opération financière.");
- const {data:{user},error}=await financeSupabase.auth.getUser();
+ const {data:{user},error}=await withTimeout(financeSupabase.auth.getUser(),"La vérification de session prend trop de temps.");
  if(error||!user){$("assistantAnalysis").hidden=true;return;}
- const {data:accounts,error:ae}=await financeSupabase.from("finance_accounts").select("id,owner_user_id,display_name,currency_code,status").eq("owner_user_id",user.id).eq("status","active").order("created_at",{ascending:false});
+ const {data:accounts,error:ae}=await withTimeout(financeSupabase.from("finance_accounts").select("id,owner_user_id,display_name,currency_code,status").eq("owner_user_id",user.id).eq("status","active").order("created_at",{ascending:false}),"Le chargement des comptes prend trop de temps.");
  if(ae){$("assistantAnalysis").hidden=true;say("assistant","La conversation reste disponible, mais je ne peux pas charger les comptes pour le moment.");return;}
  snapshot.accounts=(accounts||[]).filter(a=>a.owner_user_id===user.id&&a.status==="active");
  const sel=$("assistantAccount"),loadButton=$("assistantLoad");
