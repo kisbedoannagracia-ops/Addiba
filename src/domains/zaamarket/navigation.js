@@ -1,15 +1,15 @@
 (() => {
   "use strict";
   const LINKS = [
-    ["Accueil", "/pages/zaamarket/index.html"],
-    ["À propos", "/pages/zaamarket/apropos.html"],
-    ["Catégories", "/pages/zaamarket/categories.html"],
-    ["Notre approche", "/pages/zaamarket/approche.html"],
-    ["Services", "/pages/zaamarket/services.html"],
-    ["Vendeurs", "/pages/zaamarket/vendeurs.html"],
-    ["Mon panier", "/pages/zaamarket/panier.html"],
-    ["Espace vendeur", "/pages/zaamarket/espace-vendeur.html"],
-    ["Groupe ADDIBA", "/index.html"]
+    ["Accueil", "/Addiba/pages/zaamarket/index.html"],
+    ["À propos", "/Addiba/pages/zaamarket/apropos.html"],
+    ["Catégories", "/Addiba/pages/zaamarket/categories.html"],
+    ["Notre approche", "/Addiba/pages/zaamarket/approche.html"],
+    ["Services", "/Addiba/pages/zaamarket/services.html"],
+    ["Vendeurs", "/Addiba/pages/zaamarket/vendeurs.html"],
+    ["Mon panier", "/Addiba/pages/zaamarket/panier.html"],
+    ["Espace vendeur", "/Addiba/pages/zaamarket/espace-vendeur.html"],
+    ["Groupe ADDIBA", "/Addiba/index.html"]
   ];
 
   function init() {
@@ -27,7 +27,7 @@
 
     const logo = document.createElement("a");
     logo.className = "logo";
-    logo.href = "/pages/zaamarket/index.html";
+    logo.href = "/Addiba/pages/zaamarket/index.html";
     logo.setAttribute("aria-label", "ZAAMARKET, accueil");
     logo.append(document.createTextNode("ZAA"));
     const accent = document.createElement("span");
@@ -49,7 +49,7 @@
 
     const internal = document.body?.dataset.zaamarketInternal === "true";
     const pageLinks = internal
-      ? [...LINKS, ["Catalogue", "/pages/zaamarket/gestion.html"], ["Commandes", "/pages/zaamarket/commandes.html"], ["Retour espace fondateur", "/pages/app/espace-fondateur.html"]]
+      ? [...LINKS, ["Catalogue", "/Addiba/pages/zaamarket/gestion.html"], ["Commandes", "/Addiba/pages/zaamarket/commandes.html"], ["Retour espace fondateur", "/Addiba/pages/app/espace-fondateur.html"]]
       : LINKS;
 
     for (const [label, href] of pageLinks) {

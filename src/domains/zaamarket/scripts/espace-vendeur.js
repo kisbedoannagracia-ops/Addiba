@@ -1,4 +1,4 @@
-import { supabase } from "/src/core/supabase-client.js";
+import { supabase } from "/Addiba/src/core/supabase-client.js";
 const $=id=>document.getElementById(id);
 let user=null, companies=[], partnerships=[], brandId=null;
 const say=(text,type="info")=>{const n=$("notice");n.textContent=text;n.className="notice show "+type};
@@ -82,7 +82,7 @@ $("productForm").addEventListener("submit",async event=>{
 });
 $("category").add(new Option("Chargement…",""));
 const {data:auth,error:authError}=await supabase.auth.getUser();
-if(authError||!auth.user){$("session").innerHTML='<p>Connectez-vous avec votre compte entreprise pour continuer.</p><a class="button" href="/pages/auth/connexion.html">Se connecter</a> <a class="button secondary" href="/pages/auth/inscription.html">Créer un compte</a>';}
+if(authError||!auth.user){$("session").innerHTML='<p>Connectez-vous avec votre compte entreprise pour continuer.</p><a class="button" href="/Addiba/pages/auth/connexion.html">Se connecter</a> <a class="button secondary" href="/Addiba/pages/auth/inscription.html">Créer un compte</a>';}
 else{
  user=auth.user;$("session").textContent="Connecté : "+(user.email||"compte authentifié");
  try{

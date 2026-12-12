@@ -1,4 +1,4 @@
-import {financeSupabase} from "/src/domains/finance/client.js";
+import {financeSupabase} from "/Addiba/src/domains/finance/client.js";
 const form=document.getElementById("signup"),msg=document.getElementById("message"),btn=document.getElementById("submit");
 const value=id=>document.getElementById(id).value.trim();
 form.addEventListener("submit",async e=>{
@@ -9,7 +9,7 @@ form.addEventListener("submit",async e=>{
   localStorage.setItem("finance_pending_request",JSON.stringify(request));
   const {data,error}=await financeSupabase.auth.signUp({email:value("email"),password:document.getElementById("password").value,options:{data:{full_name:request.legal_name,finance_account_type:request.account_type,country_code:request.country_code,currency_code:request.currency_code,contact_phone:request.contact_phone}}});
   if(error)throw error;
-  if(data.session){location.href="/pages/finance/espace.html";return;}
+  if(data.session){location.href="/Addiba/pages/finance/espace.html";return;}
   msg.textContent="Accès créé. Vérifie ton e-mail pour confirmer ton adresse. Tes informations de demande sont aussi associées à ton accès : après confirmation de ton e-mail, connecte-toi pour reprendre ta demande.";msg.hidden=false;
   btn.textContent="Accès créé";
  }catch(err){localStorage.removeItem("finance_pending_request");msg.textContent=err.message||"Inscription impossible. Vérifie les informations.";msg.hidden=false;btn.disabled=false;btn.textContent="Créer mon accès";}

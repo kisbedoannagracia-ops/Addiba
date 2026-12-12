@@ -1,4 +1,4 @@
-import { supabase } from "/src/core/supabase-client.js";
+import { supabase } from "/Addiba/src/core/supabase-client.js";
 
 const CART_KEY = "za_cart_v1";
 const CHECKOUT_KEY = "za_checkout_key_v1";
@@ -22,7 +22,7 @@ function cartTotal(){
 }
 function renderCart(){
  const host=$("cart-items");
- if(!cart.length){host.innerHTML='<p class="empty">Ton panier est vide. <a href="/pages/zaamarket/categories.html">Découvrir le catalogue</a></p>';$("cart-total").textContent=money(0);$("checkout-button").disabled=true;return;}
+ if(!cart.length){host.innerHTML='<p class="empty">Ton panier est vide. <a href="/Addiba/pages/zaamarket/categories.html">Découvrir le catalogue</a></p>';$("cart-total").textContent=money(0);$("checkout-button").disabled=true;return;}
  host.innerHTML=cart.map(item=>{
   const p=products.find(x=>x.id===item.id);
   if(!p)return '<article class="cart-row unavailable"><div><strong>Produit indisponible</strong><p>Référence '+safe(item.id)+'</p></div><button type="button" data-remove="'+safe(item.id)+'">Retirer</button></article>';

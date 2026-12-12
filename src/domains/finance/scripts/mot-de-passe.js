@@ -1,4 +1,4 @@
-import {financeSupabase} from "/src/domains/finance/client.js";
+import {financeSupabase} from "/Addiba/src/domains/finance/client.js";
 const form=document.getElementById("resetForm"),msg=document.getElementById("message"),save=document.getElementById("save");
 function show(text){msg.textContent=text;msg.hidden=false;}
 let ready=false;

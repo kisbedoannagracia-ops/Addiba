@@ -1,4 +1,4 @@
-import {financeSupabase} from "/src/domains/finance/client.js";
+import {financeSupabase} from "/Addiba/src/domains/finance/client.js";
 const $=id=>document.getElementById(id);
 const statusLabel={pending:"En attente de validation",active:"Actif",restricted:"Restreint",suspended:"Suspendu",closed:"Fermé"};
 let selected=null;
@@ -27,7 +27,7 @@ async function choose(account,entries){
 }
 async function start(){
  const {data:{user},error:authError}=await financeSupabase.auth.getUser();
- if(authError||!user){location.href="/pages/finance/connexion.html";return;}
+ if(authError||!user){location.href="/Addiba/pages/finance/connexion.html";return;}
  $("welcome").textContent="Connecté : "+(user.email||"compte ADDIBA FINANCE");
  const {data:accounts,error}=await financeSupabase.from("finance_accounts").select("id,display_name,account_type,country_code,currency_code,status,created_at").order("created_at",{ascending:false});
  if(error){show("Impossible de charger tes comptes : "+error.message);return;}

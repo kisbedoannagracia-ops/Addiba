@@ -1,4 +1,4 @@
-import {financeSupabase} from "/src/domains/finance/client.js";
+import {financeSupabase} from "/Addiba/src/domains/finance/client.js";
 
 const $=id=>document.getElementById(id);
 const moduleName=document.body.dataset.module;
@@ -27,7 +27,7 @@ function empty(root,message){
 }
 async function start(){
   const {data:{user},error:authError}=await financeSupabase.auth.getUser();
-  if(authError||!user){location.replace("/pages/finance/connexion.html");return;}
+  if(authError||!user){location.replace("/Addiba/pages/finance/connexion.html");return;}
   $("welcome").textContent="Connecté : "+(user.email||"compte ADDIBA FINANCE");
 
   const {data:accounts,error}=await financeSupabase
