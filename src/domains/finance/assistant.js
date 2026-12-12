@@ -1,4 +1,4 @@
-import { financeSupabase } from "/src/domains/finance/client.js";
+import { financeSupabase } from "/Addiba/src/domains/finance/client.js";
 const $=id=>document.getElementById(id);
 const fmt=(v,c)=>new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(v)+" "+c;
 const add=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
