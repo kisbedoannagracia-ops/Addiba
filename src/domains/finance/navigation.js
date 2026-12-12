@@ -40,7 +40,7 @@
 
   for (const [label, file] of links) {
     const link = document.createElement("a");
-    link.href = "/pages/finance/" + file;
+    link.href = "/Addiba/pages/finance/" + file;
     link.textContent = label;
     if (file === current) {
       link.setAttribute("aria-current", "page");
