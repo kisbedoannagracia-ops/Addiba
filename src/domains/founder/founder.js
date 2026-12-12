@@ -3,7 +3,18 @@ import { bindPeopleForms, loadLeaders, loadEmployees } from "/Addiba/src/domains
 const $ = (s) => document.querySelector(s);
 const notice = $("#notice");
 const say = (msg, ok=false) => { notice.textContent=msg; notice.className="notice show"+(ok?" success":""); };
-const fail = (e) => { console.error("ADDIBA · erreur du tableau de bord fondateur :", e); const detail = [e?.message, e?.details, e?.hint, e?.code].filter(Boolean).join(" · "); say(detail ? "Action impossible. Détail technique : " + detail : "Action impossible. Vérifiez les informations et les autorisations, puis réessayez."); };
+const fail = (e) => {
+ console.error("ADDIBA · erreur du tableau de bord fondateur :", e);
+ // Ne jamais laisser un indicateur « Chargement… » affiché indéfiniment.
+ // Si une requête Supabase échoue, la vue active affiche un état explicite.
+ document.querySelectorAll(".view.active [id]").forEach(node=>{
+  if(/^Chargement(?:\s|…|\.)/i.test((node.textContent||"").trim())){
+   node.textContent="Données indisponibles. Vérifiez vos autorisations puis réessayez avec le bouton « Vérifier ».";
+   node.classList.add("empty");
+  }
+ });
+ say("Certaines données n'ont pas pu être chargées. Vérifiez votre connexion et les autorisations de votre compte, puis réessayez.");
+};
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date = (v) => v ? new Date(v+"T00:00:00").toLocaleDateString("fr-FR") : "—";
 const money = (v) => Number(v||0).toLocaleString("fr-FR")+" FCFA";
