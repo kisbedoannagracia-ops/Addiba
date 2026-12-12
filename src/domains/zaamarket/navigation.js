@@ -9,6 +9,7 @@
     ["Vendeurs", "/Addiba/pages/zaamarket/vendeurs.html"],
     ["Mon panier", "/Addiba/pages/zaamarket/panier.html"],
     ["Espace vendeur", "/Addiba/pages/zaamarket/espace-vendeur.html"],
+    ["Inscrire mon entreprise", "/Addiba/pages/auth/inscription.html"],
     ["Groupe ADDIBA", "/Addiba/index.html"]
   ];
 

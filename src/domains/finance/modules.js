@@ -117,6 +117,11 @@ async function start(){
     }
   }
 }
+const moduleTimeout=setTimeout(()=>{
+  const root=$("moduleContent");
+  if(root&&root.textContent.trim()==="Chargement…")empty(root,"Le chargement prend trop de temps. Vérifie ta connexion, puis actualise la page.");
+  for(const id of ["metricOne","metricTwo"]){const metric=$(id);if(metric&&metric.textContent==="—")metric.textContent="Indisponible";}
+},15000);
 start().catch(error=>{
   console.error("ADDIBA FINANCE module:",error);
   const root=$("moduleContent");
@@ -124,4 +129,4 @@ start().catch(error=>{
   for(const id of ["metricOne","metricTwo"]){const metric=$(id);if(metric&&metric.textContent==="—")metric.textContent="Indisponible";}
   const notice=document.querySelector(".module-notice");
   if(notice){notice.setAttribute("role","status");notice.setAttribute("aria-live","polite");}
-});
+}).finally(()=>clearTimeout(moduleTimeout));
