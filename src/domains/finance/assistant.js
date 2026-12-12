@@ -40,14 +40,27 @@ function answer(question){
 }
 async function start(){
  document.querySelectorAll("[data-question]").forEach(button=>button.addEventListener("click",()=>{const input=$("assistantQuestion");input.value=button.dataset.question;$("assistantForm").requestSubmit();}));
- $("assistantForm").addEventListener("submit",e=>{e.preventDefault();const input=$("assistantQuestion"),q=input.value.trim();if(!q)return;say("user",q);say("assistant",answer(q));input.value="";});
+ $("assistantForm").addEventListener("submit",e=>{e.preventDefault();const input=$("assistantQuestion"),q=input.value.trim(),topic=$("assistantCategory")?.value||"Question générale";if(!q)return;say("user",topic+" — "+q);say("assistant",answer(q));input.value="";});
  say("assistant","Bienvenue dans l’espace central ADDIBA FINANCE. Tu peux poser tes questions sur WALLET, PAY, CARDS, BUSINESS, les transferts, bénéficiaires, factures, budgets, dépenses, rapports, comptes, offres, pays et sécurité. Les questions générales sont accessibles sans connexion. Pour consulter des données financières personnelles, connecte-toi : seules les données autorisées de ton compte pourront être chargées. Je ne réalise aucune opération financière.");
  const {data:{user},error}=await financeSupabase.auth.getUser();
  if(error||!user){$("assistantAnalysis").hidden=true;return;}
- const {data:accounts,error:ae}=await financeSupabase.from("finance_accounts").select("id,owner_user_id,display_name,currency_code,status").order("created_at",{ascending:false});
+ const {data:accounts,error:ae}=await financeSupabase.from("finance_accounts").select("id,owner_user_id,display_name,currency_code,status").eq("owner_user_id",user.id).eq("status","active").order("created_at",{ascending:false});
  if(ae){$("assistantAnalysis").hidden=true;say("assistant","La conversation reste disponible, mais je ne peux pas charger les comptes pour le moment.");return;}
- snapshot.accounts=accounts||[];
- const sel=$("assistantAccount");for(const a of snapshot.accounts){const o=add("option","",a.display_name+" · "+a.currency_code+" · "+a.status);o.value=a.id;sel.append(o);}
- $("assistantLoad").addEventListener("click",async()=>{const account=snapshot.accounts.find(a=>a.id===sel.value);if(!account){say("assistant","Choisis un compte autorisé.");return;}const {data,error}=await financeSupabase.from("finance_ledger_entries").select("id,entry_side,amount,currency_code,entry_status,description,effective_at").eq("account_id",account.id).eq("entry_status","posted").order("effective_at",{ascending:false}).limit(500);if(error){say("assistant","Je ne peux pas lire ce registre avec les autorisations actuelles.");return;}snapshot.entries=data||[];snapshot.currency=account.currency_code||"XOF";analyze();say("assistant","Analyse terminée à partir de "+snapshot.entries.length+" écritures comptabilisées du compte "+account.display_name+".");});
+ snapshot.accounts=(accounts||[]).filter(a=>a.owner_user_id===user.id&&a.status==="active");
+ const sel=$("assistantAccount"),loadButton=$("assistantLoad");
+ if(!snapshot.accounts.length){
+  sel.replaceChildren(add("option","","Aucun compte actif autorisé pour le moment"));
+  sel.disabled=true;loadButton.disabled=true;
+  const insight=$("assistantInsight");insight.replaceChildren(
+   add("h2","","Aucun compte à analyser"),
+   add("p","","Ton accès client est reconnu, mais aucun compte ADDIBA FINANCE actif n'est encore associé à ton profil. Dépose d'abord une demande d'ouverture et attends sa validation."),
+   add("a","assistant-account-link","Ouvrir mon espace et demander un compte")
+  );
+  insight.querySelector("a").href="/Addiba/pages/finance/espace.html";
+  return;
+ }
+ for(const a of snapshot.accounts){const o=add("option","",a.display_name+" · "+a.currency_code);o.value=a.id;sel.append(o);}
+ loadButton.disabled=false;
+ loadButton.addEventListener("click",async()=>{const account=snapshot.accounts.find(a=>a.id===sel.value);if(!account){say("assistant","Choisis un compte autorisé.");return;}const {data,error}=await financeSupabase.from("finance_ledger_entries").select("id,entry_side,amount,currency_code,entry_status,description,effective_at").eq("account_id",account.id).eq("entry_status","posted").order("effective_at",{ascending:false}).limit(500);if(error){say("assistant","Je ne peux pas lire ce registre avec les autorisations actuelles.");return;}snapshot.entries=data||[];snapshot.currency=account.currency_code||"XOF";analyze();say("assistant","Analyse terminée à partir de "+snapshot.entries.length+" écritures comptabilisées du compte "+account.display_name+".");});
 }
 start().catch(err=>{console.error(err);say("assistant","L'assistant ne peut pas charger ton espace. Vérifie ta connexion et tes autorisations.");});
