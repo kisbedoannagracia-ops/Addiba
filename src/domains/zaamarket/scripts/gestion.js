@@ -1,4 +1,4 @@
-import { supabase } from "/src/core/supabase-client.js";
+import { supabase } from "/Addiba/src/core/supabase-client.js";
 const $=id=>document.getElementById(id);
 const message=(text,type="info")=>{const el=$("message");el.textContent=text;el.className="message show "+type};
 const slugify=value=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,100);
@@ -6,9 +6,9 @@ const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<
 let founderId=null,brandId=null,brandStatus=null,categoryRows=[];
 async function authorize(){
  const {data:{user},error}=await supabase.auth.getUser();
- if(error||!user){location.replace("/pages/auth/connexion.html");return false}
+ if(error||!user){location.replace("/Addiba/pages/auth/connexion.html");return false}
  const {data:profile,error:pe}=await supabase.from("profils").select("role").eq("id",user.id).single();
- if(pe||profile?.role!=="fondateur"){await supabase.auth.signOut();location.replace("/pages/auth/connexion.html");return false}
+ if(pe||profile?.role!=="fondateur"){await supabase.auth.signOut();location.replace("/Addiba/pages/auth/connexion.html");return false}
  founderId=user.id;
  const {data:brands,error:be}=await supabase.from("marques").select("id,nom,statut").ilike("nom","ZAAMARKET");
  if(be||!brands?.length){message("La marque ZAAMARKET est introuvable. Aucune modification n'a été effectuée.","error");return false}
