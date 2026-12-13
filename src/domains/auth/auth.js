@@ -245,6 +245,7 @@ if (registerForm) {
 
 const loginForm = $("#login-form");
 if (loginForm) {
+  loginForm.dataset.authModuleReady = "true";
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = loginForm.querySelector("button[type=submit]");
