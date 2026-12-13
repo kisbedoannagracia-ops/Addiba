@@ -26,11 +26,16 @@ button:disabled{opacity:.6;cursor:wait}.notice{margin-top:14px;padding:12px;bord
 <button id="send" type="submit">Recevoir mon lien sécurisé</button>
 </form>
 <form id="password-form" hidden>
-<label for="password">Nouveau mot de passe (8 caractères minimum)</label>
-<input id="password" type="password" autocomplete="new-password" minlength="8" required>
+<label for="password">Nouveau mot de passe (6 caractères minimum)</label>
+<input id="password" type="password" autocomplete="new-password" minlength="6" required>
 <label for="confirm">Confirmer le nouveau mot de passe</label>
-<input id="confirm" type="password" autocomplete="new-password" minlength="8" required>
+<input id="confirm" type="password" autocomplete="new-password" minlength="6" required>
+<button id="reauth-send" type="button">Recevoir le code de confirmation</button>
+<div id="nonce-area" hidden>
+<label for="nonce">Code de confirmation reçu par e-mail</label>
+<input id="nonce" type="text" inputmode="numeric" autocomplete="one-time-code" required>
 <button id="save" type="submit">Enregistrer le mot de passe</button>
+</div>
 </form>
 <p id="notice" class="notice" role="status" aria-live="polite"></p>
 <p class="links"><a href="/Addiba/pages/auth/connexion.html">Retour à ADDIBA</a> · <a href="/Addiba/pages/finance/connexion.html">ADDIBA FINANCE</a></p>
@@ -44,14 +49,17 @@ const passwordForm=document.getElementById("password-form");
 const emailInput=document.getElementById("email");
 const notice=document.getElementById("notice");
 const send=document.getElementById("send");
+const reauthSend=document.getElementById("reauth-send");
 const save=document.getElementById("save");
+const nonceArea=document.getElementById("nonce-area");
+const nonceInput=document.getElementById("nonce");
 function show(message){notice.textContent=message;}
 const {data:{session},error:sessionError}=await supabase.auth.getSession();
 if(sessionError) show("Impossible de vérifier le lien. Demande un nouveau lien sécurisé.");
 if(session){
   emailForm.hidden=true;
   passwordForm.hidden=false;
-  show("Adresse vérifiée. Choisis maintenant ton nouveau mot de passe.");
+  show("Adresse vérifiée. Choisis ton mot de passe, puis demande le code de confirmation.");
 }
 emailForm.addEventListener("submit",async event=>{
   event.preventDefault();
@@ -65,17 +73,32 @@ emailForm.addEventListener("submit",async event=>{
   }catch(error){show("Envoi impossible : "+(error?.message||"réessaie plus tard."));}
   finally{send.disabled=false;send.textContent="Recevoir mon lien sécurisé";}
 });
+reauthSend.addEventListener("click",async()=>{
+  reauthSend.disabled=true;reauthSend.textContent="Envoi en cours…";
+  try{
+    const {data:{session:activeSession},error:authError}=await supabase.auth.getSession();
+    if(authError||!activeSession) throw new Error("Le lien sécurisé a expiré. Demande-en un nouveau.");
+    const {error}=await supabase.auth.reauthenticate();
+    if(error) throw error;
+    nonceArea.hidden=false;
+    nonceInput.required=true;
+    show("Un code de confirmation vient d'être demandé. Consulte l'e-mail associé à ton compte, puis saisis ce code ici.");
+  }catch(error){show("Impossible d'envoyer le code : "+(error?.message||"réessaie."));}
+  finally{reauthSend.disabled=false;reauthSend.textContent="Renvoyer le code de confirmation";}
+});
 passwordForm.addEventListener("submit",async event=>{
   event.preventDefault();
   const password=document.getElementById("password").value;
   const confirm=document.getElementById("confirm").value;
-  if(password.length<8){show("Le mot de passe doit contenir au moins 8 caractères.");return;}
+  const nonce=nonceInput.value.trim();
+  if(password.length<6){show("Le mot de passe doit contenir au moins 6 caractères.");return;}
   if(password!==confirm){show("Les deux mots de passe ne correspondent pas.");return;}
+  if(!nonce){show("Saisis le code de confirmation reçu par e-mail.");return;}
   save.disabled=true;save.textContent="Enregistrement…";
   try{
     const {data:{session:activeSession},error:authError}=await supabase.auth.getSession();
     if(authError||!activeSession) throw new Error("Le lien sécurisé a expiré. Demande-en un nouveau.");
-    const {error}=await supabase.auth.updateUser({password});
+    const {error}=await supabase.auth.updateUser({password,nonce});
     if(error) throw error;
     await supabase.auth.signOut();
     show("Mot de passe enregistré. Tu peux maintenant te connecter avec ce même mot de passe sur ADDIBA et ADDIBA FINANCE.");
