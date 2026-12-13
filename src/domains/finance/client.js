@@ -10,11 +10,17 @@ try {
   try {
     supabaseModule = await import("https://esm.sh/@supabase/supabase-js@2");
   } catch (fallbackError) {
-    console.error("ADDIBA FINANCE: impossible de charger Supabase depuis les deux CDN.", {
-      primaryError,
-      fallbackError
-    });
-    throw new Error("Le service de connexion ne peut pas être chargé. Vérifie ta connexion Internet puis réessaie.");
+    console.warn("ADDIBA FINANCE: esm.sh indisponible, tentative sur un troisième CDN.", fallbackError);
+    try {
+      supabaseModule = await import("https://unpkg.com/@supabase/supabase-js@2?module");
+    } catch (lastError) {
+      console.error("ADDIBA FINANCE: impossible de charger Supabase depuis les trois CDN.", {
+        primaryError,
+        fallbackError,
+        lastError
+      });
+      throw new Error("Le service de connexion ne peut pas être chargé. Vérifie ta connexion Internet puis réessaie.");
+    }
   }
 }
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "/Addiba/src/core/supabase-config.js";
