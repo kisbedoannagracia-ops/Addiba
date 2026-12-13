@@ -13,6 +13,51 @@
 <label for="password">Mot de passe</label><input id="password" name="password" type="password" autocomplete="current-password" required>
 <div id="notice" class="notice" role="status" aria-live="polite"></div><button type="submit">Se connecter</button></form>
 <p class="links"><a href="/Addiba/pages/auth/configurer-mot-de-passe.html">Rétablir / configurer mon mot de passe</a></p>
-<p class="links">Vous représentez une entreprise ? <a href="/Addiba/pages/auth/inscription.html">Inscrire mon entreprise</a></p></section><p class="foot">ADDIBA — Un groupe. Plusieurs marques. Une vision commune.</p></main><script type="module" src="/Addiba/src/domains/auth/auth.js"></script><script src="/Addiba/src/shared/pwa/addiba-pwa.js?v=20261201-bottom-right-visible" defer></script>
+<p class="links">Vous représentez une entreprise ? <a href="/Addiba/pages/auth/inscription.html">Inscrire mon entreprise</a></p></section><p class="foot">ADDIBA — Un groupe. Plusieurs marques. Une vision commune.</p></main><script type="module" src="/Addiba/src/domains/auth/auth.js"></script>
+<script>
+window.addEventListener("load", function () {
+  const form = document.getElementById("login-form");
+  if (!form || form.dataset.authModuleReady === "true" || form.dataset.restFallbackReady === "true") return;
+  form.dataset.restFallbackReady = "true";
+  const notice = document.getElementById("notice");
+  const button = form.querySelector('button[type="submit"]');
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (button) { button.disabled = true; button.textContent = "Connexion…"; }
+    if (notice) { notice.textContent = "Connexion sécurisée en cours…"; notice.className = "notice show"; }
+    try {
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+      const response = await fetch("https://anvbmvrsvulcikkewzrz.supabase.co/auth/v1/token?grant_type=password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": "sb_publishable_jMVDUGXVl_9m5F0wHTyTmw_oQxNRq9-" },
+        body: JSON.stringify({ email, password })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.msg || result.message || "Identifiants incorrects ou connexion indisponible.");
+      const storageKey = "sb-anvbmvrsvulcikkewzrz-auth-token";
+      localStorage.setItem(storageKey, JSON.stringify({
+        access_token: result.access_token, token_type: result.token_type || "bearer",
+        expires_in: result.expires_in, expires_at: Math.floor(Date.now()/1000) + (result.expires_in || 3600),
+        refresh_token: result.refresh_token, user: result.user
+      }));
+      const profileResponse = await fetch("https://anvbmvrsvulcikkewzrz.supabase.co/rest/v1/profils?select=role&id=eq." + encodeURIComponent(result.user.id), {
+        headers: { "apikey": "sb_publishable_jMVDUGXVl_9m5F0wHTyTmw_oQxNRq9-", "Authorization": "Bearer " + result.access_token }
+      });
+      const profiles = profileResponse.ok ? await profileResponse.json() : [];
+      if (profiles[0] && profiles[0].role === "fondateur") {
+        location.href = "/Addiba/pages/app/espace-fondateur.html";
+        return;
+      }
+      if (notice) { notice.textContent = "Connexion réussie. Votre session est enregistrée. Rechargez la page pour ouvrir votre espace."; notice.className = "notice show success"; }
+    } catch (error) {
+      if (notice) { notice.textContent = error.message || "La connexion n'a pas abouti. Vérifiez votre réseau."; notice.className = "notice show"; }
+    } finally {
+      if (button) { button.disabled = false; button.textContent = "Se connecter"; }
+    }
+  });
+  if (notice) { notice.textContent = "Mode de secours activé pour rétablir la connexion."; notice.className = "notice show"; }
+});
+</script><script src="/Addiba/src/shared/pwa/addiba-pwa.js?v=20261201-bottom-right-visible" defer></script>
   <script src="/Addiba/src/shared/pwa/addiba-navigation.js?v=20261130-menu-4" defer></script>
 </body></html>
