@@ -1,4 +1,4 @@
-import { financeSupabase } from "/Addiba/src/domains/finance/client.js";
+import { financeSupabase } from "/Addiba/src/domains/finance/client.js?v=20261213cdn3";
 
 const form = document.getElementById("loginForm");
 const msg = document.getElementById("message");
