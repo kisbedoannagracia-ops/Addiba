@@ -37,8 +37,8 @@ function bindNav(){
  document.querySelectorAll("[data-refresh]").forEach(b=>b.addEventListener("click",()=>loadView(b.dataset.refresh)));
  $("#logout-button").addEventListener("click",async()=>{await supabase.auth.signOut();location.href="/Addiba/pages/auth/connexion.html";});
 }
-async function openView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#view-title").textContent=({overview:"Vue générale",companies:"Gestion des entreprises",brands:"Gestion des marques",projects:"Gestion des projets",finance:"Suivi financier",documents:"Documents",messages:"Messages reçus",login:"Connexion",email:"Adresse e-mail",reports:"Rapports",security:"Sécurité",direction:"Direction du groupe",rh:"Ressources humaines"})[name]||name;await loadView(name);}
-async function loadView(name){try{if(name==="overview")await loadOverview();if(name==="companies")await loadCompanies();if(name==="brands")await loadBrands();if(name==="direction")await loadLeaders();if(name==="rh")await loadEmployees();if(name==="projects")await loadProjects();if(name==="finance")await loadFinance();if(name==="documents")await loadDocuments();if(name==="messages")await loadMessages();if(name==="login")await loadLogin();if(name==="email")await loadEmailSettings();if(name==="reports")await loadReports();if(name==="security")await loadSecurity();}catch(e){fail(e);}}
+async function openView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#view-title").textContent=({overview:"Vue générale",companies:"Gestion des entreprises",brands:"Gestion des marques",projects:"Gestion des projets",finance:"Suivi financier",documents:"Documents",messages:"Messages reçus",login:"Connexion",reports:"Rapports",security:"Sécurité",direction:"Direction du groupe",rh:"Ressources humaines"})[name]||name;await loadView(name);}
+async function loadView(name){try{if(name==="overview")await loadOverview();if(name==="companies")await loadCompanies();if(name==="brands")await loadBrands();if(name==="direction")await loadLeaders();if(name==="rh")await loadEmployees();if(name==="projects")await loadProjects();if(name==="finance")await loadFinance();if(name==="documents")await loadDocuments();if(name==="messages")await loadMessages();if(name==="login")await loadLogin();if(name==="reports")await loadReports();if(name==="security")await loadSecurity();}catch(e){fail(e);}}
 async function loadOverview(){
  const [allProjectsResult]=await Promise.all([supabase.from("projets").select("id,statut")]);
  if(allProjectsResult.error)throw allProjectsResult.error;
@@ -162,39 +162,6 @@ async function loadLogin(){
  const expiry=session?.expires_at?new Date(session.expires_at*1000).toLocaleString("fr-FR"):"—";
  $("#login-content").innerHTML='<article class="info-card"><span>Compte connecté</span><strong>'+esc(user?.email||"—")+'</strong><small>Identifiant : '+esc(user?.id||"—")+'</small></article><article class="info-card"><span>État de session</span><strong class="status-online">Session active</strong><small>Expiration estimée : '+esc(expiry)+'</small></article><article class="info-card"><span>Compte créé le</span><strong>'+esc(created)+'</strong><small>Authentification gérée par Supabase Auth</small></article>';
 }
-async function loadEmailSettings(){
- const {data:{user},error}=await supabase.auth.getUser();
- if(error)throw error;
- const node=$("#email-settings");
- if(!user||!node)throw new Error("Session utilisateur introuvable. Reconnectez-vous.");
- const current=String(user.email||"");
- const pending=String(user.new_email||"");
- node.innerHTML='<div class="email-current"><span>Adresse actuellement utilisée</span><strong>'+esc(current||"—")+'</strong></div>'
-  +(pending?'<div class="email-pending"><strong>Changement en attente</strong><p>Une demande de changement vers '+esc(pending)+' est déjà en attente de confirmation. Vérifiez les boîtes de réception concernées.</p></div>':'')
-  +'<form id="email-change-form" class="email-change-form"><label for="new-login-email">Nouvelle adresse e-mail</label><input id="new-login-email" name="email" type="email" autocomplete="email" maxlength="254" required value="'+esc(pending||current)+'"><p class="email-help">Après l’envoi, Supabase peut demander une confirmation à l’adresse actuelle et à la nouvelle adresse. Le changement ne sera effectif qu’après les confirmations requises.</p><button class="primary" type="submit">Envoyer la demande de changement</button></form><div class="security-note"><strong>Important</strong><p>Ne vous déconnectez pas avant d’avoir terminé les confirmations. N’envoyez jamais votre mot de passe ni un code de vérification à quelqu’un.</p></div>';
- const form=$("#email-change-form");
- form?.addEventListener("submit",async event=>{
-  event.preventDefault();
-  const button=form.querySelector("button[type=submit]");
-  const next=String(new FormData(form).get("email")||"").trim().toLowerCase();
-  if(!next||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next)){say("Saisissez une adresse e-mail valide.");return;}
-  if(next===current){say("Cette adresse est déjà celle de votre compte ADDIBA.",true);return;}
-  button.disabled=true;button.textContent="Envoi en cours…";
-  try{
-   const {data,error:updateError}=await supabase.auth.updateUser({email:next});
-   if(updateError)throw updateError;
-   const requested=data?.user?.new_email||next;
-   say("Demande envoyée pour "+requested+". Consultez votre ancienne et votre nouvelle boîte e-mail et suivez les liens de confirmation Supabase.",true);
-   await loadEmailSettings();
-  }catch(error){
-   console.error("ADDIBA · changement d’adresse e-mail :",error);
-   say(error?.message||"Impossible d’envoyer la demande. Vérifiez votre session et réessayez.");
-  }finally{
-   if(button.isConnected){button.disabled=false;button.textContent="Envoyer la demande de changement";}
-  }
- });
-}
-
 async function loadReports(){
  const [co,br,pr,em]=await Promise.all([
   supabase.from("entreprises").select("id,statut"),
