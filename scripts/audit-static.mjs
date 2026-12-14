@@ -129,7 +129,7 @@ for (const file of htmlFiles) {
     ids.add(match[1]);
   }
 
-  const hasStylesheet = /<link\b[^>]*\brel\s*=\s*["'][^"']*stylesheet[^"']*["']/i.test(source); || /<style\b[^>]*>[\s\S]*?<\/style\s*>/i.test(source);
+  const hasStylesheet = /<link\b[^>]*\brel\s*=\s*["'][^"']*stylesheet[^"']*["']/i.test(source) || /<style\b[^>]*>[\s\S]*?<\/style\s*>/i.test(source);
   const isRedirect = /http-equiv\s*=\s*["']refresh["']/i.test(source);
   if (!hasStylesheet && !isRedirect) {
     pagesWithoutStylesheet++;
