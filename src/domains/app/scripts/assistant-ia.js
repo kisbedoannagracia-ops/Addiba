@@ -50,8 +50,15 @@ form.addEventListener("submit", async (event) => {
   const waiting = addBubble("Je prépare une réponse…", "assistant");
 
   try {
+    const history = [...conversation.querySelectorAll(".bubble")]
+      .filter((bubble) => !bubble.classList.contains("error") && !bubble.textContent.includes("Je prépare une réponse…"))
+      .slice(-10)
+      .map((bubble) => ({
+        role: bubble.classList.contains("user") ? "user" : "assistant",
+        content: bubble.textContent.trim()
+      }));
     const { data, error } = await supabase.functions.invoke("addiba-ai-assistant", {
-      body: { message }
+      body: { message, history }
     });
     waiting.remove();
     if (error) {
