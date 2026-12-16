@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101f3c">
+<title>Assistant IA | ADDIBA</title>
+<link rel="stylesheet" href="/Addiba/src/domains/app/styles/assistant-ia.css?v=1">
+</head>
+<body>
+<header class="ai-header">
+  <a class="brand" href="/Addiba/">ADDIBA<span>.</span></a>
+  <a class="back" href="/Addiba/">Retour à ADDIBA</a>
+</header>
+<main class="ai-shell">
+  <section class="ai-intro">
+    <span class="eyebrow">ASSISTANT INTELLIGENT ADDIBA</span>
+    <h1>Comment pouvons-nous vous aider&nbsp;?</h1>
+    <p>Posez vos questions sur ADDIBA, ses services, ses marques, ses projets, l’entrepreneuriat et les solutions destinées aux particuliers et aux entreprises.</p>
+  </section>
+  <section class="chat-card" aria-label="Conversation avec l'assistant ADDIBA">
+    <div class="chat-top">
+      <div class="avatar" aria-hidden="true">A</div>
+      <div><strong>Assistant ADDIBA</strong><small><span class="status-dot"></span> Assistant en ligne lorsque le service est disponible</small></div>
+    </div>
+    <div id="conversation" class="conversation" aria-live="polite" aria-relevant="additions">
+      <article class="bubble assistant">Bonjour ! Je suis l’assistant IA d’ADDIBA. Je peux vous orienter et répondre à vos questions générales. Que souhaitez-vous savoir ?</article>
+    </div>
+    <div id="notice" class="notice" role="status"></div>
+    <form id="chat-form" class="composer">
+      <label class="sr-only" for="message">Votre message</label>
+      <textarea id="message" name="message" rows="1" maxlength="4000" placeholder="Écrivez votre question…" required></textarea>
+      <button id="send" type="submit" aria-label="Envoyer le message"><span>Envoyer</span><b aria-hidden="true">➤</b></button>
+    </form>
+    <p class="privacy">Ne partagez jamais votre mot de passe, code PIN, code de validation ou clé API. L’assistant ne réalise aucun paiement ni transfert.</p>
+  </section>
+  <p class="auth-hint" id="auth-hint">Pour utiliser l’assistant, connectez-vous à votre compte ADDIBA.</p>
+  <a class="login-link" id="login-link" href="/Addiba/pages/auth/connexion.html">Se connecter à ADDIBA</a>
+</main>
+<script type="module" src="/Addiba/src/domains/app/scripts/assistant-ia.js?v=1"></script>
+</body>
+</html>
