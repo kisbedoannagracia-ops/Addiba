@@ -4,7 +4,7 @@ const fmt=(v,c)=>new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format
 const add=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const messages=$("assistantMessages");
 let snapshot={accounts:[],entries:[],currency:"XOF",credits:0,debits:0};
-function say(role,text){const item=add("article","assistant-message "+role);item.append(add("strong","",role==="user"?"Vous":"ADDIBA IA"),add("p","",text));messages.append(item);messages.scrollTop=messages.scrollHeight;}
+function say(role,text){const item=add("article","assistant-message "+role);item.append(add("strong","",role==="user"?"Vous":"ADDIBA IA"),add("p","",text));messages.append(item);messages.scrollTop=messages.scrollHeight;return item;}
 function analyze(){
  const rows=snapshot.entries, credits=rows.filter(x=>x.entry_side==="credit").reduce((s,x)=>s+(Number(x.amount)||0),0),debits=rows.filter(x=>x.entry_side==="debit").reduce((s,x)=>s+(Number(x.amount)||0),0);
  snapshot.credits=credits;snapshot.debits=debits;
@@ -19,31 +19,35 @@ function analyze(){
  insight.append(add("p","",possible?"Certains libellés et montants se répètent. Vérifie les justificatifs et références avant de conclure à un doublon.":"Aucun doublon évident n'a été détecté dans les écritures chargées. Cela ne remplace pas un contrôle antifraude."));
  insight.append(add("p","assistant-footnote","Analyse informative basée uniquement sur les écritures posted accessibles. Elle ne constitue ni une validation comptable ni un conseil d'investissement."));
 }
-function answer(question){
- const q=question.toLowerCase(), net=snapshot.credits-snapshot.debits;
- if(/solde|combien|argent|balance/.test(q))return "Les écritures comptabilisées chargées montrent "+fmt(snapshot.credits,snapshot.currency)+" d'entrées et "+fmt(snapshot.debits,snapshot.currency)+" de sorties, soit une variation nette de "+fmt(net,snapshot.currency)+". Ce calcul n'est pas un solde bancaire certifié.";
- if(/dépense|depense|sortie|coût|cout/.test(q))return "Les sorties comptabilisées visibles totalisent "+fmt(snapshot.debits,snapshot.currency)+". Pour analyser une dépense, vérifie son justificatif, sa catégorie, son approbation et son rapprochement.";
- if(/revenu|entrée|entree|encaissement/.test(q))return "Les entrées comptabilisées visibles totalisent "+fmt(snapshot.credits,snapshot.currency)+". Seules les écritures réellement inscrites au registre sont prises en compte.";
- if(/transfert|envoyer|mobile money|banque/.test(q))return "Les transferts ne sont pas exécutés par l'assistant. Un transfert futur devra vérifier le titulaire, l'éligibilité du pays, le bénéficiaire, les frais, les limites et une validation indépendante.";
- if(/facture|taxe|tva/.test(q))return "Tu peux préparer un aperçu de facture dans le module Factures. Le numéro officiel, le taux de taxe et la conformité doivent être validés selon la réglementation du pays avant émission.";
- if(/budget|prévision|prevision|dépasse|depasse/.test(q))return "Pour piloter un budget, compare séparément le prévu, l'engagé et le réel rapproché. N'intègre pas une demande non approuvée ou une dépense non rapprochée dans le réalisé.";
- if(/bénéficiaire|beneficiaire|fraude|sécurité|securite/.test(q))return "Un bénéficiaire doit être vérifié indépendamment. Masque ses coordonnées, contrôle tout changement par un second canal et n'envoie jamais de code de validation à un tiers.";
- if(/rôle|role|propriétaire|administrateur|opérateur|consultation/.test(q))return "Le modèle de droits est : Propriétaire (gouvernance), Administrateur (membres et paramètres autorisés), Opérateur (préparation), Consultation (lecture seule). Les droits effectifs doivent toujours être vérifiés côté serveur.";
- if(/frais|commission|tarif|prix/.test(q))return "Les tarifs définitifs ne sont pas encore publiés comme tarifs actifs. Ils dépendront des pays, devises, partenaires et services effectivement activés.";
- if(/pays|zone|aes|uemoa|cedeao|international|devise/.test(q))return "Le périmètre de conception couvre l'AES, l'UEMOA, la CEDEAO et une extension internationale. Les services ne sont pas encore disponibles partout : l'activation se fera pays par pays selon les partenaires et autorisations.";
- if(/inscription|ouvrir|creation de compte/.test(q))return "Utilise « Créer un compte » et renseigne des informations exactes. Les fonctions financières réelles resteront soumises aux contrôles d'identité et de conformité.";
- if(/mot de passe|connexion|otp|code|securite|fraude/.test(q))return "Protège ton compte avec un mot de passe unique. Ne communique jamais ton mot de passe ni un code OTP, même à une personne se présentant comme un agent ADDIBA.";
- if(/support|aide|contact|reclamation|probleme/.test(q))return "Pour une demande liée à ton compte, consulte le Centre d'aide et les coordonnées officielles. Ne partage ici aucun mot de passe, code OTP ou numéro complet de carte.";
- if(/role|proprietaire|administrateur|operateur|consultation/.test(q))return "Les rôles prévus sont : Propriétaire (gouvernance), Administrateur (membres et paramètres autorisés), Opérateur (préparation) et Consultation (lecture seule). Les droits effectifs doivent être contrôlés côté serveur.";
- if(/ia|intelligence artificielle|assistant/.test(q))return "Cet espace central répond actuellement grâce à une base de connaissances et des analyses automatiques limitées. Il n'est pas encore relié à un modèle d'IA générative et n'envoie aucune donnée financière à un service IA tiers.";
- return "Je peux répondre sur WALLET, PAY, CARDS, BUSINESS, transferts, bénéficiaires, factures, budgets, dépenses, rapports, frais, pays, devises, inscription et sécurité. Reformule ta question ou utilise les questions fréquentes. Ne partage jamais de mot de passe ni de code OTP.";
+let authenticated = false;
+const chatHistory = [];
+function showLoginPrompt(){
+ const p=say("assistant","Connecte-toi à ton compte ADDIBA FINANCE pour utiliser l'assistant IA.");
+ const link=add("a","assistant-login-link","Ouvrir la connexion ADDIBA FINANCE");
+ link.href="/Addiba/pages/finance/index.html";
+ p.append(link);
+}
+async function askAI(question){
+ const previous=chatHistory.slice(-6);
+ const {data,error}=await financeSupabase.functions.invoke("addiba-finance-ai-assistant",{
+  body:{message:question,history:previous}
+ });
+ if(error||!data||typeof data.answer!=="string"||!data.answer.trim()){
+  const message=typeof data?.error==="string"?data.error:"Le service IA est momentanément indisponible. Vérifie la connexion et réessaie.";
+  say("assistant",message);
+  return;
+ }
+ say("assistant",data.answer.trim());
+ chatHistory.push({role:"user",content:question},{role:"assistant",content:data.answer.trim()});
+ if(chatHistory.length>12)chatHistory.splice(0,chatHistory.length-12);
 }
 async function start(){
  document.querySelectorAll("[data-question]").forEach(button=>button.addEventListener("click",()=>{const input=$("assistantQuestion");input.value=button.dataset.question;$("assistantForm").requestSubmit();}));
- $("assistantForm").addEventListener("submit",e=>{e.preventDefault();const input=$("assistantQuestion"),q=input.value.trim();if(!q)return;say("user",q);say("assistant",answer(q));input.value="";});
- say("assistant","Bienvenue dans l’espace central ADDIBA FINANCE. Tu peux poser tes questions sur WALLET, PAY, CARDS, BUSINESS, les transferts, bénéficiaires, factures, budgets, dépenses, rapports, comptes, offres, pays et sécurité. Les questions générales sont accessibles sans connexion. Pour consulter des données financières personnelles, connecte-toi : seules les données autorisées de ton compte pourront être chargées. Je ne réalise aucune opération financière.");
+ $("assistantForm").addEventListener("submit",async e=>{e.preventDefault();const input=$("assistantQuestion"),button=$("assistantForm").querySelector("button"),q=input.value.trim();if(!q)return;say("user",q);input.value="";if(!authenticated){showLoginPrompt();return;}button.disabled=true;button.textContent="Réponse…";const waiting=say("assistant","…");try{await askAI(q);}catch(err){console.error(err);say("assistant","Impossible de joindre le service IA. Réessaie dans quelques instants.");}finally{waiting.remove();button.disabled=false;button.textContent="Envoyer";}});
+ say("assistant","Bienvenue dans l’assistant IA ADDIBA FINANCE. Connecte-toi pour poser tes questions. Les analyses de tes écritures restent séparées : les données financières de ton espace ne sont pas envoyées au modèle IA. Je ne réalise aucune opération financière.");
  const {data:{user},error}=await financeSupabase.auth.getUser();
- if(error||!user){$("assistantAnalysis").hidden=true;return;}
+ if(error||!user){authenticated=false;$("assistantAnalysis").hidden=true;return;}
+ authenticated=true;
  const {data:accounts,error:ae}=await financeSupabase.from("finance_accounts").select("id,owner_user_id,display_name,currency_code,status").order("created_at",{ascending:false});
  if(ae){$("assistantAnalysis").hidden=true;say("assistant","La conversation reste disponible, mais je ne peux pas charger les comptes pour le moment.");return;}
  snapshot.accounts=accounts||[];
