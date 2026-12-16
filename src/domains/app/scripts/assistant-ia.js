@@ -47,7 +47,7 @@ form.addEventListener("submit", async (event) => {
   input.value = "";
   send.disabled = true;
   input.disabled = true;
-  const waiting = addBubble("Je prépare une réponse…", "assistant");
+  const waiting = addBubble("···", "assistant", "typing");
 
   try {
     const history = [...conversation.querySelectorAll(".bubble")]
