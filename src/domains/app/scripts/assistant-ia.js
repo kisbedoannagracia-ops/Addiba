@@ -51,7 +51,7 @@ form.addEventListener("submit", async (event) => {
 
   try {
     const history = [...conversation.querySelectorAll(".bubble")]
-      .slice(0, -1)
+      .slice(0, -2)
       .filter((bubble) => !bubble.classList.contains("error") && !bubble.textContent.includes("Je prépare une réponse…"))
       .slice(-10)
       .map((bubble) => ({
