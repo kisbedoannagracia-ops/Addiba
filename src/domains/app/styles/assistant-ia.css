@@ -1,0 +1,31 @@
+:root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172b49;background:#f5f7fb;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#101f3c 0,#101f3c 250px,#f5f7fb 250px)}
+.ai-header{height:72px;max-width:1080px;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+.brand{color:#fff;text-decoration:none;font-weight:900;font-size:25px;letter-spacing:.04em}.brand span{color:#20bd83}
+.back{color:#e8eef8;text-decoration:none;font-size:14px;font-weight:650}
+.ai-shell{width:min(820px,calc(100% - 28px));margin:34px auto 60px}
+.ai-intro{color:#fff;text-align:center;margin:0 auto 26px;max-width:700px}
+.eyebrow{font-size:11px;letter-spacing:.18em;font-weight:800;color:#20bd83}
+.ai-intro h1{font-size:clamp(27px,5vw,40px);line-height:1.12;margin:12px 0}
+.ai-intro p{font-size:15px;line-height:1.65;color:#dce5f2;margin:0}
+.chat-card{background:#fff;border:1px solid #e3e9f1;border-radius:18px;box-shadow:0 18px 55px rgba(8,25,52,.14);overflow:hidden}
+.chat-top{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid #edf0f5}
+.avatar{width:42px;height:42px;border-radius:14px;background:#101f3c;color:#20bd83;display:grid;place-items:center;font-weight:900;font-size:22px}
+.chat-top strong{display:block;color:#142746}.chat-top small{display:block;margin-top:4px;color:#68778c;font-size:12px}
+.status-dot{display:inline-block;width:7px;height:7px;background:#20bd83;border-radius:50%;margin-right:5px}
+.conversation{height:min(48vh,430px);min-height:260px;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:13px;background:#fbfcfe}
+.bubble{max-width:88%;padding:13px 15px;border-radius:15px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.assistant{align-self:flex-start;background:#eef3f8;color:#1a2e4c;border-bottom-left-radius:5px}
+.bubble.user{align-self:flex-end;background:#101f3c;color:#fff;border-bottom-right-radius:5px}
+.bubble.error{background:#fff0ef;color:#8e2b24}
+.composer{display:flex;gap:10px;align-items:flex-end;padding:14px;border-top:1px solid #edf0f5}
+.composer textarea{flex:1;resize:vertical;min-height:48px;max-height:140px;padding:13px 14px;border:1px solid #d8e0eb;border-radius:12px;font:inherit;font-size:14px;outline:none}
+.composer textarea:focus{border-color:#20bd83;box-shadow:0 0 0 3px rgba(32,189,131,.13)}
+.composer button{height:48px;border:0;border-radius:12px;background:#20bd83;color:#08213a;padding:0 17px;font-weight:800;cursor:pointer}
+.composer button:disabled{opacity:.55;cursor:wait}.composer button b{margin-left:7px}
+.privacy{margin:0;padding:0 18px 17px;color:#738198;font-size:11px;line-height:1.5}
+.notice,.auth-hint{text-align:center;font-size:13px;color:#53637a;line-height:1.5}.notice:empty{display:none}.notice{padding:8px 16px;color:#a13c31}
+.auth-hint{margin:18px 0 8px}.login-link{display:block;width:max-content;margin:auto;color:#137b59;font-size:14px;font-weight:800;text-decoration:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:560px){.ai-header{height:62px;padding:0 16px}.ai-shell{margin:25px auto 40px}.ai-intro p{font-size:14px}.conversation{height:48vh;min-height:240px;padding:14px}.composer{padding:10px}.composer button{padding:0 12px}.composer button span{display:none}.privacy{padding:0 13px 14px}}
