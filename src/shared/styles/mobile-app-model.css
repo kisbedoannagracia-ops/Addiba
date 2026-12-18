@@ -298,3 +298,26 @@ button.secondary,.secondary{border-radius:10px}
  body.addiba-home-page>header #main-navigation.is-open{display:flex!important;flex-direction:column!important;align-items:stretch!important}
  body.addiba-home-page>header #main-navigation a{display:flex!important;min-height:42px!important;padding:10px 12px!important;color:#fff!important}
 }
+
+
+/* Correctif final : neutraliser l'ancien positionnement absolu du menu mobile.
+   Ordre visuel voulu : logo ADDIBA — cloche — bouton menu. */
+@media(max-width:760px){
+  body.addiba-home-page>header>.menu-toggle{
+    position:static!important;
+    top:auto!important;
+    right:auto!important;
+    bottom:auto!important;
+    left:auto!important;
+    transform:none!important;
+    inset:auto!important;
+    margin:0!important;
+    order:3!important;
+  }
+  body.addiba-home-page>header>.addiba-notification-wrap{
+    position:relative!important;
+    order:2!important;
+    margin:0 0 0 auto!important;
+    flex:0 0 40px!important;
+  }
+}
