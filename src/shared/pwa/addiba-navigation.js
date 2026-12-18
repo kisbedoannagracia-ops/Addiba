@@ -218,7 +218,7 @@
         container.style.setProperty("box-sizing", "border-box", "important");
 
         // Sur la page Projets, le bouton de menu doit être le premier élément à gauche.
-        const menuOnLeft = document.body.classList.contains("addiba-alteva-layout");
+        const menuOnLeft = location.pathname.endsWith("/pages/group/projets.html");
         toggle.style.setProperty("order", menuOnLeft ? "1" : "3", "important");
         logo.style.setProperty("order", menuOnLeft ? "2" : "1", "important");
         logo.style.setProperty("flex", "0 1 auto", "important");
