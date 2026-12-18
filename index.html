@@ -181,6 +181,7 @@
   const button = document.querySelector('.addiba-notification-button');
   const panel = document.getElementById('addiba-notification-panel');
   if (!button || !panel) return;
+  button.dataset.notificationBound = "1";
   const close = () => { panel.hidden = true; button.setAttribute('aria-expanded', 'false'); };
   button.addEventListener('click', (event) => {
     event.stopPropagation();
