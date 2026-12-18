@@ -1,0 +1,23 @@
+/* ADDIBA — présentation de l’écosystème, responsive mobile-first */
+.ecosystem{padding:clamp(34px,6vw,68px) 6%;background:linear-gradient(180deg,#f5f7fb,#fff)}
+.ecosystem-inner{max-width:1180px;margin:auto}
+.ecosystem-heading{text-align:center;margin:0 auto 28px;max-width:760px}
+.ecosystem-heading .eyebrow{display:inline-flex;padding:7px 13px;border-radius:999px;background:#e5f8f0;color:#08784f;font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.ecosystem-heading h2{margin:14px 0 8px;color:#101f3c;font-size:clamp(26px,4vw,38px);line-height:1.15}
+.ecosystem-heading p{color:#647087}
+.ecosystem-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ecosystem-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:245px;padding:clamp(22px,3vw,32px);border:1px solid #dce5f0;border-radius:22px;background:linear-gradient(145deg,#142d50,#0c1d38);color:#fff;box-shadow:0 18px 42px rgba(16,31,60,.12)}
+.ecosystem-card.finance{background:linear-gradient(145deg,#0d3c3b,#101f3c)}
+.ecosystem-card:after{content:"";position:absolute;width:210px;height:210px;right:-85px;top:-95px;border:1px solid rgba(255,255,255,.17);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025)}
+.ecosystem-card>*{position:relative;z-index:1}
+.ecosystem-symbol{display:grid;place-items:center;width:48px;height:48px;margin-bottom:18px;border-radius:14px;background:#20bd83;color:#082b20;font-size:22px;font-weight:900}
+.ecosystem-card.finance .ecosystem-symbol{background:#d8fff0}
+.ecosystem-card h3{margin:0 0 7px;font-size:25px;letter-spacing:.02em}
+.ecosystem-card p{max-width:440px;margin:0;color:#d5e1ef;font-size:14px}
+.ecosystem-card a{display:inline-flex;align-items:center;gap:9px;width:fit-content;margin-top:auto;padding:11px 16px;border:1px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;text-decoration:none;font-size:13px;font-weight:800}
+.ecosystem-card a:hover{background:#20bd83;border-color:#20bd83;color:#082b20}
+.ecosystem-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.ecosystem-value{padding:15px 12px;border:1px solid #e3eaf2;border-radius:14px;background:#fff;text-align:center;color:#243854;font-size:12px;font-weight:750}
+.ecosystem-value strong{display:block;margin-bottom:3px;color:#108b63;font-size:14px}
+@media(max-width:680px){.ecosystem{padding:38px 5%}.ecosystem-cards{grid-template-columns:1fr}.ecosystem-card{min-height:220px}.ecosystem-values{grid-template-columns:repeat(2,minmax(0,1fr))}.ecosystem-heading{text-align:left}.ecosystem-heading h2{font-size:27px}}
+@media(prefers-reduced-motion:no-preference){.ecosystem-card{transition:transform .2s ease,box-shadow .2s ease}.ecosystem-card:hover{transform:translateY(-3px);box-shadow:0 22px 48px rgba(16,31,60,.17)}}
