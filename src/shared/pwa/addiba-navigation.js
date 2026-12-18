@@ -196,15 +196,16 @@
 
     // Certains anciens gabarits gardent la cloche dans un sous-conteneur.
     // La replacer comme enfant direct garantit que la grille mobile la positionne.
+    const projectsPage = location.pathname.endsWith("/pages/group/projets.html");
     const notification = header.querySelector(".addiba-notification-wrap");
-    if (notification && notification.parentElement !== container) container.insertBefore(notification, toggle);
+    // La page Projets ne comporte volontairement aucune notification.
+    if (projectsPage) notification?.remove();
+    else if (notification && notification.parentElement !== container) container.insertBefore(notification, toggle);
     else if (notification && notification.nextElementSibling !== toggle) container.insertBefore(notification, toggle);
 
-    // Position mobile explicite : logo | notifications | menu.
-    // Les styles inline prioritaires évitent qu'une ancienne feuille CSS
-    // replace la cloche près du logo ou le hamburger ailleurs.
+    // Sur Projets : hamburger à gauche, nom ADDIBA à droite, sans cloche.
     const applyMobileHeaderLayout = () => {
-      const bell = container.querySelector(".addiba-notification-wrap");
+      const bell = projectsPage ? null : container.querySelector(".addiba-notification-wrap");
       if (window.matchMedia("(max-width: 760px)").matches) {
         // Flexbox garantit l'ordre réel gauche-droite, sans dépendre
         // des anciennes grilles ou positions absolues des feuilles CSS.
@@ -212,18 +213,18 @@
         container.style.setProperty("flex-direction", "row", "important");
         container.style.setProperty("flex-wrap", "wrap", "important");
         container.style.setProperty("align-items", "center", "important");
-        container.style.setProperty("justify-content", "flex-start", "important");
-        container.style.setProperty("gap", "30px", "important");
+        container.style.setProperty("justify-content", projectsPage ? "space-between" : "flex-start", "important");
+        container.style.setProperty("gap", projectsPage ? "0" : "30px", "important");
         container.style.setProperty("width", "100%", "important");
         container.style.setProperty("box-sizing", "border-box", "important");
 
         // Sur la page Projets, le bouton de menu doit être le premier élément à gauche.
-        const menuOnLeft = location.pathname.endsWith("/pages/group/projets.html");
+        const menuOnLeft = projectsPage;
         toggle.style.setProperty("order", menuOnLeft ? "1" : "3", "important");
         logo.style.setProperty("order", menuOnLeft ? "2" : "1", "important");
         logo.style.setProperty("flex", "0 1 auto", "important");
         logo.style.setProperty("min-width", "0", "important");
-        logo.style.setProperty("margin", "0", "important");
+        logo.style.setProperty("margin", projectsPage ? "0 0 0 auto" : "0", "important");
 
         if (bell) {
           bell.style.setProperty("display", "block", "important");
