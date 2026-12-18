@@ -206,7 +206,7 @@
     // Sur Projets : hamburger à gauche, nom ADDIBA à droite, sans cloche.
     const applyMobileHeaderLayout = () => {
       const bell = projectsPage ? null : container.querySelector(".addiba-notification-wrap");
-      if (window.matchMedia("(max-width: 760px)").matches) {
+      if (window.matchMedia("(max-width: 1100px)").matches) {
         // Flexbox garantit l'ordre réel gauche-droite, sans dépendre
         // des anciennes grilles ou positions absolues des feuilles CSS.
         container.style.setProperty("display", "flex", "important");
