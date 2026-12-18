@@ -75,41 +75,38 @@
       button.style.setProperty(property, value, "important")
     );
 
-    // Sur mobile, le bouton n'apparaît que dans l'espace libre sous le tableau
-    // de bord, jamais par-dessus les cartes ni la barre de navigation.
+    // Sur mobile, le bouton d'installation est intégré au contenu :
+    // il ne flotte plus au-dessus des cartes ou de la navigation inférieure.
     const syncInstallButton = () => {
-      const dashboard = document.querySelector(".addiba-phone-dashboard");
-      const bottomNav = document.querySelector(".addiba-phone-bottom-nav");
       const isMobile = window.matchMedia("(max-width: 760px)").matches;
-      if (isMobile && dashboard && bottomNav) {
-        const navTop = bottomNav.getBoundingClientRect().top;
-        const dashboardBottom = dashboard.getBoundingClientRect().bottom;
-        const viewportHeight = window.visualViewport?.height || window.innerHeight;
-        const hasClearSpace = dashboardBottom <= navTop - 52;
-        // Calcule la distance réelle entre le bas du viewport et la barre fixe.
-        // Cela évite le chevauchement sur les navigateurs Android avec barres système variables.
-        const navClearance = Math.max(0, viewportHeight - navTop + 10);
-        button.style.setProperty("bottom", "calc(" + navClearance + "px + env(safe-area-inset-bottom, 0px))", "important");
-        button.style.setProperty("opacity", hasClearSpace ? "1" : "0", "important");
-        button.style.setProperty("pointer-events", hasClearSpace ? "auto" : "none", "important");
-        button.setAttribute("aria-hidden", hasClearSpace ? "false" : "true");
-      } else {
-        button.style.setProperty("bottom", "14px", "important");
+      if (isMobile) {
+        const assistant = document.querySelector(".addiba-phone-assistant");
+        const content = document.querySelector(".addiba-phone-content");
+        button.style.setProperty("position", "static", "important");
+        button.style.setProperty("display", "inline-flex", "important");
+        button.style.setProperty("margin", "12px 0 4px", "important");
         button.style.setProperty("opacity", "1", "important");
         button.style.setProperty("pointer-events", "auto", "important");
+        button.style.setProperty("box-shadow", "none", "important");
         button.setAttribute("aria-hidden", "false");
+        if (content && button.parentElement !== content) {
+          if (assistant && assistant.parentElement === content) assistant.insertAdjacentElement("afterend", button);
+          else content.appendChild(button);
+        }
+      } else {
+        button.style.setProperty("position", "fixed", "important");
+        button.style.setProperty("right", "14px", "important");
+        button.style.setProperty("bottom", "14px", "important");
+        button.style.setProperty("margin", "0", "important");
+        button.style.setProperty("opacity", "1", "important");
+        button.style.setProperty("pointer-events", "auto", "important");
+        button.style.setProperty("box-shadow", "0 4px 12px rgba(16,31,60,.18)", "important");
+        button.setAttribute("aria-hidden", "false");
+        if (button.parentElement !== document.body) document.body.appendChild(button);
       }
     };
-    window.addEventListener("scroll", syncInstallButton, { passive: true });
     window.addEventListener("resize", syncInstallButton);
     window.visualViewport?.addEventListener("resize", syncInstallButton);
-    if ("ResizeObserver" in window) {
-      const layoutObserver = new ResizeObserver(syncInstallButton);
-      const dashboard = document.querySelector(".addiba-phone-dashboard");
-      const bottomNav = document.querySelector(".addiba-phone-bottom-nav");
-      if (dashboard) layoutObserver.observe(dashboard);
-      if (bottomNav) layoutObserver.observe(bottomNav);
-    }
 
     button.addEventListener("click", async () => {
       if (installPrompt) {
