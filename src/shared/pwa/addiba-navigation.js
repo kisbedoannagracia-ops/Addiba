@@ -203,7 +203,7 @@
     else if (notification && notification.parentElement !== container) container.insertBefore(notification, toggle);
     else if (notification && notification.nextElementSibling !== toggle) container.insertBefore(notification, toggle);
 
-    // Sur Projets : hamburger à gauche, nom ADDIBA à droite, sans cloche.
+    // Sur Projets : nom ADDIBA à gauche, hamburger à droite, sans cloche.
     const applyMobileHeaderLayout = () => {
       const bell = projectsPage ? null : container.querySelector(".addiba-notification-wrap");
       if (window.matchMedia("(max-width: 1100px)").matches) {
@@ -218,13 +218,13 @@
         container.style.setProperty("width", "100%", "important");
         container.style.setProperty("box-sizing", "border-box", "important");
 
-        // Sur la page Projets, le bouton de menu doit être le premier élément à gauche.
-        const menuOnLeft = projectsPage;
+        // Sur la page Projets, le logo reste à gauche et le bouton de menu à droite.
+        const menuOnLeft = false;
         toggle.style.setProperty("order", menuOnLeft ? "1" : "3", "important");
         logo.style.setProperty("order", menuOnLeft ? "2" : "1", "important");
         logo.style.setProperty("flex", "0 1 auto", "important");
         logo.style.setProperty("min-width", "0", "important");
-        logo.style.setProperty("margin", projectsPage ? "0 0 0 auto" : "0", "important");
+        logo.style.setProperty("margin", "0", "important");
 
         if (bell) {
           bell.style.setProperty("display", "block", "important");
