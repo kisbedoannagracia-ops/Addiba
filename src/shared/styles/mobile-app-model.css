@@ -261,3 +261,8 @@ button.secondary,.secondary{border-radius:10px}
 .addiba-notification-panel{position:absolute;z-index:30;top:calc(100% + 9px);right:0;width:min(270px,calc(100vw - 42px));padding:15px 16px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;color:#526176;box-shadow:0 12px 30px rgba(16,31,60,.16);font-size:13px;line-height:1.5;}
 .addiba-notification-panel[hidden]{display:none!important;}
 @media(max-width:480px){.addiba-phone-welcome{gap:10px;}.addiba-notification-button{width:40px;height:40px;}}
+
+
+/* Positionner la cloche sur la même ligne que le titre de bienvenue. */
+.addiba-phone-welcome .addiba-notification-wrap{position:absolute;top:40px;right:18px;z-index:5;}
+.addiba-phone-welcome .addiba-welcome-copy{padding-right:54px;}
