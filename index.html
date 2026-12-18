@@ -61,6 +61,12 @@
  <div class="addiba-phone-welcome">
   
   <div class="addiba-welcome-copy"><h1>Bonjour !</h1><p>Bienvenue sur votre espace ADDIBA</p></div>
+  <div class="addiba-notification-wrap">
+   <button class="addiba-notification-button" type="button" aria-label="Ouvrir les notifications" aria-expanded="false" aria-controls="addiba-notification-panel">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+   </button>
+   <div class="addiba-notification-panel" id="addiba-notification-panel" hidden role="status">Vous n'avez aucune nouvelle notification.</div>
+  </div>
   <form class="addiba-dashboard-search" action="/Addiba/pages/group/domaines.html" method="get"><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="Rechercher un service, une marque..." aria-label="Rechercher un service ou une marque"></form>
  </div>
  <div class="addiba-phone-content">
@@ -169,6 +175,25 @@
   </nav>
 </footer>
 
+
+<script>
+(() => {
+  const button = document.querySelector('.addiba-notification-button');
+  const panel = document.getElementById('addiba-notification-panel');
+  if (!button || !panel) return;
+  const close = () => { panel.hidden = true; button.setAttribute('aria-expanded', 'false'); };
+  button.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    button.setAttribute('aria-expanded', String(opening));
+  });
+  document.addEventListener('click', (event) => {
+    if (!panel.contains(event.target) && !button.contains(event.target)) close();
+  });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+})();
+</script>
 <script src="/Addiba/src/shared/pwa/addiba-pwa.js?v=20261218-inline-install-1" defer></script>
   <script src="/Addiba/src/shared/pwa/addiba-navigation.js?v=20261218-exact-menu-order-3" defer></script>
 </body>
