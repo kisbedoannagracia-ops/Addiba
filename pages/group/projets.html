@@ -2,6 +2,28 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f3c"><meta name="description" content="Découvrez les projets publiés par ADDIBA, leur progression et les axes de développement du groupe."><title>Nos projets | ADDIBA</title><link rel="stylesheet" href="/Addiba/src/domains/projects/projects.css"><link rel="manifest" href="/Addiba/manifest.webmanifest"><link rel="icon" href="/Addiba/icons/addiba-192.svg" type="image/svg+xml"><link rel="stylesheet" href="/Addiba/src/shared/styles/mobile.css?v=20261201-install-size-4"><link rel="stylesheet" href="/Addiba/src/shared/styles/navigation.css?v=20261130-menu-4">
 <link rel="stylesheet" href="/Addiba/src/shared/styles/layout.css">
   <link rel="stylesheet" href="/Addiba/src/shared/styles/unified-identity.css?v=20261201-identity-1">
+  <style id="projets-home-return-style">
+    .projects-home-return-wrap {
+      padding: 14px 16px 0;
+      background: #f5f7fb;
+    }
+    .projects-home-return {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #101f3c;
+      font-weight: 750;
+      text-decoration: none;
+      padding: 9px 13px;
+      border: 1px solid #d8e1ec;
+      border-radius: 9px;
+      background: #fff;
+    }
+    .projects-home-return:hover {
+      color: #08734d;
+      border-color: #20bd83;
+    }
+  </style>
   <style id="projets-header-alignment-fix">
     /* Corrige aussi le padding du header parent, pas seulement son contenu. */
     body.addiba-alteva-layout > header.addiba-global-header {
@@ -27,6 +49,9 @@
   </style>
 </head>
 <body class="addiba-alteva-layout" data-brand="group"><header><a class="logo" href="/Addiba/index.html">ADDI<span>BA</span></a><nav aria-label="Navigation principale"></nav></header>
+<div class="projects-home-return-wrap">
+  <a class="projects-home-return" href="/Addiba/index.html" aria-label="Retourner à l’accueil ADDIBA">← Retour à l’accueil ADDIBA</a>
+</div>
 <main>
 <section class="hero"><p class="eyebrow">DÉVELOPPEMENT · INNOVATION · IMPACT</p><h1>Construire des projets utiles, étape par étape.</h1><p>Découvrez les initiatives sélectionnées et publiées par la direction du groupe ADDIBA. Les informations affichées évoluent selon l'avancement réel de chaque projet.</p><div class="hero-actions"><a href="#projets" class="primary-link">Découvrir les projets</a><a href="/Addiba/pages/group/contact.html" class="secondary-link">Proposer un partenariat</a></div></section>
 <section class="content intro" id="projets"><div class="section-heading"><p class="eyebrow">PORTFOLIO DU GROUPE</p><h2>Projets publiés</h2><p>Seuls les projets explicitement publiés par le fondateur sont visibles ici.</p></div><div id="projects-state" class="state" role="status" aria-live="polite">Chargement des projets…</div><div id="projects-grid" class="grid"></div></section>
