@@ -45,3 +45,59 @@ button.secondary,.secondary{border-radius:10px}
  .stats>article,.company-stats>article{padding:11px}
  .topbar,.company-topbar{padding:11px}
 }
+
+
+/* ÉCRANS DU MODÈLE ADDIBA : accueil, pilotage fondateur et espace entreprise */
+.addiba-home-page header{min-height:76px}
+.addiba-home-page .logo{gap:11px}
+.addiba-home-page #main-navigation a{padding:10px 12px;border-radius:10px}
+.addiba-home-page #main-navigation a.nav-register{padding:11px 17px}
+.addiba-home-page .hero{min-height:520px;padding-top:clamp(54px,7vw,88px);padding-bottom:clamp(54px,7vw,88px)}
+.addiba-home-page .hero-copy{max-width:680px}
+.addiba-home-page .hero-visual{min-height:360px;border-radius:26px}
+.addiba-home-page .brands,.addiba-home-page .portal-overview{padding-top:64px;padding-bottom:64px}
+.addiba-home-page .brand-grid,.addiba-home-page .portal-grid{gap:18px}
+.addiba-home-page .brand-card,.addiba-home-page .portal-card{padding:25px;min-height:230px}
+.addiba-home-page .founder{padding-top:58px;padding-bottom:62px}
+.addiba-home-page footer{padding-top:34px}
+.addiba-alteva-layout .layout{min-height:100vh}
+.addiba-alteva-layout .sidebar,.addiba-alteva-layout .company-sidebar{width:270px}
+.addiba-alteva-layout .main,.addiba-alteva-layout .company-main{padding:26px;gap:18px}
+.addiba-alteva-layout .welcome,.addiba-alteva-layout .company-welcome{padding:28px}
+.addiba-alteva-layout .executive-unified{border:1px solid #dce5ef;border-radius:22px;background:linear-gradient(145deg,#fff,#f3f7fb);box-shadow:0 12px 30px #14284a0c;overflow:hidden}
+.addiba-alteva-layout .executive-topline,.addiba-alteva-layout .executive-foot{padding:14px 20px;color:#53647b;font-size:11px;font-weight:800;letter-spacing:.09em}
+.addiba-alteva-layout .executive-core{min-height:340px}
+.addiba-alteva-layout .core-center{box-shadow:0 12px 36px #101f3c25}
+.addiba-alteva-layout .stats>article,.addiba-alteva-layout .company-stats>article{padding:19px;min-height:112px}
+.addiba-alteva-layout .panel,.addiba-alteva-layout .company-card{padding:21px}
+.addiba-alteva-layout .panel-head,.addiba-alteva-layout .company-card-head{gap:14px}
+.addiba-alteva-layout input,.addiba-alteva-layout select,.addiba-alteva-layout textarea{border:1px solid #d9e2ed;border-radius:10px;min-height:44px;padding:11px 13px;max-width:100%}
+.addiba-alteva-layout button,.addiba-alteva-layout .company-primary,.addiba-alteva-layout .company-secondary{min-height:42px;border-radius:10px}
+.addiba-alteva-layout .table-wrap,.addiba-alteva-layout .company-table-wrap{overflow-x:auto;border-radius:12px}
+@media(max-width:760px){
+ .addiba-home-page header{padding:12px 16px;min-height:66px}
+ .addiba-home-page .hero{grid-template-columns:1fr;min-height:0;padding:38px 22px 30px;gap:26px}
+ .addiba-home-page .hero h1{font-size:clamp(34px,9vw,46px)}
+ .addiba-home-page .hero-visual{min-height:245px}
+ .addiba-home-page .brand-grid,.addiba-home-page .portal-grid{grid-template-columns:1fr;gap:13px}
+ .addiba-home-page .brands,.addiba-home-page .portal-overview{padding:42px 18px}
+ .addiba-home-page .brand-card,.addiba-home-page .portal-card{min-height:0;padding:21px}
+ .addiba-alteva-layout .layout,.addiba-alteva-layout .company-shell{display:block}
+ .addiba-alteva-layout .sidebar,.addiba-alteva-layout .company-sidebar{width:100%;position:relative;max-height:none;padding:14px}
+ .addiba-alteva-layout .sidebar nav,.addiba-alteva-layout .company-sidebar nav{max-height:0;overflow:hidden;transition:max-height .25s ease}
+ .addiba-alteva-layout .sidebar:has(.sidebar-toggle[aria-expanded="true"]) nav,.addiba-alteva-layout .company-sidebar:has(.company-menu-toggle[aria-expanded="true"]) nav{max-height:70vh;overflow-y:auto}
+ .addiba-alteva-layout .main,.addiba-alteva-layout .company-main{padding:12px!important}
+ .addiba-alteva-layout .topbar,.addiba-alteva-layout .company-topbar{position:relative;top:auto;border-radius:14px}
+ .addiba-alteva-layout .welcome,.addiba-alteva-layout .company-welcome{padding:20px!important}
+ .addiba-alteva-layout .executive-core{min-height:260px;transform:scale(.92);transform-origin:center}
+ .addiba-alteva-layout .executive-topline,.addiba-alteva-layout .executive-foot{padding:11px 13px;letter-spacing:.04em}
+ .addiba-alteva-layout .stats,.addiba-alteva-layout .company-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .addiba-alteva-layout .panel,.addiba-alteva-layout .company-card{padding:15px}
+ .addiba-alteva-layout .form-grid,.addiba-alteva-layout .company-form{grid-template-columns:1fr}
+ .addiba-alteva-layout .form-grid .wide,.addiba-alteva-layout .company-form .company-wide{grid-column:auto}
+}
+@media(max-width:390px){
+ .addiba-home-page .hero{padding:32px 17px 24px}
+ .addiba-alteva-layout .executive-core{min-height:220px;transform:scale(.82)}
+ .addiba-alteva-layout .stats,.addiba-alteva-layout .company-stats{gap:8px}
+}
