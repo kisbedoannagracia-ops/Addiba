@@ -192,6 +192,56 @@
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Ouvrir le menu");
 
+    // Position mobile explicite : logo | notifications | menu.
+    // Les styles inline prioritaires évitent qu'une ancienne feuille CSS
+    // replace la cloche près du logo ou le hamburger ailleurs.
+    const applyMobileHeaderLayout = () => {
+      const items = [container, logo, container.querySelector(".addiba-notification-wrap"), toggle, nav];
+      const props = ["display","grid-template-columns","grid-template-rows","align-items","column-gap","row-gap","width","grid-column","grid-row","justify-self","position","inset","transform","margin","min-width","flex","order"];
+      if (window.matchMedia("(max-width: 760px)").matches) {
+        container.style.setProperty("display", "grid", "important");
+        container.style.setProperty("grid-template-columns", "minmax(0,1fr) 42px 42px", "important");
+        container.style.setProperty("grid-template-rows", "auto auto", "important");
+        container.style.setProperty("align-items", "center", "important");
+        container.style.setProperty("column-gap", "8px", "important");
+        container.style.setProperty("row-gap", "6px", "important");
+        container.style.setProperty("width", "100%", "important");
+        logo.style.setProperty("grid-column", "1", "important");
+        logo.style.setProperty("grid-row", "1", "important");
+        logo.style.setProperty("justify-self", "start", "important");
+        logo.style.setProperty("min-width", "0", "important");
+        logo.style.setProperty("margin", "0", "important");
+        const bell = container.querySelector(".addiba-notification-wrap");
+        if (bell) {
+          bell.style.setProperty("grid-column", "2", "important");
+          bell.style.setProperty("grid-row", "1", "important");
+          bell.style.setProperty("justify-self", "center", "important");
+          bell.style.setProperty("position", "relative", "important");
+          bell.style.setProperty("inset", "auto", "important");
+          bell.style.setProperty("transform", "none", "important");
+          bell.style.setProperty("width", "42px", "important");
+          bell.style.setProperty("min-width", "42px", "important");
+          bell.style.setProperty("margin", "0", "important");
+          bell.style.setProperty("order", "initial", "important");
+          bell.style.setProperty("flex", "none", "important");
+        }
+        toggle.style.setProperty("grid-column", "3", "important");
+        toggle.style.setProperty("grid-row", "1", "important");
+        toggle.style.setProperty("justify-self", "end", "important");
+        toggle.style.setProperty("position", "relative", "important");
+        toggle.style.setProperty("inset", "auto", "important");
+        toggle.style.setProperty("transform", "none", "important");
+        toggle.style.setProperty("margin", "0", "important");
+        toggle.style.setProperty("order", "initial", "important");
+        nav.style.setProperty("grid-column", "1 / -1", "important");
+        nav.style.setProperty("grid-row", "2", "important");
+        nav.style.setProperty("width", "100%", "important");
+      } else {
+        for (const el of items) if (el) for (const prop of props) el.style.removeProperty(prop);
+      }
+    };
+    applyMobileHeaderLayout();
+
     document.querySelectorAll(".addiba-phone-menu-toggle").forEach(phoneToggle => {
       if (phoneToggle.dataset.menuForwardBound) return;
       phoneToggle.dataset.menuForwardBound = "1";
@@ -294,6 +344,7 @@
       });
 
       window.addEventListener("resize", () => {
+        applyMobileHeaderLayout();
         if (window.matchMedia("(min-width: 1101px)").matches) close();
         else if (toggle.getAttribute("aria-expanded") === "true") {
           nav.style.setProperty("display", "flex", "important");
