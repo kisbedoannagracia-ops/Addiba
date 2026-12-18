@@ -234,3 +234,8 @@ button.secondary,.secondary{border-radius:10px}
   body.addiba-home-page .addiba-phone-spaces small{font-size:.61rem}
   body.addiba-home-page .addiba-phone-bottom-nav a{font-size:.62rem}
 }
+
+/* En-tête mobile : logo officiel existant + nom ADDIBA, sans préfixe GROUPE */
+.addiba-phone-brand{display:flex;align-items:center;gap:10px;min-height:50px}
+.addiba-phone-brand>svg{display:block;width:48px;height:48px;flex:0 0 48px}
+.addiba-phone-brand>strong{display:block;color:#fff;font-size:1.65rem;font-weight:850;letter-spacing:-.035em;line-height:1}
