@@ -7,7 +7,7 @@
   // Navigation par domaine. Les pages déclarent leur domaine via data-brand.
   const GLOBAL = [
     ["Accueil", "/Addiba/index.html#accueil"], ["À propos", "/Addiba/pages/group/a-propos.html"],
-    ["Nos marques", "/Addiba/index.html#marques"], ["Tous les domaines", "/Addiba/pages/group/domaines.html"],
+    ["Nos marques", "/Addiba/index.html#marques"],
     ["ADDIBA FINANCE", "https://kisbedoannagracia-ops.github.io/ADDIBA-FINANCE/"],
     ["Tous les domaines", "/Addiba/pages/group/domaines.html"],
     ["Assistant IA", "/Addiba/pages/app/assistant-ia.html"],
