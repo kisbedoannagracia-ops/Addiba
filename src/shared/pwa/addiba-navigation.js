@@ -217,14 +217,17 @@
         container.style.setProperty("width", "100%", "important");
         container.style.setProperty("box-sizing", "border-box", "important");
 
-        logo.style.setProperty("order", "1", "important");
+        // Sur la page Projets, le bouton de menu doit être le premier élément à gauche.
+        const menuOnLeft = document.body.classList.contains("addiba-alteva-layout");
+        toggle.style.setProperty("order", menuOnLeft ? "1" : "3", "important");
+        logo.style.setProperty("order", menuOnLeft ? "2" : "1", "important");
         logo.style.setProperty("flex", "0 1 auto", "important");
         logo.style.setProperty("min-width", "0", "important");
         logo.style.setProperty("margin", "0", "important");
 
         if (bell) {
           bell.style.setProperty("display", "block", "important");
-          bell.style.setProperty("order", "2", "important");
+          bell.style.setProperty("order", menuOnLeft ? "3" : "2", "important");
           bell.style.setProperty("flex", "0 0 42px", "important");
           bell.style.setProperty("width", "42px", "important");
           bell.style.setProperty("min-width", "42px", "important");
@@ -235,7 +238,7 @@
           bell.style.setProperty("transform", "none", "important");
         }
 
-        toggle.style.setProperty("order", "3", "important");
+        toggle.style.setProperty("order", menuOnLeft ? "1" : "3", "important");
         toggle.style.setProperty("display", "inline-flex", "important");
         toggle.style.setProperty("flex", "0 0 42px", "important");
         toggle.style.setProperty("width", "42px", "important");
