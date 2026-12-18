@@ -99,7 +99,7 @@
       container.classList.add("addiba-header-inner");
     }
 
-    let logo = container.querySelector(":scope > .logo, :scope > .addiba-global-logo, :scope > a[aria-label*='accueil']");
+    let logo = container.querySelector(":scope > .logo, :scope > .addiba-global-logo, :scope > a[aria-label*='accueil']") || header.querySelector(".logo, .addiba-global-logo, a[aria-label*='accueil']");
     if (!logo) {
       logo = document.createElement("a");
       logo.className = "logo";
@@ -111,6 +111,8 @@
         : brand === "TURINEX" ? 'TURIN<span>EX</span>' : 'ADDI<span>BA</span>';
       container.insertBefore(logo, container.firstChild);
     }
+
+    if (logo.parentElement !== container) container.insertBefore(logo, container.firstChild);
 
     if (brand === "ZAAMARKET") {
       logo.href = sitePath("/Addiba/pages/zaamarket/index.html");
@@ -191,6 +193,12 @@
     toggle.setAttribute("aria-controls", nav.id);
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Ouvrir le menu");
+
+    // Certains anciens gabarits gardent la cloche dans un sous-conteneur.
+    // La replacer comme enfant direct garantit que la grille mobile la positionne.
+    const notification = header.querySelector(".addiba-notification-wrap");
+    if (notification && notification.parentElement !== container) container.insertBefore(notification, toggle);
+    else if (notification && notification.nextElementSibling !== toggle) container.insertBefore(notification, toggle);
 
     // Position mobile explicite : logo | notifications | menu.
     // Les styles inline prioritaires évitent qu'une ancienne feuille CSS
