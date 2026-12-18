@@ -203,6 +203,58 @@
     else if (notification && notification.parentElement !== container) container.insertBefore(notification, toggle);
     else if (notification && notification.nextElementSibling !== toggle) container.insertBefore(notification, toggle);
 
+    // Centre de notifications : panneau accessible et ouverture/fermeture sur toutes les pages publiques.
+    if (notification) {
+      let bellButton = notification.querySelector(".addiba-notification-button, button[aria-label*='notification' i]");
+      if (!bellButton) {
+        bellButton = document.createElement("button");
+        bellButton.type = "button";
+        bellButton.className = "addiba-notification-button";
+        bellButton.setAttribute("aria-label", "Ouvrir les notifications");
+        bellButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>';
+        notification.insertBefore(bellButton, notification.firstChild);
+      }
+      let panel = notification.querySelector(".addiba-notification-panel");
+      if (!panel) {
+        panel = document.createElement("div");
+        panel.className = "addiba-notification-panel";
+        panel.id = "addiba-notification-panel";
+        panel.hidden = true;
+        panel.setAttribute("role", "status");
+        panel.textContent = "Vous n'avez aucune nouvelle notification.";
+        notification.append(panel);
+      }
+      bellButton.setAttribute("aria-expanded", "false");
+      bellButton.setAttribute("aria-controls", panel.id);
+      if (!bellButton.dataset.notificationBound) {
+        bellButton.dataset.notificationBound = "1";
+        const closeNotifications = () => {
+          panel.hidden = true;
+          bellButton.setAttribute("aria-expanded", "false");
+        };
+        bellButton.addEventListener("click", event => {
+          event.stopPropagation();
+          const open = panel.hidden;
+          panel.hidden = !open;
+          bellButton.setAttribute("aria-expanded", String(open));
+        });
+        document.addEventListener("click", event => {
+          if (!notification.contains(event.target)) closeNotifications();
+        });
+        document.addEventListener("keydown", event => {
+          if (event.key === "Escape") closeNotifications();
+        });
+      }
+      Object.assign(panel.style, {
+        position: "absolute", top: "calc(100% + 12px)", right: "0", zIndex: "13000",
+        width: "min(320px, calc(100vw - 32px))", padding: "18px",
+        border: "1px solid rgba(255,255,255,.14)", borderRadius: "12px",
+        background: "#fff", color: "#17233b", boxShadow: "0 14px 36px rgba(0,0,0,.22)",
+        font: "500 14px/1.5 Inter,Arial,sans-serif", textAlign: "left"
+      });
+      notification.style.position = "relative";
+    }
+
     // Sur Projets : nom ADDIBA à gauche, hamburger à droite, sans cloche.
     const applyMobileHeaderLayout = () => {
       const bell = projectsPage ? null : container.querySelector(".addiba-notification-wrap");
