@@ -279,12 +279,12 @@ button.secondary,.secondary{border-radius:10px}
  body.addiba-home-page>header>.logo svg{display:block!important;width:34px!important;height:32px!important;flex:0 0 34px!important}
  body.addiba-home-page>header>.menu-toggle{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  order:2!important;flex:0 0 40px!important;width:40px!important;height:40px!important;
-  min-width:40px!important;min-height:40px!important;margin:0 0 0 auto!important;
+  order:3!important;flex:0 0 40px!important;width:40px!important;height:40px!important;
+  min-width:40px!important;min-height:40px!important;margin:0!important;
   padding:0!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:9px!important;
   background:rgba(255,255,255,.09)!important;color:#fff!important;font-size:23px!important;line-height:1!important;
  }
- body.addiba-home-page>header>.addiba-notification-wrap{display:block!important;order:3!important;margin:0!important;flex:0 0 40px!important}
+ body.addiba-home-page>header>.addiba-notification-wrap{display:block!important;order:2!important;margin:0 0 0 auto!important;flex:0 0 40px!important}
  body.addiba-home-page>header .addiba-notification-button{
   display:grid!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
   border:1px solid rgba(255,255,255,.35)!important;border-radius:9px!important;
