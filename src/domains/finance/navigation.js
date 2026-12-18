@@ -3,6 +3,7 @@
   if (!header || header.querySelector("nav")) return;
 
   const links = [
+    ["Retour à ADDIBA", "/Addiba/index.html"],
     ["Accueil", "index.html"],
     ["Créer un compte", "inscription.html"],
     ["Connexion", "connexion.html"],
@@ -40,7 +41,7 @@
 
   for (const [label, file] of links) {
     const link = document.createElement("a");
-    link.href = "/Addiba/pages/finance/" + file;
+    link.href = file.startsWith("/") ? file : "/Addiba/pages/finance/" + file;
     link.textContent = label;
     if (file === current) {
       link.setAttribute("aria-current", "page");
