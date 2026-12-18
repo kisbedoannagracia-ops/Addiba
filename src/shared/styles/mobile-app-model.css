@@ -193,3 +193,44 @@ button.secondary,.secondary{border-radius:10px}
  body.addiba-home-page .addiba-phone-dashboard,
  body.addiba-home-page .addiba-phone-bottom-nav{display:none!important}
 }
+
+
+/* Finition mobile ADDIBA : réserver la zone de navigation et éviter les chevauchements. */
+@media(max-width:760px){
+  body.addiba-home-page .addiba-phone-dashboard{
+    margin-bottom:112px!important;
+  }
+  body.addiba-home-page .addiba-phone-bottom-nav{
+    min-height:58px;
+    padding-left:max(8px,env(safe-area-inset-left,0px));
+    padding-right:max(8px,env(safe-area-inset-right,0px));
+  }
+  body.addiba-home-page .addiba-phone-bottom-nav a{
+    min-width:0;
+    min-height:42px;
+    justify-content:center;
+    line-height:1.15;
+  }
+  body.addiba-home-page .addiba-phone-section-head{
+    margin-top:22px;
+    margin-bottom:12px;
+  }
+  body.addiba-home-page .addiba-phone-spaces a{
+    min-height:116px;
+    padding:11px 6px;
+  }
+  body.addiba-home-page .addiba-phone-activity>a{
+    min-height:58px;
+    gap:11px;
+  }
+  body.addiba-home-page .addiba-phone-assistant{
+    min-height:58px;
+  }
+}
+@media(max-width:360px){
+  body.addiba-home-page .addiba-phone-content{padding-left:11px;padding-right:11px}
+  body.addiba-home-page .addiba-phone-spaces{gap:6px}
+  body.addiba-home-page .addiba-phone-spaces b{font-size:.72rem}
+  body.addiba-home-page .addiba-phone-spaces small{font-size:.61rem}
+  body.addiba-home-page .addiba-phone-bottom-nav a{font-size:.62rem}
+}
