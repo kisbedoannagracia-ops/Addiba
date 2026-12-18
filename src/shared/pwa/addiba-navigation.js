@@ -7,9 +7,10 @@
   // Navigation par domaine. Les pages déclarent leur domaine via data-brand.
   const GLOBAL = [
     ["Accueil", "/Addiba/index.html#accueil"], ["À propos", "/Addiba/pages/group/a-propos.html"],
-    ["Nos marques", "/Addiba/index.html#marques"], ["Tous les domaines", "/Addiba/pages/group/domaines.html"],
-    ["Assistant IA", "/Addiba/pages/app/assistant-ia.html"],
+    ["Nos marques", "/Addiba/index.html#marques"],
     ["ADDIBA FINANCE", "https://kisbedoannagracia-ops.github.io/ADDIBA-FINANCE/"],
+    ["Tous les domaines", "/Addiba/pages/group/domaines.html"],
+    ["Assistant IA", "/Addiba/pages/app/assistant-ia.html"],
     ["Notre mission", "/Addiba/pages/group/mission.html"], ["Projets", "/Addiba/pages/group/projets.html"],
     ["Espace fondateur", "/Addiba/index.html#fondateur"], ["Espace entreprise", "/Addiba/pages/auth/connexion.html"],
     ["Contact", "/Addiba/pages/group/contact.html"], ["Inscrire mon entreprise", "/Addiba/pages/auth/inscription.html"]
@@ -131,6 +132,7 @@
       link.href = href.startsWith("https://") ? href : sitePath(href);
       if (href.startsWith("https://")) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
       link.textContent = label;
+      if (label === "ADDIBA FINANCE") link.classList.add("nav-platform-finance");
       if (href === "/Addiba/pages/auth/inscription.html") {
         link.classList.add("nav-register");
         link.setAttribute("data-registration-link", "true");
