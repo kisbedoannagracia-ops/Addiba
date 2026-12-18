@@ -7,9 +7,9 @@
   // Navigation par domaine. Les pages déclarent leur domaine via data-brand.
   const GLOBAL = [
     ["Accueil", "/Addiba/index.html#accueil"], ["À propos", "/Addiba/pages/group/a-propos.html"],
-    ["Nos marques", "/Addiba/index.html#marques"], ["Tous les domaines", "/Addiba/pages/group/domaines.html"],
-    ["Assistant IA", "/Addiba/pages/app/assistant-ia.html"],
+    ["Nos marques", "/Addiba/index.html#marques"],
     ["ADDIBA FINANCE", "https://kisbedoannagracia-ops.github.io/ADDIBA-FINANCE/"],
+    ["Tous les domaines", "/Addiba/pages/group/domaines.html"], ["Assistant IA", "/Addiba/pages/app/assistant-ia.html"],
     ["Notre mission", "/Addiba/pages/group/mission.html"], ["Projets", "/Addiba/pages/group/projets.html"],
     ["Espace fondateur", "/Addiba/index.html#fondateur"], ["Espace entreprise", "/Addiba/pages/auth/connexion.html"],
     ["Contact", "/Addiba/pages/group/contact.html"], ["Inscrire mon entreprise", "/Addiba/pages/auth/inscription.html"]
@@ -126,7 +126,14 @@
     const links = brand ? BRAND[brand] : GLOBAL;
     // Les pages publiques du groupe partagent toutes le même menu complet.
     // Les pages de marque conservent leur navigation propre à leur domaine.
-    nav.replaceChildren(...links.map(([label, href]) => {
+    nav.replaceChildren(...links.flatMap(([label, href]) => {
+      const items = [];
+      if (label === "ADDIBA FINANCE") {
+        const heading = document.createElement("span");
+        heading.className = "nav-section-label";
+        heading.textContent = "PLATEFORMES INDÉPENDANTES";
+        items.push(heading);
+      }
       const link = document.createElement("a");
       link.href = href.startsWith("https://") ? href : sitePath(href);
       if (href.startsWith("https://")) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
@@ -135,7 +142,8 @@
         link.classList.add("nav-register");
         link.setAttribute("data-registration-link", "true");
       }
-      return link;
+      items.push(link);
+      return items;
     }));
 
     // Garde-fou : le lien d'inscription doit exister même si une future
