@@ -9,6 +9,7 @@
     ["Accueil", "/Addiba/index.html#accueil"], ["À propos", "/Addiba/pages/group/a-propos.html"],
     ["Nos marques", "/Addiba/index.html#marques"], ["Tous les domaines", "/Addiba/pages/group/domaines.html"],
     ["Assistant IA", "/Addiba/pages/app/assistant-ia.html"],
+    ["ADDIBA FINANCE", "https://kisbedoannagracia-ops.github.io/ADDIBA-FINANCE/"],
     ["Notre mission", "/Addiba/pages/group/mission.html"], ["Projets", "/Addiba/pages/group/projets.html"],
     ["Espace fondateur", "/Addiba/index.html#fondateur"], ["Espace entreprise", "/Addiba/pages/auth/connexion.html"],
     ["Contact", "/Addiba/pages/group/contact.html"], ["Inscrire mon entreprise", "/Addiba/pages/auth/inscription.html"]
@@ -127,7 +128,8 @@
     // Les pages de marque conservent leur navigation propre à leur domaine.
     nav.replaceChildren(...links.map(([label, href]) => {
       const link = document.createElement("a");
-      link.href = sitePath(href);
+      link.href = href.startsWith("https://") ? href : sitePath(href);
+      if (href.startsWith("https://")) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
       link.textContent = label;
       if (href === "/Addiba/pages/auth/inscription.html") {
         link.classList.add("nav-register");
@@ -187,6 +189,12 @@
     toggle.setAttribute("aria-controls", nav.id);
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Ouvrir le menu");
+
+    document.querySelectorAll(".addiba-phone-menu-toggle").forEach(phoneToggle => {
+      if (phoneToggle.dataset.menuForwardBound) return;
+      phoneToggle.dataset.menuForwardBound = "1";
+      phoneToggle.addEventListener("click", () => toggle.click());
+    });
 
     const close = (restoreFocus = false) => {
       nav.classList.remove("is-open", "open");
