@@ -86,3 +86,8 @@
 /finance/wallet.html /pages/finance/wallet.html 301
 /finance/zones.html /pages/finance/zones.html 301
 /àpropos.html /pages/group/a-propos.html 301
+
+# Compatibilité Cloudflare Pages : le dépôt est publié à la racine du domaine,
+# tandis que GitHub Pages conserve le préfixe /Addiba/.
+/Addiba / 200
+/Addiba/* /:splat 200
