@@ -179,3 +179,17 @@ button.secondary,.secondary{border-radius:10px}
 .addiba-phone-bottom-nav{display:none}
 @media(max-width:760px){.addiba-home-page>header{position:relative;min-height:64px;padding:10px 15px}.addiba-home-page>header .logo{font-size:1.05rem}.addiba-home-page>header #main-navigation{display:none}.addiba-home-page>header #main-navigation.is-open{display:flex}.addiba-phone-dashboard{margin:0 auto 84px;border-radius:0 0 22px 22px;border-left:0;border-right:0}.addiba-phone-bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #e0e7f0;background:#fff;box-shadow:0 -5px 18px #10213b12}.addiba-phone-bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#263c59;text-decoration:none;font-size:.68rem;font-weight:700}.addiba-phone-bottom-nav a span{font-size:1.25rem}.addiba-phone-bottom-nav a.active{color:#0ca878}.addiba-home-page .hero.home-hero,.addiba-home-page .app-launcher,.addiba-home-page .brands,.addiba-home-page .portal-overview,.addiba-home-page .founder,.addiba-home-page>main>section[style]{display:none!important}.addiba-home-page footer{padding-bottom:90px}}
 @media(min-width:761px){.addiba-phone-dashboard{max-width:900px}.addiba-phone-welcome{padding:28px 32px}.addiba-phone-content{padding:22px 26px}.addiba-group-banner{min-height:180px}.addiba-phone-spaces a{min-height:140px}}
+
+
+/* Nettoyage de séparation : tableau de bord mobile exclusif à ADDIBA. */
+@media(max-width:760px){
+ body.addiba-home-page>header{display:none!important}
+ body.addiba-home-page>main{margin:0!important;padding:0!important}
+ body.addiba-home-page .addiba-phone-dashboard{display:block!important;margin:0 auto 86px!important;max-width:560px;border-radius:0 0 22px 22px}
+ body.addiba-home-page .addiba-phone-bottom-nav{display:grid!important}
+ body.addiba-home-page>footer{display:none!important}
+}
+@media(min-width:761px){
+ body.addiba-home-page .addiba-phone-dashboard,
+ body.addiba-home-page .addiba-phone-bottom-nav{display:none!important}
+}
