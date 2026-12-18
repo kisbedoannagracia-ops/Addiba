@@ -84,8 +84,12 @@
       if (isMobile && dashboard && bottomNav) {
         const navTop = bottomNav.getBoundingClientRect().top;
         const dashboardBottom = dashboard.getBoundingClientRect().bottom;
-        const hasClearSpace = dashboardBottom <= navTop - 46;
-        button.style.setProperty("bottom", "calc(" + bottomNav.offsetHeight + "px + 8px + env(safe-area-inset-bottom, 0px))", "important");
+        const viewportHeight = window.visualViewport?.height || window.innerHeight;
+        const hasClearSpace = dashboardBottom <= navTop - 52;
+        // Calcule la distance réelle entre le bas du viewport et la barre fixe.
+        // Cela évite le chevauchement sur les navigateurs Android avec barres système variables.
+        const navClearance = Math.max(0, viewportHeight - navTop + 10);
+        button.style.setProperty("bottom", "calc(" + navClearance + "px + env(safe-area-inset-bottom, 0px))", "important");
         button.style.setProperty("opacity", hasClearSpace ? "1" : "0", "important");
         button.style.setProperty("pointer-events", hasClearSpace ? "auto" : "none", "important");
         button.setAttribute("aria-hidden", hasClearSpace ? "false" : "true");
@@ -98,7 +102,12 @@
     };
     window.addEventListener("scroll", syncInstallButton, { passive: true });
     window.addEventListener("resize", syncInstallButton);
-    syncInstallButton();
+    window.visualViewport?.addEventListener("resize", syncInstallButton);
+    const layoutObserver = new ResizeObserver(syncInstallButton);
+    const dashboard = document.querySelector(".addiba-phone-dashboard");
+    const bottomNav = document.querySelector(".addiba-phone-bottom-nav");
+    if (dashboard) layoutObserver.observe(dashboard);
+    if (bottomNav) layoutObserver.observe(bottomNav);
 
     button.addEventListener("click", async () => {
       if (installPrompt) {
@@ -111,6 +120,7 @@
       }
     });
     document.body.appendChild(button);
+    syncInstallButton();
   };
 
   window.addEventListener("beforeinstallprompt", (event) => {
