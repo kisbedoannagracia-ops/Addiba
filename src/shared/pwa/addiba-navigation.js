@@ -213,7 +213,7 @@
         container.style.setProperty("flex-wrap", "wrap", "important");
         container.style.setProperty("align-items", "center", "important");
         container.style.setProperty("justify-content", "flex-start", "important");
-        container.style.setProperty("gap", "12px", "important");
+        container.style.setProperty("gap", "18px", "important");
         container.style.setProperty("width", "100%", "important");
         container.style.setProperty("box-sizing", "border-box", "important");
 
