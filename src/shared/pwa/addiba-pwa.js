@@ -103,11 +103,13 @@
     window.addEventListener("scroll", syncInstallButton, { passive: true });
     window.addEventListener("resize", syncInstallButton);
     window.visualViewport?.addEventListener("resize", syncInstallButton);
-    const layoutObserver = new ResizeObserver(syncInstallButton);
-    const dashboard = document.querySelector(".addiba-phone-dashboard");
-    const bottomNav = document.querySelector(".addiba-phone-bottom-nav");
-    if (dashboard) layoutObserver.observe(dashboard);
-    if (bottomNav) layoutObserver.observe(bottomNav);
+    if ("ResizeObserver" in window) {
+      const layoutObserver = new ResizeObserver(syncInstallButton);
+      const dashboard = document.querySelector(".addiba-phone-dashboard");
+      const bottomNav = document.querySelector(".addiba-phone-bottom-nav");
+      if (dashboard) layoutObserver.observe(dashboard);
+      if (bottomNav) layoutObserver.observe(bottomNav);
+    }
 
     button.addEventListener("click", async () => {
       if (installPrompt) {
