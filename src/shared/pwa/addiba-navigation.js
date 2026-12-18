@@ -204,48 +204,57 @@
     // Les styles inline prioritaires évitent qu'une ancienne feuille CSS
     // replace la cloche près du logo ou le hamburger ailleurs.
     const applyMobileHeaderLayout = () => {
-      const items = [container, logo, container.querySelector(".addiba-notification-wrap"), toggle, nav];
-      const props = ["display","grid-template-columns","grid-template-rows","align-items","column-gap","row-gap","width","grid-column","grid-row","justify-self","position","inset","transform","margin","min-width","flex","order"];
+      const bell = container.querySelector(".addiba-notification-wrap");
       if (window.matchMedia("(max-width: 760px)").matches) {
-        container.style.setProperty("display", "grid", "important");
-        container.style.setProperty("grid-template-columns", "minmax(0,1fr) 42px 42px", "important");
-        container.style.setProperty("grid-template-rows", "auto auto", "important");
+        // Flexbox garantit l'ordre réel gauche-droite, sans dépendre
+        // des anciennes grilles ou positions absolues des feuilles CSS.
+        container.style.setProperty("display", "flex", "important");
+        container.style.setProperty("flex-direction", "row", "important");
+        container.style.setProperty("flex-wrap", "wrap", "important");
         container.style.setProperty("align-items", "center", "important");
-        container.style.setProperty("column-gap", "8px", "important");
-        container.style.setProperty("row-gap", "6px", "important");
+        container.style.setProperty("justify-content", "flex-start", "important");
+        container.style.setProperty("gap", "8px", "important");
         container.style.setProperty("width", "100%", "important");
-        logo.style.setProperty("grid-column", "1", "important");
-        logo.style.setProperty("grid-row", "1", "important");
-        logo.style.setProperty("justify-self", "start", "important");
+        container.style.setProperty("box-sizing", "border-box", "important");
+
+        logo.style.setProperty("order", "1", "important");
+        logo.style.setProperty("flex", "0 1 auto", "important");
         logo.style.setProperty("min-width", "0", "important");
         logo.style.setProperty("margin", "0", "important");
-        const bell = container.querySelector(".addiba-notification-wrap");
+
         if (bell) {
-          bell.style.setProperty("grid-column", "2", "important");
-          bell.style.setProperty("grid-row", "1", "important");
-          bell.style.setProperty("justify-self", "center", "important");
+          bell.style.setProperty("display", "block", "important");
+          bell.style.setProperty("order", "2", "important");
+          bell.style.setProperty("flex", "0 0 42px", "important");
+          bell.style.setProperty("width", "42px", "important");
+          bell.style.setProperty("min-width", "42px", "important");
+          bell.style.setProperty("height", "42px", "important");
+          bell.style.setProperty("margin", "0 0 0 auto", "important");
           bell.style.setProperty("position", "relative", "important");
           bell.style.setProperty("inset", "auto", "important");
           bell.style.setProperty("transform", "none", "important");
-          bell.style.setProperty("width", "42px", "important");
-          bell.style.setProperty("min-width", "42px", "important");
-          bell.style.setProperty("margin", "0", "important");
-          bell.style.setProperty("order", "initial", "important");
-          bell.style.setProperty("flex", "none", "important");
         }
-        toggle.style.setProperty("grid-column", "3", "important");
-        toggle.style.setProperty("grid-row", "1", "important");
-        toggle.style.setProperty("justify-self", "end", "important");
-        toggle.style.setProperty("position", "relative", "important");
+
+        toggle.style.setProperty("order", "3", "important");
+        toggle.style.setProperty("display", "inline-flex", "important");
+        toggle.style.setProperty("flex", "0 0 42px", "important");
+        toggle.style.setProperty("width", "42px", "important");
+        toggle.style.setProperty("min-width", "42px", "important");
+        toggle.style.setProperty("height", "42px", "important");
+        toggle.style.setProperty("position", "static", "important");
         toggle.style.setProperty("inset", "auto", "important");
         toggle.style.setProperty("transform", "none", "important");
         toggle.style.setProperty("margin", "0", "important");
-        toggle.style.setProperty("order", "initial", "important");
-        nav.style.setProperty("grid-column", "1 / -1", "important");
-        nav.style.setProperty("grid-row", "2", "important");
+
+        nav.style.setProperty("order", "4", "important");
+        nav.style.setProperty("flex", "0 0 100%", "important");
         nav.style.setProperty("width", "100%", "important");
+        nav.style.setProperty("box-sizing", "border-box", "important");
       } else {
-        for (const el of items) if (el) for (const prop of props) el.style.removeProperty(prop);
+        [container, logo, bell, toggle, nav].forEach(el => {
+          if (!el) return;
+          ["display","flex-direction","flex-wrap","align-items","justify-content","gap","width","box-sizing","order","flex","min-width","height","margin","position","inset","transform"].forEach(prop => el.style.removeProperty(prop));
+        });
       }
     };
     applyMobileHeaderLayout();
