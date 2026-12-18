@@ -1,0 +1,126 @@
+/* ADDIBA — modèle mobile premium, couche additive (préserve les styles et scripts existants) */
+:root{--app-navy:#101f3c;--app-green:#20bd83;--app-bg:#f5f7fb;--app-ink:#17243a;--app-muted:#65738a;--app-line:#e2e8f0}
+body.addiba-home-page{background:var(--app-bg);color:var(--app-ink)}
+.addiba-home-page header{background:var(--app-navy);box-shadow:0 8px 28px #101f3c18}
+.addiba-home-page .hero{background:linear-gradient(135deg,#101f3c 0%,#1b365c 72%,#123d45 100%);border-radius:0 0 28px 28px;color:#fff}
+.addiba-home-page .hero h1{letter-spacing:-.035em}
+.addiba-home-page .hero em{color:#20bd83}
+.addiba-home-page .hero-actions a:first-child,.addiba-home-page .nav-register{background:#20bd83;color:#062c20;border-radius:999px}
+.addiba-home-page .brand-card,.addiba-home-page .portal-card{border:1px solid var(--app-line);border-radius:18px;box-shadow:0 8px 24px #14284a0a;background:#fff}
+.addiba-home-page .brand-card{transition:transform .18s ease,box-shadow .18s ease}
+.addiba-home-page .brand-card:focus-within,.addiba-home-page .brand-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px #14284a14}
+.addiba-home-page .portal-overview{background:#eef3f8}
+.addiba-home-page footer{background:#101f3c}
+.layout,.company-shell{background:var(--app-bg)}
+.sidebar,.company-sidebar{background:linear-gradient(180deg,#101f3c,#142d4e);color:#fff;box-shadow:8px 0 28px #101f3c12}
+.sidebar .brand,.company-brand{color:#fff}
+.sidebar .nav,.company-nav{border-radius:10px;transition:background .18s ease,color .18s ease}
+.sidebar .nav.active,.sidebar .nav:hover,.company-nav.active,.company-nav:hover{background:#20bd83;color:#062c20}
+.main,.company-main{min-width:0;background:var(--app-bg)}
+.topbar,.company-topbar{background:#fff;border:1px solid var(--app-line);border-radius:16px;box-shadow:0 5px 18px #14284a08;padding:16px 20px}
+.topbar h1,.company-topbar h1{color:#101f3c;letter-spacing:-.025em}
+.welcome,.company-welcome{background:linear-gradient(125deg,#101f3c,#1b365c 70%,#0e5748);color:#fff;border-radius:20px;box-shadow:0 12px 28px #101f3c18}
+.welcome p,.company-welcome p{color:#e0e9f4}
+.stats>article,.company-stats>article,.panel,.company-card{background:#fff;border:1px solid var(--app-line);border-radius:16px;box-shadow:0 6px 20px #14284a08}
+.stats>article strong,.company-stats>article strong{color:#101f3c}
+button.primary,.primary{background:#20bd83;color:#062c20;border-radius:10px}
+button.secondary,.secondary{border-radius:10px}
+.notice,.company-notice{border-radius:12px}
+@media(max-width:760px){
+ .main,.company-main{padding:14px!important}
+ .topbar,.company-topbar{position:sticky;top:8px;z-index:20;padding:13px 14px;margin-bottom:14px;gap:10px}
+ .topbar h1,.company-topbar h1{font-size:1.2rem}
+ .topbar-actions,.company-top-actions{gap:8px;flex-wrap:wrap}
+ .welcome,.company-welcome{padding:20px!important;border-radius:18px}
+ .stats,.company-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .stats>article,.company-stats>article{min-width:0;padding:14px}
+ .overview-grid,.company-grid-two{grid-template-columns:1fr!important}
+ .panel,.company-card{padding:15px;border-radius:15px}
+ .sidebar,.company-sidebar{z-index:50}
+ .sidebar nav,.company-sidebar nav{max-height:70vh;overflow:auto}
+}
+@media(max-width:390px){
+ .main,.company-main{padding:10px!important}
+ .stats,.company-stats{gap:8px}
+ .stats>article,.company-stats>article{padding:11px}
+ .topbar,.company-topbar{padding:11px}
+}
+
+
+/* ÉCRANS DU MODÈLE ADDIBA : accueil, pilotage fondateur et espace entreprise */
+.addiba-home-page header{min-height:76px}
+.addiba-home-page .logo{gap:11px}
+.addiba-home-page #main-navigation a{padding:10px 12px;border-radius:10px}
+.addiba-home-page #main-navigation a.nav-register{padding:11px 17px}
+.addiba-home-page .hero{min-height:520px;padding-top:clamp(54px,7vw,88px);padding-bottom:clamp(54px,7vw,88px)}
+.addiba-home-page .hero-copy{max-width:680px}
+.addiba-home-page .hero-visual{min-height:360px;border-radius:26px}
+.addiba-home-page .brands,.addiba-home-page .portal-overview{padding-top:64px;padding-bottom:64px}
+.addiba-home-page .brand-grid,.addiba-home-page .portal-grid{gap:18px}
+.addiba-home-page .brand-card,.addiba-home-page .portal-card{padding:25px;min-height:230px}
+.addiba-home-page .founder{padding-top:58px;padding-bottom:62px}
+.addiba-home-page footer{padding-top:34px}
+.addiba-alteva-layout .layout{min-height:100vh}
+.addiba-alteva-layout .sidebar,.addiba-alteva-layout .company-sidebar{width:270px}
+.addiba-alteva-layout .main,.addiba-alteva-layout .company-main{padding:26px;gap:18px}
+.addiba-alteva-layout .welcome,.addiba-alteva-layout .company-welcome{padding:28px}
+.addiba-alteva-layout .executive-unified{border:1px solid #dce5ef;border-radius:22px;background:linear-gradient(145deg,#fff,#f3f7fb);box-shadow:0 12px 30px #14284a0c;overflow:hidden}
+.addiba-alteva-layout .executive-topline,.addiba-alteva-layout .executive-foot{padding:14px 20px;color:#53647b;font-size:11px;font-weight:800;letter-spacing:.09em}
+.addiba-alteva-layout .executive-core{min-height:340px}
+.addiba-alteva-layout .core-center{box-shadow:0 12px 36px #101f3c25}
+.addiba-alteva-layout .stats>article,.addiba-alteva-layout .company-stats>article{padding:19px;min-height:112px}
+.addiba-alteva-layout .panel,.addiba-alteva-layout .company-card{padding:21px}
+.addiba-alteva-layout .panel-head,.addiba-alteva-layout .company-card-head{gap:14px}
+.addiba-alteva-layout input,.addiba-alteva-layout select,.addiba-alteva-layout textarea{border:1px solid #d9e2ed;border-radius:10px;min-height:44px;padding:11px 13px;max-width:100%}
+.addiba-alteva-layout button,.addiba-alteva-layout .company-primary,.addiba-alteva-layout .company-secondary{min-height:42px;border-radius:10px}
+.addiba-alteva-layout .table-wrap,.addiba-alteva-layout .company-table-wrap{overflow-x:auto;border-radius:12px}
+@media(max-width:760px){
+ .addiba-home-page header{padding:12px 16px;min-height:66px}
+ .addiba-home-page .hero{grid-template-columns:1fr;min-height:0;padding:38px 22px 30px;gap:26px}
+ .addiba-home-page .hero h1{font-size:clamp(34px,9vw,46px)}
+ .addiba-home-page .hero-visual{min-height:245px}
+ .addiba-home-page .brand-grid,.addiba-home-page .portal-grid{grid-template-columns:1fr;gap:13px}
+ .addiba-home-page .brands,.addiba-home-page .portal-overview{padding:42px 18px}
+ .addiba-home-page .brand-card,.addiba-home-page .portal-card{min-height:0;padding:21px}
+ .addiba-alteva-layout .layout,.addiba-alteva-layout .company-shell{display:block}
+ .addiba-alteva-layout .sidebar,.addiba-alteva-layout .company-sidebar{width:100%;position:relative;max-height:none;padding:14px}
+ .addiba-alteva-layout .sidebar nav,.addiba-alteva-layout .company-sidebar nav{max-height:0;overflow:hidden;transition:max-height .25s ease}
+ .addiba-alteva-layout .sidebar:has(.sidebar-toggle[aria-expanded="true"]) nav,.addiba-alteva-layout .company-sidebar:has(.company-menu-toggle[aria-expanded="true"]) nav{max-height:70vh;overflow-y:auto}
+ .addiba-alteva-layout .main,.addiba-alteva-layout .company-main{padding:12px!important}
+ .addiba-alteva-layout .topbar,.addiba-alteva-layout .company-topbar{position:relative;top:auto;border-radius:14px}
+ .addiba-alteva-layout .welcome,.addiba-alteva-layout .company-welcome{padding:20px!important}
+ .addiba-alteva-layout .executive-core{min-height:260px;transform:scale(.92);transform-origin:center}
+ .addiba-alteva-layout .executive-topline,.addiba-alteva-layout .executive-foot{padding:11px 13px;letter-spacing:.04em}
+ .addiba-alteva-layout .stats,.addiba-alteva-layout .company-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .addiba-alteva-layout .panel,.addiba-alteva-layout .company-card{padding:15px}
+ .addiba-alteva-layout .form-grid,.addiba-alteva-layout .company-form{grid-template-columns:1fr}
+ .addiba-alteva-layout .form-grid .wide,.addiba-alteva-layout .company-form .company-wide{grid-column:auto}
+}
+@media(max-width:390px){
+ .addiba-home-page .hero{padding:32px 17px 24px}
+ .addiba-alteva-layout .executive-core{min-height:220px;transform:scale(.82)}
+ .addiba-alteva-layout .stats,.addiba-alteva-layout .company-stats{gap:8px}
+}
+
+
+/* Structure applicative réelle — accueil et lanceur des espaces ADDIBA */
+.app-launcher{padding:56px max(18px,7%);background:#f5f7fb}
+.app-launcher-heading{max-width:760px;margin:0 auto 26px;text-align:center}
+.app-kicker,.app-launch-foot,.app-card-label{font-size:.72rem;font-weight:850;letter-spacing:.12em;color:#168b66}
+.app-launcher-heading h2{margin:9px 0;color:#101f3c;font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.15;letter-spacing:-.04em}
+.app-launcher-heading p{color:#65738a}
+.app-launcher-grid{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.app-launch-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:24px;border:1px solid #e0e7ef;border-radius:20px;background:#fff;color:#17243a;text-decoration:none;box-shadow:0 10px 28px #14284a0b;transition:transform .18s,box-shadow .18s}
+.app-launch-card:hover,.app-launch-card:focus-visible{transform:translateY(-3px);box-shadow:0 16px 34px #14284a15}
+.app-card-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#e8f8f1;color:#087a55;font-size:1.2rem;font-weight:900}
+.app-launch-card strong{font-size:1.35rem;color:#101f3c;letter-spacing:-.025em}
+.app-launch-card small{font-size:.9rem;color:#65738a}
+.app-launch-card b{margin-top:9px;color:#087a55;font-size:.88rem}
+.app-launch-card.app-primary-card{background:linear-gradient(140deg,#101f3c,#1b365c);border-color:#101f3c}
+.app-launch-card.app-primary-card strong,.app-launch-card.app-primary-card .app-card-label,.app-launch-card.app-primary-card small{color:#fff}
+.app-launch-card.app-primary-card b{color:#6ee6b7}
+.app-launch-card.app-finance-card{background:linear-gradient(140deg,#0e3b3a,#101f3c);border-color:#164d49}
+.app-launch-card.app-finance-card strong,.app-launch-card.app-finance-card .app-card-label,.app-launch-card.app-finance-card small{color:#fff}
+.app-launch-card.app-finance-card b{color:#6ee6b7}
+.app-launch-foot{max-width:1120px;margin:18px auto 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;letter-spacing:.02em}
+@media(max-width:700px){.app-launcher{padding:38px 17px}.app-launcher-grid{grid-template-columns:1fr;gap:12px}.app-launch-card{padding:20px;border-radius:17px}.app-launch-foot{font-size:.68rem;flex-direction:column;gap:5px}}
