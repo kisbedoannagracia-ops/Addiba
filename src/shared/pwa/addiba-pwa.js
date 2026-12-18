@@ -74,6 +74,32 @@
     Object.entries(floatingStyle).forEach(([property, value]) =>
       button.style.setProperty(property, value, "important")
     );
+
+    // Sur mobile, le bouton n'apparaît que dans l'espace libre sous le tableau
+    // de bord, jamais par-dessus les cartes ni la barre de navigation.
+    const syncInstallButton = () => {
+      const dashboard = document.querySelector(".addiba-phone-dashboard");
+      const bottomNav = document.querySelector(".addiba-phone-bottom-nav");
+      const isMobile = window.matchMedia("(max-width: 760px)").matches;
+      if (isMobile && dashboard && bottomNav) {
+        const navTop = bottomNav.getBoundingClientRect().top;
+        const dashboardBottom = dashboard.getBoundingClientRect().bottom;
+        const hasClearSpace = dashboardBottom <= navTop - 46;
+        button.style.setProperty("bottom", "calc(" + bottomNav.offsetHeight + "px + 8px + env(safe-area-inset-bottom, 0px))", "important");
+        button.style.setProperty("opacity", hasClearSpace ? "1" : "0", "important");
+        button.style.setProperty("pointer-events", hasClearSpace ? "auto" : "none", "important");
+        button.setAttribute("aria-hidden", hasClearSpace ? "false" : "true");
+      } else {
+        button.style.setProperty("bottom", "14px", "important");
+        button.style.setProperty("opacity", "1", "important");
+        button.style.setProperty("pointer-events", "auto", "important");
+        button.setAttribute("aria-hidden", "false");
+      }
+    };
+    window.addEventListener("scroll", syncInstallButton, { passive: true });
+    window.addEventListener("resize", syncInstallButton);
+    syncInstallButton();
+
     button.addEventListener("click", async () => {
       if (installPrompt) {
         installPrompt.prompt();
