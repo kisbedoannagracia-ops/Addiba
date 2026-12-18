@@ -239,3 +239,9 @@ button.secondary,.secondary{border-radius:10px}
 .addiba-phone-brand{display:flex;align-items:center;gap:10px;min-height:50px}
 .addiba-phone-brand>svg{display:block;width:48px;height:48px;flex:0 0 48px}
 .addiba-phone-brand>strong{display:block;color:#fff;font-size:1.65rem;font-weight:850;letter-spacing:-.035em;line-height:1}
+
+
+/* Accès au menu principal depuis l'en-tête du tableau de bord mobile */
+.addiba-phone-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.addiba-phone-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;margin:0;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:9px;background:rgba(255,255,255,.09);color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.addiba-phone-menu-toggle:focus-visible{outline:3px solid #20bd83;outline-offset:3px}
