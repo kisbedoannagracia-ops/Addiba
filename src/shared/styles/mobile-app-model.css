@@ -245,3 +245,8 @@ button.secondary,.secondary{border-radius:10px}
 .addiba-phone-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px}
 .addiba-phone-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;margin:0;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:9px;background:rgba(255,255,255,.09);color:#fff;font-size:25px;line-height:1;cursor:pointer}
 .addiba-phone-menu-toggle:focus-visible{outline:3px solid #20bd83;outline-offset:3px}
+
+
+/* ADDIBA FINANCE : accès distinct, placé après Nos marques dans le menu du groupe. */
+.addiba-home-page #main-navigation a.nav-platform-finance{margin-top:6px;padding-top:12px;border-top:1px solid #ffffff35;color:#20bd83;font-weight:900;letter-spacing:.01em}
+.addiba-home-page #main-navigation a.nav-platform-finance:hover,.addiba-home-page #main-navigation a.nav-platform-finance:focus-visible{background:#20bd8320;color:#fff}
