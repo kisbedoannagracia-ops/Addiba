@@ -234,3 +234,13 @@ button.secondary,.secondary{border-radius:10px}
   body.addiba-home-page .addiba-phone-spaces small{font-size:.61rem}
   body.addiba-home-page .addiba-phone-bottom-nav a{font-size:.62rem}
 }
+
+
+/* Ajustements demandés : conserver le logo principal, retirer les monogrammes ajoutés et clarifier les accès */
+.addiba-phone-brand{min-height:48px}
+.addiba-phone-brand>span:last-child{max-width:calc(100% - 58px)}
+.addiba-phone-tools>a{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff35;border-radius:50%;font-size:1rem}
+.addiba-phone-tools>a svg{display:block;width:23px;height:23px}
+.addiba-phone-tools i{display:none}
+.addiba-group-banner{justify-content:flex-start;min-height:125px}
+.addiba-group-banner>span:first-child{max-width:100%;width:100%}
