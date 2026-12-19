@@ -388,7 +388,7 @@
           bell.style.setProperty("width", "42px", "important");
           bell.style.setProperty("min-width", "42px", "important");
           bell.style.setProperty("height", "42px", "important");
-          bell.style.setProperty("margin", "0 0 0 auto", "important");
+          bell.style.setProperty("margin", "0", "important");
           bell.style.setProperty("position", "relative", "important");
           bell.style.setProperty("inset", "auto", "important");
           bell.style.setProperty("transform", "none", "important");
