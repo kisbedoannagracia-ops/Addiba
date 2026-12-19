@@ -57,7 +57,7 @@
     if (!href) return;
     const existing = [...document.querySelectorAll('link[rel="stylesheet"]')]
       .find(link => link.getAttribute("href")?.includes(href));
-    const versionedHref = sitePath(href) + "?v=20261210-nav-cache-2";
+    const versionedHref = sitePath(href) + "?v=20261219-header-unified-1";
     if (existing) {
       if (existing.href !== new URL(versionedHref, location.href).href) existing.href = versionedHref;
       document.head.append(existing);
