@@ -223,29 +223,31 @@
         panel.setAttribute("aria-label", "Centre de notifications");
         notification.append(panel);
       }
+      // Remplacer le bouton élimine d'anciens écouteurs qui pourraient interférer.
+      const freshBellButton = bellButton.cloneNode(true);
+      bellButton.replaceWith(freshBellButton);
+      bellButton = freshBellButton;
       bellButton.setAttribute("aria-expanded", "false");
       bellButton.setAttribute("aria-controls", panel.id);
-      if (!bellButton.dataset.notificationBound) {
-        bellButton.dataset.notificationBound = "1";
-        const closeNotifications = () => {
-          panel.hidden = true;
-          bellButton.setAttribute("aria-expanded", "false");
-        };
-        bellButton.addEventListener("click", event => {
-          event.stopPropagation();
-          const open = panel.hidden;
-          panel.hidden = !open;
-          bellButton.setAttribute("aria-expanded", String(open));
-        });
-        document.addEventListener("click", event => {
-          if (!notification.contains(event.target)) closeNotifications();
-        });
-        document.addEventListener("keydown", event => {
-          if (event.key === "Escape") closeNotifications();
-        });
-      }
+      const closeNotifications = () => {
+        panel.hidden = true;
+        bellButton.setAttribute("aria-expanded", "false");
+      };
+      bellButton.onclick = event => {
+        event.preventDefault();
+        event.stopPropagation();
+        const open = panel.hidden;
+        panel.hidden = !open;
+        bellButton.setAttribute("aria-expanded", String(open));
+      };
+      document.addEventListener("click", event => {
+        if (!notification.contains(event.target)) closeNotifications();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeNotifications();
+      });
       Object.assign(panel.style, {
-        position: "absolute", top: "calc(100% + 12px)", right: "0", zIndex: "13000",
+        position: "fixed", top: "76px", right: "12px", zIndex: "2147483000",
         width: "min(320px, calc(100vw - 32px))", padding: "18px",
         border: "1px solid rgba(255,255,255,.14)", borderRadius: "12px",
         background: "#fff", color: "#17233b", boxShadow: "0 14px 36px rgba(0,0,0,.22)",
