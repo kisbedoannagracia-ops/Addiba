@@ -20,11 +20,14 @@ const date = (v) => v ? new Date(v+"T00:00:00").toLocaleDateString("fr-FR") : "�
 const money = (v) => Number(v||0).toLocaleString("fr-FR")+" FCFA";
 let founderId=null;
 async function init(){
+ // Le menu mobile doit rester utilisable même si la vérification de session
+ // Supabase est lente ou échoue : il ne dépend pas du chargement des données.
+ bindNav();
  const {data:{user},error}=await supabase.auth.getUser(); if(error||!user){location.replace("/Addiba/pages/auth/connexion.html");return;}
  const {data:profile,error:pe}=await supabase.from("profils").select("id,nom_complet,role").eq("id",user.id).single();
  if(pe||profile?.role!=="fondateur"){await supabase.auth.signOut();location.replace("/Addiba/pages/auth/connexion.html");return;}
  founderId=user.id; $("#founder-name").textContent=profile.nom_complet||"Fondateur ADDIBA";
- bindNav(); bindPeopleForms({ founderId, say, fail }); await loadOverview();
+ bindPeopleForms({ founderId, say, fail }); await loadOverview();
 }
 function bindNav(){
  const sidebar=document.querySelector(".sidebar");
