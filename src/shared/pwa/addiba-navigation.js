@@ -203,7 +203,8 @@
     else if (notification && notification.parentElement !== container) container.insertBefore(notification, toggle);
     else if (notification && notification.nextElementSibling !== toggle) container.insertBefore(notification, toggle);
 
-    // Centre de notifications : panneau accessible et ouverture/fermeture sur toutes les pages publiques.
+    // Centre de notifications : ouverture pilotée en capture pour résister
+    // aux autres gestionnaires de clic, même lorsque le panneau est vide.
     if (notification) {
       let bellButton = notification.querySelector(".addiba-notification-button, button[aria-label*='notification' i]");
       if (!bellButton) {
@@ -220,43 +221,50 @@
         panel.className = "addiba-notification-panel";
         panel.id = "addiba-notification-panel";
         panel.hidden = true;
-        panel.setAttribute("aria-label", "Centre de notifications");
         notification.append(panel);
       }
-      // Remplacer le bouton élimine d'anciens écouteurs qui pourraient interférer.
       const freshBellButton = bellButton.cloneNode(true);
       bellButton.replaceWith(freshBellButton);
       bellButton = freshBellButton;
+      if (!panel.id) panel.id = "addiba-notification-panel";
       bellButton.setAttribute("aria-expanded", "false");
       bellButton.setAttribute("aria-controls", panel.id);
-      // Le panneau est placé directement dans body pour éviter qu'un conteneur
-      // d'en-tête ou une règle de mise en page ne bloque son affichage sur mobile.
       if (panel.parentElement !== document.body) document.body.append(panel);
+
+      if (!panel.querySelector(".addiba-notification-heading")) {
+        const heading = document.createElement("div");
+        heading.className = "addiba-notification-heading";
+        heading.textContent = "Notifications";
+        panel.prepend(heading);
+      }
       Object.assign(panel.style, {
         position: "fixed", display: "none", top: "76px", right: "12px",
         zIndex: "2147483647", width: "min(320px, calc(100vw - 32px))",
-        minHeight: "56px", padding: "18px", boxSizing: "border-box",
-        border: "1px solid rgba(255,255,255,.14)", borderRadius: "12px",
+        minHeight: "64px", padding: "16px 18px", boxSizing: "border-box",
+        border: "1px solid #dfe6ef", borderRadius: "12px",
         background: "#fff", color: "#17233b", boxShadow: "0 14px 36px rgba(0,0,0,.22)",
         font: "500 14px/1.5 Inter,Arial,sans-serif", textAlign: "left",
         pointerEvents: "auto"
       });
       const closeNotifications = () => {
         panel.hidden = true;
-        panel.style.display = "none";
+        panel.style.setProperty("display", "none", "important");
         bellButton.setAttribute("aria-expanded", "false");
       };
-      bellButton.addEventListener("click", event => {
-        event.preventDefault();
-        event.stopPropagation();
-        const opening = panel.hidden || panel.style.display === "none";
-        panel.hidden = !opening;
-        panel.style.display = opening ? "block" : "none";
-        bellButton.setAttribute("aria-expanded", String(opening));
-      });
       document.addEventListener("click", event => {
-        if (!bellButton.contains(event.target) && !panel.contains(event.target)) closeNotifications();
-      });
+        const target = event.target;
+        if (target && (target === bellButton || bellButton.contains(target))) {
+          event.preventDefault();
+          event.stopPropagation();
+          const opening = panel.hidden || panel.style.display === "none";
+          panel.hidden = !opening;
+          panel.style.setProperty("display", opening ? "block" : "none", "important");
+          bellButton.setAttribute("aria-expanded", String(opening));
+          return;
+        }
+        if (target && panel.contains(target)) return;
+        closeNotifications();
+      }, true);
       document.addEventListener("keydown", event => {
         if (event.key === "Escape") closeNotifications();
       });
