@@ -223,7 +223,7 @@
       container.style.setProperty("display", "flex", "important");
       container.style.setProperty("align-items", "center", "important");
       container.style.setProperty("box-sizing", "border-box", "important");
-      logo.style.setProperty("display", "inline-flex", "important");
+      logo.style.setProperty("display", "inline-block", "important");
       logo.style.setProperty("align-items", "center", "important");
       logo.style.setProperty("flex", "0 0 auto", "important");
       logo.style.setProperty("min-width", "max-content", "important");
