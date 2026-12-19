@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v83";
+const CACHE_NAME = "addiba-shell-v84";
 const BASE_PATH = new URL("./", self.registration.scope).pathname;
 const CORE_FILES = [
   "/",
@@ -213,6 +213,7 @@ const CORE_FILES = [
   "/src/shared/pwa/addiba-pwa.js",
   "/src/shared/styles/brand-polish.css",
   "/src/shared/styles/layout.css",
+  "/src/shared/styles/mobile-app-model.css",
   "/src/shared/styles/mobile.css",
   "/src/shared/styles/native.css",
   "/src/shared/styles/navigation.css",
