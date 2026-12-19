@@ -375,6 +375,33 @@
         logo.style.setProperty("width", "100%", "important");
         logo.style.setProperty("max-width", "100%", "important");
         logo.style.setProperty("font-size", "20px", "important");
+        // Sur la page d'accueil, le pictogramme et le nom forment un seul
+        // bloc horizontal. La largeur de la cellule ne doit jamais empiler
+        // le nom sous le pictogramme.
+        if (document.body.classList.contains("addiba-home-page")) {
+          logo.style.setProperty("display", "inline-flex", "important");
+          logo.style.setProperty("flex-direction", "row", "important");
+          logo.style.setProperty("flex-wrap", "nowrap", "important");
+          logo.style.setProperty("align-items", "center", "important");
+          logo.style.setProperty("justify-content", "flex-start", "important");
+          logo.style.setProperty("width", "max-content", "important");
+          logo.style.setProperty("max-width", "100%", "important");
+          logo.style.setProperty("gap", "8px", "important");
+          const mark = logo.querySelector("svg");
+          if (mark) {
+            mark.style.setProperty("display", "block", "important");
+            mark.style.setProperty("flex", "0 0 40px", "important");
+            mark.style.setProperty("width", "40px", "important");
+            mark.style.setProperty("height", "40px", "important");
+            mark.style.setProperty("transform", "none", "important");
+          }
+          logo.querySelectorAll(":scope > span").forEach(word => {
+            word.style.setProperty("display", "inline-block", "important");
+            word.style.setProperty("flex", "0 0 auto", "important");
+            word.style.setProperty("white-space", "nowrap", "important");
+            word.style.setProperty("line-height", "1", "important");
+          });
+        }
         logo.style.setProperty("letter-spacing", ".02em", "important");
         logo.style.setProperty("overflow", "visible", "important");
         logo.style.setProperty("justify-self", "start", "important");
@@ -398,6 +425,8 @@
 
         toggle.style.setProperty("grid-column", bell ? "3" : "2", "important");
         toggle.style.setProperty("grid-row", "1", "important");
+        toggle.style.setProperty("align-self", "center", "important");
+        toggle.style.setProperty("justify-self", "end", "important");
         toggle.style.setProperty("display", "inline-flex", "important");
         toggle.style.setProperty("width", "40px", "important");
         toggle.style.setProperty("min-width", "40px", "important");
