@@ -1042,3 +1042,16 @@ body.addiba-brand-group > header.addiba-global-header nav.addiba-global-nav a.na
     min-height:46px!important;margin:6px 13px 3px!important;padding:10px 14px!important;
   }
 }
+
+
+/* Alignement du logo ADDIBA et de son nom dans l'en-tête */
+.addiba-global-header .addiba-header-inner > .logo,
+.addiba-global-header .addiba-header-inner > .addiba-global-logo {
+ display:inline-flex !important;align-items:center !important;justify-content:flex-start !important;align-self:center !important;
+ height:auto !important;min-height:40px !important;margin:0 !important;padding:0 !important;line-height:1 !important;
+ vertical-align:middle !important;white-space:nowrap !important;
+}
+.addiba-global-header .addiba-header-inner > .logo span,
+.addiba-global-header .addiba-header-inner > .addiba-global-logo span {
+ display:inline !important;line-height:1 !important;vertical-align:baseline !important;
+}
