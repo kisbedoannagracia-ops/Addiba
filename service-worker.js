@@ -1,4 +1,4 @@
-const CACHE_NAME = "addiba-shell-v90";
+const CACHE_NAME = "addiba-shell-v91";
 const BASE_PATH = new URL("./", self.registration.scope).pathname;
 const CORE_FILES = [
   "/",
