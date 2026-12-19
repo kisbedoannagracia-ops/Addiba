@@ -379,20 +379,30 @@
         // bloc horizontal. La largeur de la cellule ne doit jamais empiler
         // le nom sous le pictogramme.
         if (document.body.classList.contains("addiba-home-page")) {
-          // Logo en deux colonnes explicites : pictogramme à gauche, ADDIBA à droite.
+          // En-tête d'accueil : symbole et nom ADDIBA côte à côte, sans span imbriqué.
           container.style.setProperty("grid-template-columns", bell ? "minmax(0, 1fr) 44px 44px" : "minmax(0, 1fr) 44px", "important");
           container.style.setProperty("column-gap", "18px", "important");
           container.style.setProperty("grid-template-rows", "52px auto", "important");
           container.style.setProperty("align-items", "center", "important");
 
-          logo.style.setProperty("display", "grid", "important");
-          logo.style.setProperty("grid-template-columns", "40px max-content", "important");
-          logo.style.setProperty("grid-template-rows", "40px", "important");
+          const mark = logo.querySelector(":scope > svg");
+          const word = logo.querySelector(":scope > span");
+          if (word) {
+            word.textContent = "ADDIBA";
+            word.style.setProperty("display", "inline-block", "important");
+            word.style.setProperty("width", "auto", "important");
+            word.style.setProperty("white-space", "nowrap", "important");
+            word.style.setProperty("line-height", "1", "important");
+            word.style.setProperty("margin", "0", "important");
+          }
+          logo.style.setProperty("display", "flex", "important");
+          logo.style.setProperty("flex-direction", "row", "important");
+          logo.style.setProperty("flex-wrap", "nowrap", "important");
+          logo.style.setProperty("align-items", "center", "important");
+          logo.style.setProperty("justify-content", "flex-start", "important");
+          logo.style.setProperty("gap", "8px", "important");
           logo.style.setProperty("grid-column", "1", "important");
           logo.style.setProperty("grid-row", "1", "important");
-          logo.style.setProperty("align-items", "center", "important");
-          logo.style.setProperty("justify-content", "start", "important");
-          logo.style.setProperty("column-gap", "8px", "important");
           logo.style.setProperty("width", "max-content", "important");
           logo.style.setProperty("max-width", "100%", "important");
           logo.style.setProperty("min-width", "0", "important");
@@ -400,32 +410,14 @@
           logo.style.setProperty("line-height", "1", "important");
           logo.style.setProperty("white-space", "nowrap", "important");
 
-          const mark = logo.querySelector(":scope > svg");
           if (mark) {
-            mark.style.setProperty("grid-column", "1", "important");
-            mark.style.setProperty("grid-row", "1", "important");
             mark.style.setProperty("display", "block", "important");
+            mark.style.setProperty("flex", "0 0 40px", "important");
             mark.style.setProperty("width", "40px", "important");
             mark.style.setProperty("height", "40px", "important");
             mark.style.setProperty("margin", "0", "important");
             mark.style.setProperty("align-self", "center", "important");
           }
-          const word = logo.querySelector(":scope > span");
-          if (word) {
-            word.style.setProperty("grid-column", "2", "important");
-            word.style.setProperty("grid-row", "1", "important");
-            word.style.setProperty("display", "inline-block", "important");
-            word.style.setProperty("width", "max-content", "important");
-            word.style.setProperty("white-space", "nowrap", "important");
-            word.style.setProperty("line-height", "1", "important");
-            word.style.setProperty("margin", "0", "important");
-            word.querySelectorAll("span").forEach(part => {
-              part.style.setProperty("display", "inline", "important");
-              part.style.setProperty("white-space", "nowrap", "important");
-              part.style.setProperty("line-height", "1", "important");
-            });
-          }
-
           if (bell) {
             bell.style.setProperty("grid-column", "2", "important");
             bell.style.setProperty("grid-row", "1", "important");
