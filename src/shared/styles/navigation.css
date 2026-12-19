@@ -1064,3 +1064,28 @@ body.addiba-brand-group > header.addiba-global-header .logo > svg {
   vertical-align:middle !important;
   transform:translateY(3px) !important;
 }
+
+
+/* Le pictogramme et le mot ADDIBA doivent rester côte à côte, jamais l'un sous l'autre. */
+body.addiba-brand-group > header.addiba-global-header .addiba-header-inner > .logo,
+body.addiba-brand-group > header.addiba-global-header .addiba-header-inner > .addiba-global-logo {
+  display:inline-flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:8px !important;
+}
+body.addiba-brand-group > header.addiba-global-header .addiba-header-inner > .logo > svg,
+body.addiba-brand-group > header.addiba-global-header .addiba-header-inner > .addiba-global-logo > svg {
+  display:block !important;
+  flex:0 0 40px !important;
+  width:40px !important;
+  height:40px !important;
+  margin:0 !important;
+}
+body.addiba-brand-group > header.addiba-global-header .addiba-header-inner > .logo > span,
+body.addiba-brand-group > header.addiba-global-header .addiba-header-inner > .addiba-global-logo > span {
+  display:inline-block !important;
+  flex:0 0 auto !important;
+  white-space:nowrap !important;
+}
