@@ -363,7 +363,8 @@
         // regroupés à droite. Évite que la marge automatique de la cloche
         // pousse le bouton ☰ hors de l'écran sur les petits téléphones.
         container.style.setProperty("display", "grid", "important");
-        container.style.setProperty("grid-template-columns", bell ? "minmax(0, 1fr) 42px 42px" : "minmax(0, 1fr) 42px", "important");
+        container.style.setProperty("grid-template-columns", bell ? "max-content 42px 42px" : "max-content 42px", "important");
+        container.style.setProperty("justify-content", "space-between", "important");
         container.style.setProperty("grid-template-rows", "auto auto", "important");
         container.style.setProperty("column-gap", "12px", "important");
         container.style.setProperty("row-gap", "0", "important");
@@ -376,7 +377,10 @@
         logo.style.setProperty("grid-column", "1", "important");
         logo.style.setProperty("grid-row", "1", "important");
         logo.style.setProperty("min-width", "max-content", "important");
-        logo.style.setProperty("max-width", "100%", "important");
+        logo.style.setProperty("width", "max-content", "important");
+        logo.style.setProperty("max-width", "none", "important");
+        logo.style.setProperty("justify-self", "start", "important");
+        logo.style.setProperty("flex-shrink", "0", "important");
         logo.style.setProperty("white-space", "nowrap", "important");
         logo.style.setProperty("overflow", "visible", "important");
         logo.style.setProperty("margin", "0", "important");
