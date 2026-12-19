@@ -1055,3 +1055,12 @@ body.addiba-brand-group > header.addiba-global-header nav.addiba-global-nav a.na
 .addiba-global-header .addiba-header-inner > .addiba-global-logo span {
  display:inline !important;line-height:1 !important;vertical-align:baseline !important;
 }
+
+
+/* Ajustement fin : centrer visuellement l'icône ADDIBA sur le mot */
+body.addiba-brand-group > header.addiba-global-header .logo > svg {
+  display:block !important;
+  align-self:center !important;
+  vertical-align:middle !important;
+  transform:translateY(3px) !important;
+}
