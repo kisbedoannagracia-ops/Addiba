@@ -395,7 +395,7 @@
             word.style.setProperty("line-height", "1", "important");
             word.style.setProperty("align-self", "center", "important");
             word.style.setProperty("position", "relative", "important");
-            word.style.setProperty("top", "2px", "important");
+            word.style.setProperty("top", "4px", "important");
             word.style.setProperty("margin", "0", "important");
           }
           logo.style.setProperty("display", "flex", "important");
