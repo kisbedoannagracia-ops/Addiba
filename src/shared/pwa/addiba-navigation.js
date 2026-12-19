@@ -229,31 +229,37 @@
       bellButton = freshBellButton;
       bellButton.setAttribute("aria-expanded", "false");
       bellButton.setAttribute("aria-controls", panel.id);
+      // Le panneau est placé directement dans body pour éviter qu'un conteneur
+      // d'en-tête ou une règle de mise en page ne bloque son affichage sur mobile.
+      if (panel.parentElement !== document.body) document.body.append(panel);
+      Object.assign(panel.style, {
+        position: "fixed", display: "none", top: "76px", right: "12px",
+        zIndex: "2147483647", width: "min(320px, calc(100vw - 32px))",
+        minHeight: "56px", padding: "18px", boxSizing: "border-box",
+        border: "1px solid rgba(255,255,255,.14)", borderRadius: "12px",
+        background: "#fff", color: "#17233b", boxShadow: "0 14px 36px rgba(0,0,0,.22)",
+        font: "500 14px/1.5 Inter,Arial,sans-serif", textAlign: "left",
+        pointerEvents: "auto"
+      });
       const closeNotifications = () => {
         panel.hidden = true;
+        panel.style.display = "none";
         bellButton.setAttribute("aria-expanded", "false");
       };
-      bellButton.onclick = event => {
+      bellButton.addEventListener("click", event => {
         event.preventDefault();
         event.stopPropagation();
-        const open = panel.hidden;
-        panel.hidden = !open;
-        bellButton.setAttribute("aria-expanded", String(open));
-      };
+        const opening = panel.hidden || panel.style.display === "none";
+        panel.hidden = !opening;
+        panel.style.display = opening ? "block" : "none";
+        bellButton.setAttribute("aria-expanded", String(opening));
+      });
       document.addEventListener("click", event => {
-        if (!notification.contains(event.target)) closeNotifications();
+        if (!bellButton.contains(event.target) && !panel.contains(event.target)) closeNotifications();
       });
       document.addEventListener("keydown", event => {
         if (event.key === "Escape") closeNotifications();
       });
-      Object.assign(panel.style, {
-        position: "fixed", top: "76px", right: "12px", zIndex: "2147483000",
-        width: "min(320px, calc(100vw - 32px))", padding: "18px",
-        border: "1px solid rgba(255,255,255,.14)", borderRadius: "12px",
-        background: "#fff", color: "#17233b", boxShadow: "0 14px 36px rgba(0,0,0,.22)",
-        font: "500 14px/1.5 Inter,Arial,sans-serif", textAlign: "left"
-      });
-      notification.style.position = "relative";
     }
 
     // Sur Projets : nom ADDIBA à gauche, hamburger à droite, sans cloche.
