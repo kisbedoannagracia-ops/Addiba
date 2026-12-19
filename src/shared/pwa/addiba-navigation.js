@@ -113,6 +113,13 @@
     }
 
     if (logo.parentElement !== container) container.insertBefore(logo, container.firstChild);
+    // Le nom de marque reste sur une seule ligne, y compris si un ancien style
+    // de page transforme le dernier segment du logo en élément de bloc.
+    logo.style.setProperty("white-space", "nowrap", "important");
+    logo.querySelectorAll("span").forEach(segment => {
+      segment.style.setProperty("display", "inline", "important");
+      segment.style.setProperty("white-space", "nowrap", "important");
+    });
 
     if (brand === "ZAAMARKET") {
       logo.href = sitePath("/Addiba/pages/zaamarket/index.html");
@@ -309,21 +316,9 @@
       };
       // Android : pointerup répond au toucher même si un ancien gestionnaire
       // de clic global interrompt ensuite la propagation de l'événement click.
-      let pointerHandled = false;
-      bellButton.addEventListener("pointerup", event => {
-        pointerHandled = true;
-        toggleNotifications(event);
-      }, true);
-      bellButton.addEventListener("click", event => {
-        if (pointerHandled && event.detail !== 0) {
-          pointerHandled = false;
-          event.preventDefault();
-          event.stopImmediatePropagation();
-          return;
-        }
-        pointerHandled = false;
-        toggleNotifications(event);
-      }, true);
+      // Un seul déclencheur natif : le clic couvre le toucher Android,
+      // la souris et le clavier sans bascule double pointerup/click.
+      bellButton.addEventListener("click", toggleNotifications, true);
       bellButton.style.setProperty("position", "relative", "important");
       bellButton.style.setProperty("z-index", "1002", "important");
       bellButton.style.setProperty("pointer-events", "auto", "important");
