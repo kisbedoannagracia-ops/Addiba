@@ -266,19 +266,18 @@
         bellButton.setAttribute("aria-expanded", "true");
       };
       closeNotifications();
-      // Un seul gestionnaire en capture au niveau du document :
-      // il reçoit le clic même si un autre script intercepte ensuite l'événement.
+      // Le bouton pilote directement son panneau : aucun autre script ne
+      // peut détourner le clic avant que l'ouverture soit exécutée.
+      bellButton.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const isOpen = bellButton.getAttribute("aria-expanded") === "true";
+        if (isOpen) closeNotifications();
+        else openNotifications();
+      }, true);
+      // Fermer uniquement lorsqu'on clique réellement à l'extérieur.
       document.addEventListener("click", event => {
         const target = event.target instanceof Element ? event.target : null;
-        const clickedBell = target?.closest(".addiba-notification-button") === bellButton;
-        if (clickedBell) {
-          event.preventDefault();
-          event.stopImmediatePropagation();
-          const isOpen = bellButton.getAttribute("aria-expanded") === "true";
-          if (isOpen) closeNotifications();
-          else openNotifications();
-          return;
-        }
         if (target && (bellButton.contains(target) || panel.contains(target))) return;
         closeNotifications();
       }, true);
