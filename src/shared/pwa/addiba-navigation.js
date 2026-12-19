@@ -365,8 +365,8 @@
         container.style.setProperty("flex-direction", "row", "important");
         container.style.setProperty("flex-wrap", "wrap", "important");
         container.style.setProperty("align-items", "center", "important");
-        container.style.setProperty("justify-content", projectsPage ? "space-between" : "flex-start", "important");
-        container.style.setProperty("gap", projectsPage ? "0" : "30px", "important");
+        container.style.setProperty("justify-content", "space-between", "important");
+        container.style.setProperty("gap", "0", "important");
         container.style.setProperty("width", "100%", "important");
         container.style.setProperty("padding", "0 5%", "important");
         container.style.setProperty("box-sizing", "border-box", "important");
@@ -388,7 +388,7 @@
           bell.style.setProperty("width", "42px", "important");
           bell.style.setProperty("min-width", "42px", "important");
           bell.style.setProperty("height", "42px", "important");
-          bell.style.setProperty("margin", "0", "important");
+          bell.style.setProperty("margin", "0 0 0 auto", "important");
           bell.style.setProperty("position", "relative", "important");
           bell.style.setProperty("inset", "auto", "important");
           bell.style.setProperty("transform", "none", "important");
@@ -403,7 +403,7 @@
         toggle.style.setProperty("position", "static", "important");
         toggle.style.setProperty("inset", "auto", "important");
         toggle.style.setProperty("transform", "none", "important");
-        toggle.style.setProperty("margin", "0 0 0 auto", "important");
+        toggle.style.setProperty("margin", bell ? "0 0 0 12px" : "0 0 0 auto", "important");
 
         nav.style.setProperty("order", "4", "important");
         nav.style.setProperty("flex", "0 0 100%", "important");
