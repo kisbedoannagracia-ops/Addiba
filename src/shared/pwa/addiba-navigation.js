@@ -57,7 +57,7 @@
     if (!href) return;
     const existing = [...document.querySelectorAll('link[rel="stylesheet"]')]
       .find(link => link.getAttribute("href")?.includes(href));
-    const versionedHref = sitePath(href) + "?v=20261219-header-unified-1";
+    const versionedHref = sitePath(href) + "?v=20261219-mobile-header-grid-2";
     if (existing) {
       if (existing.href !== new URL(versionedHref, location.href).href) existing.href = versionedHref;
       document.head.append(existing);
@@ -363,7 +363,7 @@
         // regroupés à droite. Évite que la marge automatique de la cloche
         // pousse le bouton ☰ hors de l'écran sur les petits téléphones.
         container.style.setProperty("display", "grid", "important");
-        container.style.setProperty("grid-template-columns", "minmax(0, 1fr) 42px 42px", "important");
+        container.style.setProperty("grid-template-columns", bell ? "minmax(0, 1fr) 42px 42px" : "minmax(0, 1fr) 42px", "important");
         container.style.setProperty("grid-template-rows", "auto auto", "important");
         container.style.setProperty("column-gap", "12px", "important");
         container.style.setProperty("row-gap", "0", "important");
@@ -375,7 +375,7 @@
 
         logo.style.setProperty("grid-column", "1", "important");
         logo.style.setProperty("grid-row", "1", "important");
-        logo.style.setProperty("min-width", "0", "important");
+        logo.style.setProperty("min-width", "max-content", "important");
         logo.style.setProperty("max-width", "100%", "important");
         logo.style.setProperty("white-space", "nowrap", "important");
         logo.style.setProperty("overflow", "visible", "important");
