@@ -12,7 +12,7 @@
     ["ADDIBA FINANCE", "https://kisbedoannagracia-ops.github.io/ADDIBA-FINANCE/"],
     ["Assistant IA", "/Addiba/pages/app/assistant-ia.html"],
     ["Notre mission", "/Addiba/pages/group/mission.html"], ["Projets", "/Addiba/pages/group/projets.html"],
-    ["Espace fondateur", "/Addiba/index.html#fondateur"], ["Espace entreprise", "/Addiba/pages/auth/connexion.html"],
+    ["Espace fondateur", "/Addiba/pages/auth/connexion.html"], ["Espace entreprise", "/Addiba/pages/auth/connexion.html"],
     ["Contact", "/Addiba/pages/group/contact.html"], ["Inscrire mon entreprise", "/Addiba/pages/auth/inscription.html"]
   ];
 
@@ -197,6 +197,38 @@
     // Certains anciens gabarits gardent la cloche dans un sous-conteneur.
     // La replacer comme enfant direct garantit que la grille mobile la positionne.
     const projectsPage = location.pathname.endsWith("/pages/group/projets.html");
+    // Les pages publiques du groupe héritent parfois de règles header/nav propres
+    // à leur ancien gabarit. On impose ici le même cadre que Projets sans modifier
+    // cette page de référence.
+    if (!projectsPage) {
+      Object.assign(header.style, {
+        display: "block", width: "100%", padding: "0", margin: "0",
+        boxSizing: "border-box", position: "sticky", top: "0", zIndex: "1000"
+      });
+      ["display","width","padding","margin","box-sizing","position","top","z-index"].forEach((p,i)=>{
+        const vals=["block","100%","0","0","border-box","sticky","0","1000"];
+        header.style.setProperty(p, vals[i], "important");
+      });
+      container.style.setProperty("width", "min(1160px, 90%)", "important");
+      container.style.setProperty("min-height", "76px", "important");
+      container.style.setProperty("margin", "0 auto", "important");
+      container.style.setProperty("padding", "0", "important");
+      container.style.setProperty("display", "flex", "important");
+      container.style.setProperty("align-items", "center", "important");
+      container.style.setProperty("box-sizing", "border-box", "important");
+      logo.style.setProperty("display", "inline-flex", "important");
+      logo.style.setProperty("align-items", "center", "important");
+      logo.style.setProperty("flex", "0 0 auto", "important");
+      logo.style.setProperty("min-width", "max-content", "important");
+      logo.style.setProperty("white-space", "nowrap", "important");
+      logo.style.setProperty("overflow", "visible", "important");
+      logo.style.setProperty("margin", "0", "important");
+      logo.style.setProperty("font-size", "28px", "important");
+      logo.style.setProperty("line-height", "1.15", "important");
+      nav.style.setProperty("min-width", "0", "important");
+      nav.style.setProperty("margin", "0", "important");
+      nav.style.setProperty("padding", "0", "important");
+    }
     const notification = header.querySelector(".addiba-notification-wrap");
     // La page Projets ne comporte volontairement aucune notification.
     if (projectsPage) notification?.remove();
@@ -268,13 +300,35 @@
       closeNotifications();
       // Le bouton pilote directement son panneau : aucun autre script ne
       // peut détourner le clic avant que l'ouverture soit exécutée.
-      bellButton.addEventListener("click", event => {
-        event.preventDefault();
-        event.stopImmediatePropagation();
+      const toggleNotifications = event => {
+        event?.preventDefault?.();
+        event?.stopImmediatePropagation?.();
         const isOpen = bellButton.getAttribute("aria-expanded") === "true";
         if (isOpen) closeNotifications();
         else openNotifications();
+      };
+      // Android : pointerup répond au toucher même si un ancien gestionnaire
+      // de clic global interrompt ensuite la propagation de l'événement click.
+      let pointerHandled = false;
+      bellButton.addEventListener("pointerup", event => {
+        pointerHandled = true;
+        toggleNotifications(event);
       }, true);
+      bellButton.addEventListener("click", event => {
+        if (pointerHandled && event.detail !== 0) {
+          pointerHandled = false;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+        pointerHandled = false;
+        toggleNotifications(event);
+      }, true);
+      bellButton.style.setProperty("position", "relative", "important");
+      bellButton.style.setProperty("z-index", "1002", "important");
+      bellButton.style.setProperty("pointer-events", "auto", "important");
+      notification.style.setProperty("position", "relative", "important");
+      notification.style.setProperty("z-index", "1002", "important");
       // Fermer uniquement lorsqu'on clique réellement à l'extérieur.
       document.addEventListener("click", event => {
         const target = event.target instanceof Element ? event.target : null;
@@ -289,6 +343,21 @@
     // Sur Projets : nom ADDIBA à gauche, hamburger à droite, sans cloche.
     const applyMobileHeaderLayout = () => {
       const bell = projectsPage ? null : container.querySelector(".addiba-notification-wrap");
+      if (!projectsPage && window.matchMedia("(max-width: 1100px)").matches) {
+        header.style.setProperty("padding", "0", "important");
+        header.style.setProperty("display", "block", "important");
+        container.style.setProperty("width", "90%", "important");
+        container.style.setProperty("min-height", "68px", "important");
+        container.style.setProperty("margin", "0 auto", "important");
+        container.style.setProperty("padding", "10px 0", "important");
+        container.style.setProperty("justify-content", "flex-start", "important");
+        container.style.setProperty("gap", "0", "important");
+        logo.style.setProperty("flex", "0 0 auto", "important");
+        logo.style.setProperty("min-width", "max-content", "important");
+        logo.style.setProperty("white-space", "nowrap", "important");
+        logo.style.setProperty("overflow", "visible", "important");
+        toggle.style.setProperty("margin-left", "12px", "important");
+      }
       if (window.matchMedia("(max-width: 1100px)").matches) {
         // Flexbox garantit l'ordre réel gauche-droite, sans dépendre
         // des anciennes grilles ou positions absolues des feuilles CSS.
