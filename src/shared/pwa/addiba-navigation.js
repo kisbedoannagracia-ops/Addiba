@@ -350,7 +350,7 @@
         container.style.setProperty("min-height", "68px", "important");
         container.style.setProperty("margin", "0 auto", "important");
         container.style.setProperty("padding", "10px 0", "important");
-        container.style.setProperty("justify-content", "flex-start", "important");
+        container.style.setProperty("justify-content", "space-between", "important");
         container.style.setProperty("gap", "0", "important");
         logo.style.setProperty("flex", "0 0 auto", "important");
         logo.style.setProperty("min-width", "max-content", "important");
@@ -375,8 +375,10 @@
         const menuOnLeft = false;
         toggle.style.setProperty("order", menuOnLeft ? "1" : "3", "important");
         logo.style.setProperty("order", menuOnLeft ? "2" : "1", "important");
-        logo.style.setProperty("flex", "0 1 auto", "important");
-        logo.style.setProperty("min-width", "0", "important");
+        logo.style.setProperty("flex", "0 0 auto", "important");
+        logo.style.setProperty("min-width", "max-content", "important");
+        logo.style.setProperty("white-space", "nowrap", "important");
+        logo.style.setProperty("overflow", "visible", "important");
         logo.style.setProperty("margin", "0", "important");
 
         if (bell) {
@@ -401,7 +403,7 @@
         toggle.style.setProperty("position", "static", "important");
         toggle.style.setProperty("inset", "auto", "important");
         toggle.style.setProperty("transform", "none", "important");
-        toggle.style.setProperty("margin", "0", "important");
+        toggle.style.setProperty("margin", bell ? "0 0 0 12px" : "0 0 0 auto", "important");
 
         nav.style.setProperty("order", "4", "important");
         nav.style.setProperty("flex", "0 0 100%", "important");
