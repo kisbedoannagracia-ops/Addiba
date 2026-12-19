@@ -220,8 +220,7 @@
         panel.className = "addiba-notification-panel";
         panel.id = "addiba-notification-panel";
         panel.hidden = true;
-        panel.setAttribute("role", "status");
-        panel.textContent = "Vous n'avez aucune nouvelle notification.";
+        panel.setAttribute("aria-label", "Centre de notifications");
         notification.append(panel);
       }
       bellButton.setAttribute("aria-expanded", "false");
