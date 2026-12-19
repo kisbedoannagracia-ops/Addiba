@@ -386,21 +386,33 @@
           logo.style.setProperty("justify-content", "flex-start", "important");
           logo.style.setProperty("width", "max-content", "important");
           logo.style.setProperty("max-width", "100%", "important");
-          logo.style.setProperty("gap", "8px", "important");
-          const mark = logo.querySelector("svg");
+          logo.style.setProperty("min-width", "0", "important");
+          logo.style.setProperty("gap", "10px", "important");
+          logo.style.setProperty("white-space", "nowrap", "important");
+          const mark = logo.querySelector(":scope > svg");
           if (mark) {
             mark.style.setProperty("display", "block", "important");
             mark.style.setProperty("flex", "0 0 40px", "important");
             mark.style.setProperty("width", "40px", "important");
             mark.style.setProperty("height", "40px", "important");
+            mark.style.setProperty("align-self", "center", "important");
+            mark.style.setProperty("margin", "0", "important");
             mark.style.setProperty("transform", "none", "important");
           }
-          logo.querySelectorAll(":scope > span").forEach(word => {
-            word.style.setProperty("display", "inline-block", "important");
+          const word = logo.querySelector(":scope > span");
+          if (word) {
+            word.style.setProperty("display", "inline-flex", "important");
             word.style.setProperty("flex", "0 0 auto", "important");
+            word.style.setProperty("flex-direction", "row", "important");
+            word.style.setProperty("align-items", "center", "important");
             word.style.setProperty("white-space", "nowrap", "important");
             word.style.setProperty("line-height", "1", "important");
-          });
+            word.querySelectorAll("span").forEach(part => {
+              part.style.setProperty("display", "inline", "important");
+              part.style.setProperty("white-space", "nowrap", "important");
+              part.style.setProperty("line-height", "1", "important");
+            });
+          }
         }
         logo.style.setProperty("letter-spacing", ".02em", "important");
         logo.style.setProperty("overflow", "visible", "important");
