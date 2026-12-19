@@ -176,26 +176,7 @@
 </footer>
 
 
-<script>
-(() => {
-  const button = document.querySelector('.addiba-notification-button');
-  const panel = document.getElementById('addiba-notification-panel');
-  if (!button || !panel) return;
-  button.dataset.notificationBound = "1";
-  const close = () => { panel.hidden = true; button.setAttribute('aria-expanded', 'false'); };
-  button.addEventListener('click', (event) => {
-    event.stopPropagation();
-    const opening = panel.hidden;
-    panel.hidden = !opening;
-    button.setAttribute('aria-expanded', String(opening));
-  });
-  document.addEventListener('click', (event) => {
-    if (!panel.contains(event.target) && !button.contains(event.target)) close();
-  });
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
-})();
-</script>
 <script src="/Addiba/src/shared/pwa/addiba-pwa.js?v=20261218-inline-install-1" defer></script>
-  <script src="/Addiba/src/shared/pwa/addiba-navigation.js?v=20261219-notifications-panel-1" defer></script>
+  <script src="/Addiba/src/shared/pwa/addiba-navigation.js?v=20261219-notifications-panel-2" defer></script>
 </body>
 </html>
