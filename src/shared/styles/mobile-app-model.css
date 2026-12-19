@@ -402,3 +402,43 @@ button.secondary,.secondary{border-radius:10px}
    margin:6px 0 0!important;
  }
 }
+
+
+/* ADDIBA — correctif prioritaire du logo de l’en-tête d’accueil : icône et nom sur une seule ligne. */
+body.addiba-home-page > header > a.logo,
+body.addiba-home-page > header > a.logo:link,
+body.addiba-home-page > header > a.logo:visited {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+}
+body.addiba-home-page > header > a.logo > svg {
+  display: block !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+body.addiba-home-page > header > a.logo > span {
+  display: inline !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: max-content !important;
+  white-space: nowrap !important;
+  writing-mode: horizontal-tb !important;
+  line-height: 1 !important;
+}
+body.addiba-home-page > header > a.logo > span > span {
+  display: inline !important;
+  white-space: nowrap !important;
+}
