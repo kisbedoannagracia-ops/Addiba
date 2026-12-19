@@ -368,7 +368,7 @@
         // regroupés à droite. Évite que la marge automatique de la cloche
         // pousse le bouton ☰ hors de l'écran sur les petits téléphones.
         container.style.setProperty("display", "grid", "important");
-        container.style.setProperty("grid-template-columns", bell ? "minmax(0,1fr) 44px 44px" : "minmax(0,1fr) 44px", "important");
+        container.style.setProperty("grid-template-columns", bell ? "minmax(max-content,1fr) 44px 44px" : "minmax(max-content,1fr) 44px", "important");
         container.style.setProperty("justify-content", "space-between", "important");
         container.style.setProperty("grid-template-rows", "auto auto", "important");
         container.style.setProperty("column-gap", "14px", "important");
@@ -381,16 +381,20 @@
 
         logo.style.setProperty("grid-column", "1", "important");
         logo.style.setProperty("grid-row", "1", "important");
-        logo.style.setProperty("min-width", "0", "important");
-        logo.style.setProperty("width", "100%", "important");
-        logo.style.setProperty("max-width", "100%", "important");
+        // Le nom ADDIBA ne doit jamais être comprimé dans la colonne du logo.
+        logo.style.setProperty("min-width", "max-content", "important");
+        logo.style.setProperty("width", "max-content", "important");
+        logo.style.setProperty("max-width", "none", "important");
+        logo.style.setProperty("flex-shrink", "0", "important");
+        logo.style.setProperty("overflow", "visible", "important");
+        logo.style.setProperty("white-space", "nowrap", "important");
         logo.style.setProperty("font-size", "20px", "important");
         // Sur la page d'accueil, le pictogramme et le nom forment un seul
         // bloc horizontal. La largeur de la cellule ne doit jamais empiler
         // le nom sous le pictogramme.
         if (document.body.classList.contains("addiba-home-page")) {
           // En-tête d'accueil : symbole et nom ADDIBA côte à côte, sans span imbriqué.
-          container.style.setProperty("grid-template-columns", bell ? "minmax(0, 1fr) 44px 44px" : "minmax(0, 1fr) 44px", "important");
+          container.style.setProperty("grid-template-columns", bell ? "minmax(max-content, 1fr) 44px 44px" : "minmax(max-content, 1fr) 44px", "important");
           container.style.setProperty("column-gap", "18px", "important");
           container.style.setProperty("grid-template-rows", "52px auto", "important");
           container.style.setProperty("align-items", "center", "important");
@@ -417,8 +421,9 @@
           logo.style.setProperty("grid-column", "1", "important");
           logo.style.setProperty("grid-row", "1", "important");
           logo.style.setProperty("width", "max-content", "important");
-          logo.style.setProperty("max-width", "100%", "important");
-          logo.style.setProperty("min-width", "0", "important");
+          logo.style.setProperty("max-width", "none", "important");
+          logo.style.setProperty("min-width", "max-content", "important");
+          logo.style.setProperty("flex-shrink", "0", "important");
           logo.style.setProperty("font-size", "20px", "important");
           logo.style.setProperty("line-height", "1", "important");
           logo.style.setProperty("white-space", "nowrap", "important");
