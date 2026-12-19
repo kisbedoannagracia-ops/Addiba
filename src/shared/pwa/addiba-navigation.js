@@ -358,10 +358,10 @@
         // regroupés à droite. Évite que la marge automatique de la cloche
         // pousse le bouton ☰ hors de l'écran sur les petits téléphones.
         container.style.setProperty("display", "grid", "important");
-        container.style.setProperty("grid-template-columns", bell ? "minmax(0,1fr) 40px 40px" : "minmax(0,1fr) 40px", "important");
+        container.style.setProperty("grid-template-columns", bell ? "minmax(0,1fr) 44px 44px" : "minmax(0,1fr) 44px", "important");
         container.style.setProperty("justify-content", "space-between", "important");
         container.style.setProperty("grid-template-rows", "auto auto", "important");
-        container.style.setProperty("column-gap", "6px", "important");
+        container.style.setProperty("column-gap", "14px", "important");
         container.style.setProperty("row-gap", "0", "important");
         container.style.setProperty("align-items", "center", "important");
         container.style.setProperty("justify-content", "normal", "important");
@@ -414,23 +414,25 @@
           bell.style.setProperty("display", "block", "important");
           bell.style.setProperty("grid-column", "2", "important");
           bell.style.setProperty("grid-row", "1", "important");
-          bell.style.setProperty("width", "40px", "important");
-          bell.style.setProperty("min-width", "40px", "important");
-          bell.style.setProperty("height", "40px", "important");
+          bell.style.setProperty("width", "44px", "important");
+          bell.style.setProperty("min-width", "44px", "important");
+          bell.style.setProperty("height", "44px", "important");
           bell.style.setProperty("margin", "0", "important");
           bell.style.setProperty("position", "relative", "important");
           bell.style.setProperty("inset", "auto", "important");
           bell.style.setProperty("transform", "none", "important");
+          bell.style.setProperty("align-self", "center", "important");
+          bell.style.setProperty("justify-self", "center", "important");
         }
 
         toggle.style.setProperty("grid-column", bell ? "3" : "2", "important");
         toggle.style.setProperty("grid-row", "1", "important");
         toggle.style.setProperty("align-self", "center", "important");
-        toggle.style.setProperty("justify-self", "end", "important");
+        toggle.style.setProperty("justify-self", "center", "important");
         toggle.style.setProperty("display", "inline-flex", "important");
-        toggle.style.setProperty("width", "40px", "important");
-        toggle.style.setProperty("min-width", "40px", "important");
-        toggle.style.setProperty("height", "40px", "important");
+        toggle.style.setProperty("width", "44px", "important");
+        toggle.style.setProperty("min-width", "44px", "important");
+        toggle.style.setProperty("height", "44px", "important");
         toggle.style.setProperty("position", "static", "important");
         toggle.style.setProperty("inset", "auto", "important");
         toggle.style.setProperty("transform", "none", "important");
