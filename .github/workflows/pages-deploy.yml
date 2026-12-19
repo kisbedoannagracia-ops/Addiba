@@ -1,4 +1,5 @@
 name: ADDIBA GitHub Pages deployment
+# Fresh deployment trigger; site files remain unchanged.
 
 on:
   push:
