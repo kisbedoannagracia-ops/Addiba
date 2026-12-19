@@ -403,7 +403,7 @@
         toggle.style.setProperty("position", "static", "important");
         toggle.style.setProperty("inset", "auto", "important");
         toggle.style.setProperty("transform", "none", "important");
-        toggle.style.setProperty("margin", bell ? "0 0 0 12px" : "0 0 0 auto", "important");
+        toggle.style.setProperty("margin", "0 0 0 auto", "important");
 
         nav.style.setProperty("order", "4", "important");
         nav.style.setProperty("flex", "0 0 100%", "important");
