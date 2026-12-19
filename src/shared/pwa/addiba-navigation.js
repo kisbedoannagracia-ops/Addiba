@@ -249,22 +249,35 @@
       const closeNotifications = () => {
         panel.hidden = true;
         panel.style.setProperty("display", "none", "important");
+        panel.style.setProperty("visibility", "hidden", "important");
+        panel.style.setProperty("opacity", "0", "important");
         bellButton.setAttribute("aria-expanded", "false");
       };
+      const openNotifications = () => {
+        // Le panneau est rendu visible explicitement, indépendamment des
+        // styles hérités et sans dépendre d'un gestionnaire global de clic.
+        panel.hidden = false;
+        panel.style.setProperty("position", "fixed", "important");
+        panel.style.setProperty("display", "block", "important");
+        panel.style.setProperty("visibility", "visible", "important");
+        panel.style.setProperty("opacity", "1", "important");
+        panel.style.setProperty("pointer-events", "auto", "important");
+        panel.style.setProperty("z-index", "2147483647", "important");
+        bellButton.setAttribute("aria-expanded", "true");
+      };
+      closeNotifications();
+      bellButton.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        const isOpen = bellButton.getAttribute("aria-expanded") === "true";
+        if (isOpen) closeNotifications();
+        else openNotifications();
+      });
       document.addEventListener("click", event => {
         const target = event.target;
-        if (target && (target === bellButton || bellButton.contains(target))) {
-          event.preventDefault();
-          event.stopPropagation();
-          const opening = panel.hidden || panel.style.display === "none";
-          panel.hidden = !opening;
-          panel.style.setProperty("display", opening ? "block" : "none", "important");
-          bellButton.setAttribute("aria-expanded", String(opening));
-          return;
-        }
-        if (target && panel.contains(target)) return;
+        if (target && (bellButton.contains(target) || panel.contains(target))) return;
         closeNotifications();
-      }, true);
+      });
       document.addEventListener("keydown", event => {
         if (event.key === "Escape") closeNotifications();
       });
