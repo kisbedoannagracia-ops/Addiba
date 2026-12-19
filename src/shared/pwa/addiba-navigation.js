@@ -359,54 +359,54 @@
         toggle.style.setProperty("margin-left", "12px", "important");
       }
       if (window.matchMedia("(max-width: 1100px)").matches) {
-        // Flexbox garantit l'ordre réel gauche-droite, sans dépendre
-        // des anciennes grilles ou positions absolues des feuilles CSS.
-        container.style.setProperty("display", "flex", "important");
-        container.style.setProperty("flex-direction", "row", "important");
-        container.style.setProperty("flex-wrap", "wrap", "important");
+        // Grille à trois colonnes : logo à gauche, cloche et menu
+        // regroupés à droite. Évite que la marge automatique de la cloche
+        // pousse le bouton ☰ hors de l'écran sur les petits téléphones.
+        container.style.setProperty("display", "grid", "important");
+        container.style.setProperty("grid-template-columns", "minmax(0, 1fr) 42px 42px", "important");
+        container.style.setProperty("grid-template-rows", "auto auto", "important");
+        container.style.setProperty("column-gap", "12px", "important");
+        container.style.setProperty("row-gap", "0", "important");
         container.style.setProperty("align-items", "center", "important");
-        container.style.setProperty("justify-content", "space-between", "important");
-        container.style.setProperty("gap", "0", "important");
+        container.style.setProperty("justify-content", "normal", "important");
         container.style.setProperty("width", "100%", "important");
-        container.style.setProperty("padding", "0 5%", "important");
+        container.style.setProperty("padding", "10px 5%", "important");
         container.style.setProperty("box-sizing", "border-box", "important");
 
-        // Sur la page Projets, le logo reste à gauche et le bouton de menu à droite.
-        const menuOnLeft = false;
-        toggle.style.setProperty("order", menuOnLeft ? "1" : "3", "important");
-        logo.style.setProperty("order", menuOnLeft ? "2" : "1", "important");
-        logo.style.setProperty("flex", "0 0 auto", "important");
-        logo.style.setProperty("min-width", "max-content", "important");
+        logo.style.setProperty("grid-column", "1", "important");
+        logo.style.setProperty("grid-row", "1", "important");
+        logo.style.setProperty("min-width", "0", "important");
+        logo.style.setProperty("max-width", "100%", "important");
         logo.style.setProperty("white-space", "nowrap", "important");
         logo.style.setProperty("overflow", "visible", "important");
         logo.style.setProperty("margin", "0", "important");
 
         if (bell) {
           bell.style.setProperty("display", "block", "important");
-          bell.style.setProperty("order", menuOnLeft ? "3" : "2", "important");
-          bell.style.setProperty("flex", "0 0 42px", "important");
+          bell.style.setProperty("grid-column", "2", "important");
+          bell.style.setProperty("grid-row", "1", "important");
           bell.style.setProperty("width", "42px", "important");
           bell.style.setProperty("min-width", "42px", "important");
           bell.style.setProperty("height", "42px", "important");
-          bell.style.setProperty("margin", "0 0 0 auto", "important");
+          bell.style.setProperty("margin", "0", "important");
           bell.style.setProperty("position", "relative", "important");
           bell.style.setProperty("inset", "auto", "important");
           bell.style.setProperty("transform", "none", "important");
         }
 
-        toggle.style.setProperty("order", menuOnLeft ? "1" : "3", "important");
+        toggle.style.setProperty("grid-column", bell ? "3" : "2", "important");
+        toggle.style.setProperty("grid-row", "1", "important");
         toggle.style.setProperty("display", "inline-flex", "important");
-        toggle.style.setProperty("flex", "0 0 42px", "important");
         toggle.style.setProperty("width", "42px", "important");
         toggle.style.setProperty("min-width", "42px", "important");
         toggle.style.setProperty("height", "42px", "important");
         toggle.style.setProperty("position", "static", "important");
         toggle.style.setProperty("inset", "auto", "important");
         toggle.style.setProperty("transform", "none", "important");
-        toggle.style.setProperty("margin", bell ? "0 0 0 12px" : "0 0 0 auto", "important");
+        toggle.style.setProperty("margin", "0", "important");
 
-        nav.style.setProperty("order", "4", "important");
-        nav.style.setProperty("flex", "0 0 100%", "important");
+        nav.style.setProperty("grid-column", "1 / -1", "important");
+        nav.style.setProperty("grid-row", "2", "important");
         nav.style.setProperty("width", "100%", "important");
         nav.style.setProperty("box-sizing", "border-box", "important");
       } else {
