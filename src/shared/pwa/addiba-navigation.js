@@ -223,8 +223,18 @@
       container.style.setProperty("display", "flex", "important");
       container.style.setProperty("align-items", "center", "important");
       container.style.setProperty("box-sizing", "border-box", "important");
-      logo.style.setProperty("display", "inline-block", "important");
+      logo.style.setProperty("display", brand === null ? "inline-flex" : "inline-block", "important");
       logo.style.setProperty("align-items", "center", "important");
+      if (brand === null) {
+        logo.style.setProperty("gap", "10px", "important");
+        const symbol = logo.querySelector("svg");
+        if (symbol) {
+          symbol.style.setProperty("display", "block", "important");
+          symbol.style.setProperty("width", "46px", "important");
+          symbol.style.setProperty("height", "46px", "important");
+          symbol.style.setProperty("flex", "0 0 46px", "important");
+        }
+      }
       logo.style.setProperty("flex", "0 0 auto", "important");
       logo.style.setProperty("min-width", "max-content", "important");
       logo.style.setProperty("white-space", "nowrap", "important");
