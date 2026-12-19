@@ -16,23 +16,33 @@
 
 <link rel="stylesheet" href="/Addiba/src/shared/styles/layout.css">
   <link rel="stylesheet" href="/Addiba/src/shared/styles/unified-identity.css?v=20261201-identity-1">
-<style id="addiba-group-logo-correction">
-@media (max-width: 1100px) {
-  body.addiba-alteva-layout header.addiba-global-header .logo {
-    display: inline-block !important;
-    width: max-content !important;
-    min-width: max-content !important;
-    max-width: 100% !important;
-    font-size: 28px !important;
-    line-height: 1.15 !important;
-    letter-spacing: 1.5px !important;
-    white-space: nowrap !important;
+<style id="addiba-wordmark-no-wrap">
+  body.addiba-alteva-layout header.addiba-global-header .logo,
+  body.addiba-alteva-layout > header .logo {
+    display:inline-flex !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    flex:0 0 auto !important;
+    width:max-content !important;
+    min-width:max-content !important;
+    max-width:none !important;
+    overflow:visible !important;
+    white-space:nowrap !important;
+    word-break:keep-all !important;
+    overflow-wrap:normal !important;
+    line-height:1.1 !important;
+    font-size:23px !important;
   }
-  body.addiba-alteva-layout header.addiba-global-header .logo span {
-    display: inline !important;
-    white-space: nowrap !important;
+  body.addiba-alteva-layout header.addiba-global-header .logo > span,
+  body.addiba-alteva-layout > header .logo > span {
+    display:inline !important;
+    flex:0 0 auto !important;
+    white-space:nowrap !important;
+    word-break:keep-all !important;
+    overflow-wrap:normal !important;
   }
-}
 </style>
 </head>
 <body class="addiba-alteva-layout" data-brand="group">
