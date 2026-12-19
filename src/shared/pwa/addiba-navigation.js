@@ -12,7 +12,7 @@
     ["ADDIBA FINANCE", "https://kisbedoannagracia-ops.github.io/ADDIBA-FINANCE/"],
     ["Assistant IA", "/Addiba/pages/app/assistant-ia.html"],
     ["Notre mission", "/Addiba/pages/group/mission.html"], ["Projets", "/Addiba/pages/group/projets.html"],
-    ["Espace fondateur", "/Addiba/pages/auth/connexion.html"], ["Espace entreprise", "/Addiba/pages/auth/connexion.html"],
+    ["Espace fondateur", "/Addiba/pages/app/espace-fondateur.html"], ["Espace entreprise", "/Addiba/pages/auth/connexion.html"],
     ["Contact", "/Addiba/pages/group/contact.html"], ["Inscrire mon entreprise", "/Addiba/pages/auth/inscription.html"]
   ];
 
@@ -368,6 +368,7 @@
         container.style.setProperty("justify-content", projectsPage ? "space-between" : "flex-start", "important");
         container.style.setProperty("gap", projectsPage ? "0" : "30px", "important");
         container.style.setProperty("width", "100%", "important");
+        container.style.setProperty("padding", "0 5%", "important");
         container.style.setProperty("box-sizing", "border-box", "important");
 
         // Sur la page Projets, le logo reste à gauche et le bouton de menu à droite.
