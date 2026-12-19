@@ -266,18 +266,22 @@
         bellButton.setAttribute("aria-expanded", "true");
       };
       closeNotifications();
-      bellButton.addEventListener("click", event => {
-        event.preventDefault();
-        event.stopPropagation();
-        const isOpen = bellButton.getAttribute("aria-expanded") === "true";
-        if (isOpen) closeNotifications();
-        else openNotifications();
-      });
+      // Un seul gestionnaire en capture au niveau du document :
+      // il reçoit le clic même si un autre script intercepte ensuite l'événement.
       document.addEventListener("click", event => {
-        const target = event.target;
+        const target = event.target instanceof Element ? event.target : null;
+        const clickedBell = target?.closest(".addiba-notification-button") === bellButton;
+        if (clickedBell) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          const isOpen = bellButton.getAttribute("aria-expanded") === "true";
+          if (isOpen) closeNotifications();
+          else openNotifications();
+          return;
+        }
         if (target && (bellButton.contains(target) || panel.contains(target))) return;
         closeNotifications();
-      });
+      }, true);
       document.addEventListener("keydown", event => {
         if (event.key === "Escape") closeNotifications();
       });
