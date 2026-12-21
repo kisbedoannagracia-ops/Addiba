@@ -12,7 +12,7 @@
     ["ADDIBA FINANCE", "https://kisbedoannagracia-ops.github.io/ADDIBA-FINANCE/"],
     ["Assistant IA", "/Addiba/pages/app/assistant-ia.html"],
     ["Notre mission", "/Addiba/pages/group/mission.html"], ["Projets", "/Addiba/pages/group/projets.html"],
-    ["Espace fondateur", "/Addiba/pages/app/espace-fondateur.html"], ["Espace entreprise", "/Addiba/pages/auth/connexion.html"],
+    ["Espace fondateur", "/Addiba/pages/app/espace-fondateur.html"], ["Espace entreprise", "/Addiba/pages/auth/connexion.html"], ["Profil", "/Addiba/pages/app/espace-personnel.html"],
     ["Contact", "/Addiba/pages/group/contact.html"], ["Inscrire mon entreprise", "/Addiba/pages/auth/inscription.html"]
   ];
 
