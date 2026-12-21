@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c">
+<title>Paramètres du profil | ADDIBA</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/addiba-192.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/Addiba/src/shared/styles/mobile.css">
+<link rel="stylesheet" href="/Addiba/src/shared/styles/navigation.css">
+<link rel="stylesheet" href="/Addiba/src/features/profile/profile.css">
+<style>
+.settings-intro{color:#c8d7e8;font-size:12px;margin:0 0 14px}
+.settings-section{background:#fff;color:#17243c;border-radius:14px;padding:15px;margin:0 0 12px}
+.settings-section h2{font-size:14px;margin:0 0 4px;color:#17243c}
+.settings-section>p{font-size:11px;color:#718096;margin:0 0 12px}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid #edf0f4}
+.settings-row:first-of-type{border-top:0}
+.settings-row strong{display:block;font-size:12px;color:#1b2b43}
+.settings-row small{display:block;font-size:10px;color:#718096;margin-top:2px}
+.settings-row input[type=checkbox]{width:20px;height:20px;accent-color:#20bd83;flex:0 0 auto}
+.settings-row select{width:145px;max-width:48%;min-width:0;border:1px solid #dfe5ec;border-radius:8px;padding:8px;background:#fff;color:#17243c;font-size:12px}
+.settings-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #edf0f4;color:#173451;text-decoration:none;font-size:12px;font-weight:800}
+.settings-link:first-of-type{border-top:0}.settings-return-link{color:#fff;font-size:16px;font-weight:900;text-shadow:none;}
+.settings-link span:last-child{color:#20a875;font-size:18px}
+.settings-info{background:#f2f7fb;border:1px solid #e2eaf1;border-radius:9px;padding:10px;color:#607087;font-size:10px;line-height:1.5}
+.settings-save{width:100%;border:0;border-radius:9px;min-height:42px;background:#20bd83;color:#062b20;font-weight:900;font-size:12px}
+.settings-status{min-height:18px;color:#08774f;font-size:11px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<header class="profile-header">
+  <a class="brand logo" href="/Addiba/">ADDIBA</a>
+  <span class="personal-space-label">PARAMÈTRES DU PROFIL</span>
+  <nav aria-label="Navigation ADDIBA"><a href="/Addiba/">Accueil</a><a href="/Addiba/pages/app/profil.html" aria-current="page">Profil</a></nav>
+</header>
+<main class="profile-shell">
+  <p class="settings-intro">Personnalisez votre expérience et gérez les préférences de votre compte ADDIBA.</p>
+  <section class="settings-section" aria-labelledby="account-title">
+    <h2 id="account-title">Compte et sécurité</h2>
+    <p>Retrouvez les informations et les commandes de protection de votre compte.</p>
+    <a class="settings-link" href="/Addiba/pages/app/profil.html#informations"><span>Informations personnelles</span><span>›</span></a>
+    <a class="settings-link" href="/Addiba/pages/app/profil.html#securite"><span>Mot de passe et sécurité</span><span>›</span></a>
+    <a class="settings-link" href="/Addiba/pages/app/profil.html#protection"><span>Mes espaces et affiliations</span><span>›</span></a>
+  </section>
+  <section class="settings-section" aria-labelledby="notifications-title">
+    <h2 id="notifications-title">Notifications</h2>
+    <p>Choisissez les catégories d'alertes que vous souhaitez voir dans cette expérience.</p>
+    <label class="settings-row"><span><strong>Alertes de sécurité</strong><small>Informations importantes concernant la protection du compte.</small></span><input type="checkbox" data-pref="security" checked></label>
+    <label class="settings-row"><span><strong>Activité du compte</strong><small>Informations sur les changements et activités du compte.</small></span><input type="checkbox" data-pref="activity" checked></label>
+    <label class="settings-row"><span><strong>Actualités et nouveautés ADDIBA</strong><small>Informations sur les nouveautés et améliorations.</small></span><input type="checkbox" data-pref="news"></label>
+    <div class="settings-info">Ces préférences sont enregistrées sur cet appareil. Elles ne désactivent pas encore les notifications envoyées par un serveur ou par e-mail.</div>
+  </section>
+  <section class="settings-section" aria-labelledby="preferences-title">
+    <h2 id="preferences-title">Préférences</h2>
+    <p>Réglez les préférences de cette page.</p>
+    <label class="settings-row"><span><strong>Langue</strong><small>Langue d'affichage de cette interface.</small></span><select id="pref-language" aria-label="Langue d’affichage"><option value="Français">Français</option></select></label>
+    <label class="settings-row"><span><strong>Animations réduites</strong><small>Limiter les effets de transition sur cette page.</small></span><input type="checkbox" id="pref-motion"></label>
+  </section>
+  <section class="settings-section" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Confidentialité</h2>
+    <p>Accès rapide aux commandes disponibles pour votre compte.</p>
+    <a class="settings-link" href="/Addiba/pages/app/profil.html#securite"><span>Modifier votre mot de passe</span><span>›</span></a>
+    <a class="settings-link" href="/Addiba/pages/app/notifications.html"><span>Consulter vos notifications</span><span>›</span></a>
+    <div class="settings-info">Les paramètres de confidentialité avancés, les sessions actives et la suppression du compte ne sont pas encore configurés ici. Aucun réglage serveur n'est modifié par cette page.</div>
+  </section>
+  <button class="settings-save" id="save-settings" type="button">Enregistrer mes préférences</button>
+  <p class="settings-status" id="settings-status" role="status" aria-live="polite"></p>
+  <a class="settings-link settings-return-link" href="/Addiba/pages/app/profil.html"><span>← Retour à mon profil</span><span></span></a>
+  <footer>ADDIBA · Paramètres personnels</footer>
+</main>
+<script type="module">
+import { supabase } from "/Addiba/src/core/supabase-client.js";
+const status=document.getElementById("settings-status");
+try{const {data:{user},error}=await supabase.auth.getUser();if(error)throw error;if(!user)location.href="/Addiba/pages/auth/connexion.html?next=parametres-profil.html";}catch(e){console.warn("Vérification de session indisponible",e);if(!navigator.onLine)status.textContent="Connexion indisponible. Vérifiez votre réseau puis réessayez.";}
+const defaults={security:true,activity:true,news:false,motion:false,language:"Français"};
+const key="addiba_profile_preferences_v1";
+let saved={...defaults};
+try{const parsed=JSON.parse(localStorage.getItem(key)||"{}");saved={...defaults,...parsed};}catch(e){console.warn("Préférences locales illisibles",e);}
+document.querySelectorAll("[data-pref]").forEach(el=>el.checked=Boolean(saved[el.dataset.pref]));
+document.getElementById("pref-motion").checked=Boolean(saved.motion);
+const languageInput=document.getElementById("pref-language");
+fetch("/Addiba/src/features/profile/languages.json").then(r=>r.json()).then(items=>{items.forEach(name=>{if(name==="Français")return;const option=document.createElement("option");option.value=name;option.textContent=name;languageInput.appendChild(option);});const wanted=(saved.language==="fr"||!saved.language)?"Français":saved.language;if([...languageInput.options].some(option=>option.value===wanted))languageInput.value=wanted;}).catch(()=>{const wanted=(saved.language==="fr"||!saved.language)?"Français":saved.language;if([...languageInput.options].some(option=>option.value===wanted))languageInput.value=wanted;});
+document.getElementById("save-settings").addEventListener("click",()=>{
+ const next={security:true,activity:true,news:false,motion:document.getElementById("pref-motion").checked,language:document.getElementById("pref-language").value.trim()||"Français"};
+ document.querySelectorAll("[data-pref]").forEach(el=>next[el.dataset.pref]=el.checked);
+ try{localStorage.setItem(key,JSON.stringify(next));status.textContent="Préférences enregistrées sur cet appareil.";}
+ catch(e){status.textContent="Impossible d'enregistrer les préférences sur cet appareil.";}
+});
+if(saved.motion)document.documentElement.style.scrollBehavior="auto";
+</script>
+<script src="" defer></script>
+<script src="" defer></script>
+</body></html>
