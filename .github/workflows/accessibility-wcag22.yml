@@ -23,9 +23,31 @@ jobs:
       - name: Install Chrome driver
         run: browser-driver-manager install chrome
       - name: Scan public ADDIBA pages against WCAG 2.2 A/AA rules
+        shell: bash
         run: |
           mkdir -p axe-results
-          axe "https://kisbedoannagracia-ops.github.io/Addiba/" --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa --load-delay=2000 --save addiba-home.json --dir ./axe-results --exit
+          failures=0
+          pages=(
+            "https://kisbedoannagracia-ops.github.io/Addiba/"
+            "https://kisbedoannagracia-ops.github.io/Addiba/pages/group/a-propos.html"
+            "https://kisbedoannagracia-ops.github.io/Addiba/pages/group/domaines.html"
+            "https://kisbedoannagracia-ops.github.io/Addiba/pages/group/mission.html"
+            "https://kisbedoannagracia-ops.github.io/Addiba/pages/group/nos-marques.html"
+            "https://kisbedoannagracia-ops.github.io/Addiba/pages/group/projets.html"
+            "https://kisbedoannagracia-ops.github.io/Addiba/pages/group/contact.html"
+            "https://kisbedoannagracia-ops.github.io/Addiba/pages/group/finance.html"
+            "https://kisbedoannagracia-ops.github.io/Addiba/pages/group/reseau-addiba.html"
+          )
+          for url in "${pages[@]}"; do
+            slug="$(printf '%s' "$url" | sed 's#https://kisbedoannagracia-ops.github.io/Addiba/##; s#[^A-Za-z0-9]#-#g; s#-\+#-#g; s#^-##; s#-$#')"
+            [ -n "$slug" ] || slug="home"
+            echo "::group::WCAG scan: $url"
+            if ! axe "$url" --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa --load-delay=2000 --save "$slug.json" --dir ./axe-results --exit; then
+              failures=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$failures"
       - name: Upload accessibility evidence
         if: always()
         uses: actions/upload-artifact@v4
