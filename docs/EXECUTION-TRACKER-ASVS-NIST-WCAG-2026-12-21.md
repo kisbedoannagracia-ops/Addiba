@@ -52,3 +52,10 @@ Revue manuelle encore nécessaire : parcours clavier complet, ordre et visibilit
 - Aucun secret ne doit être copié dans les preuves ou tickets.
 - Aucun changement de production Supabase, migration, activation de paiement réel, fusion ou déploiement sans revue et validation explicites.
 - Préserver le travail de Jules, l'interface, les couleurs et les parcours qui ne nécessitent pas de correction démontrée.
+
+## Premières preuves exécutées — 21 décembre 2026
+
+- Scan axe-core 4.14.1 de la page d'accueil : ÉCHEC, 9 occurrences (8 contrastes et 1 avoid-inline-spacing). Rapport archivé dans l'artefact CI. Issue #294.
+- Parcours FINANCE historique intégré : password grant direct et stockage manuel de jetons confirmés dans connexion-rest.js. Issue #293.
+- Le test de non-régression de connexion du dépôt FINANCE est en préparation dans son dépôt séparé ; voir issue FINANCE #54.
+- Aucune correction de couleur ou d'interface n'a été appliquée.
