@@ -442,3 +442,13 @@ body.addiba-home-page > header > a.logo > span > span {
   display: inline !important;
   white-space: nowrap !important;
 }
+
+
+/* WCAG 2.2 AA — correction ciblée des textes signalés par axe-core.
+   Les fonds, la palette de marque et la structure des composants restent inchangés. */
+.addiba-home-page .app-kicker,
+.addiba-home-page .app-launch-foot,
+.addiba-home-page .app-card-label{color:#0b7654}
+.addiba-home-page .app-launcher-heading p{color:#59677b}
+.addiba-home-page .portal-overview .section-title p{color:#536176}
+.addiba-home-page main>section[style*="background:#eef3f8"] .section-title p{color:#536176}
