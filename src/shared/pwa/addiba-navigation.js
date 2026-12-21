@@ -130,6 +130,8 @@
     // de page transforme le dernier segment du logo en élément de bloc.
     logo.style.setProperty("white-space", "nowrap", "important");
     logo.style.setProperty("display", "inline-flex", "important");
+    logo.style.setProperty("flex-direction", "row", "important");
+    logo.style.setProperty("align-items", "center", "important");
     logo.style.setProperty("flex-wrap", "nowrap", "important");
     logo.style.setProperty("word-break", "keep-all", "important");
     logo.style.setProperty("overflow-wrap", "normal", "important");
