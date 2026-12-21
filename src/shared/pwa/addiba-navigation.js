@@ -477,7 +477,7 @@
           toggle.style.setProperty("margin", "0", "important");
           toggle.style.setProperty("transform", "none", "important");
         }
-        logo.style.setProperty("letter-spacing", ".02em", "important");
+        logo.style.removeProperty("letter-spacing");
         logo.style.setProperty("overflow", "visible", "important");
         logo.style.setProperty("justify-self", "start", "important");
         logo.style.setProperty("flex-shrink", "0", "important");
