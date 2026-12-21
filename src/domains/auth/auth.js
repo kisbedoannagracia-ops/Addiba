@@ -70,7 +70,7 @@ async function getAccountState(userId) {
 
   const { data: membershipRows, error: membershipError } = await supabase
     .from("membres_entreprises").select("entreprise_id,role,statut")
-    .eq("user_id", userId).order("created_at", { ascending: true }).limit(100);
+    .eq("utilisateur_id", userId).order("created_at", { ascending: true }).limit(100);
   if (membershipError) throw membershipError;
   const activeMemberships = (membershipRows || []).filter(row => row.statut === "actif");
 
