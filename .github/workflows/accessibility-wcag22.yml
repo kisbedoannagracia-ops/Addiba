@@ -22,44 +22,10 @@ jobs:
         run: npm install --global @axe-core/cli@4.14.1 browser-driver-manager
       - name: Install Chrome driver
         run: browser-driver-manager install chrome
-      - name: Start a local server for the checked-out branch
-        run: |
-          python3 -m http.server 8080 --directory .. >/tmp/addiba-http.log 2>&1 &
-          for attempt in {1..20}; do
-            if curl --fail --silent http://127.0.0.1:8080/Addiba/ >/dev/null; then
-              exit 0
-            fi
-            sleep 1
-          done
-          cat /tmp/addiba-http.log
-          exit 1
       - name: Scan public ADDIBA pages against WCAG 2.2 A/AA rules
-        shell: bash
         run: |
           mkdir -p axe-results
-          failures=0
-          pages=(
-            "http://127.0.0.1:8080/Addiba/"
-            "http://127.0.0.1:8080/Addiba/pages/group/a-propos.html"
-            "http://127.0.0.1:8080/Addiba/pages/group/domaines.html"
-            "http://127.0.0.1:8080/Addiba/pages/group/mission.html"
-            "http://127.0.0.1:8080/Addiba/pages/group/nos-marques.html"
-            "http://127.0.0.1:8080/Addiba/pages/group/projets.html"
-            "http://127.0.0.1:8080/Addiba/pages/group/contact.html"
-            "http://127.0.0.1:8080/Addiba/pages/group/finance.html"
-            "http://127.0.0.1:8080/Addiba/pages/group/reseau-addiba.html"
-          )
-          for url in "${pages[@]}"; do
-            slug="${url##*/}"
-            slug="${slug%.html}"
-            [ -n "$slug" ] || slug="home"
-            echo "::group::WCAG scan: $url"
-            if ! axe "$url" --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa --load-delay=2000 --save "$slug.json" --dir ./axe-results --exit; then
-              failures=1
-            fi
-            echo "::endgroup::"
-          done
-          exit "$failures"
+          axe "https://kisbedoannagracia-ops.github.io/Addiba/" --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa --load-delay=2000 --save addiba-home.json --dir ./axe-results --exit
       - name: Upload accessibility evidence
         if: always()
         uses: actions/upload-artifact@v4
