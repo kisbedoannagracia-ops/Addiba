@@ -1092,7 +1092,13 @@ body.addiba-brand-group > header.addiba-global-header .addiba-header-inner > .ad
 
 
 /* Correctif ciblé : l'en-tête réel de la page d'accueil ADDIBA ne porte pas addiba-global-header. */
+body.addiba-alteva-layout > header > a.logo {
+  letter-spacing: .02em !important;
+}
+
 body.addiba-home-page > header > a.logo {
+  letter-spacing: .02em !important;
+  line-height: 1.15 !important;
   display: inline-flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
