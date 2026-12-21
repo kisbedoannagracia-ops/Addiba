@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c">
+<title>Espace personnel | ADDIBA</title>
+<link rel="stylesheet" href="/Addiba/src/shared/styles/mobile.css?v=20261221-personal-space">
+<style>
+:root{color-scheme:dark;--navy:#101f3c;--panel:#1b3658;--green:#20bd83;--ink:#192e50;--muted:#8290a4;--line:rgba(190,211,234,.18);--page:#10213f}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:#f5f8fc;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.topbar{min-height:112px;padding:18px max(24px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;background:#101f3c;border-bottom:1px solid rgba(255,255,255,.13)}
+.brand{font-size:30px;letter-spacing:1px;font-weight:900;color:#fff;text-decoration:none;white-space:nowrap}.brand span{color:#fff}
+.tag{display:inline-block;margin-left:12px;padding:10px 16px;border-radius:24px;background:#064e43;color:#5de0ae;font-size:14px;font-weight:850;vertical-align:middle}
+.menu{width:58px;height:58px;border:1px solid #61718a;border-radius:14px;background:transparent;color:white;font-size:30px}
+main{width:min(960px,94%);margin:0 auto;padding:22px 0 48px}
+.panel{background:#1b3658;border:1px solid rgba(188,211,237,.18);border-radius:24px;padding:26px;margin-bottom:22px;box-shadow:0 10px 26px rgba(0,0,0,.08)}
+h1{font-size:25px;margin:0 0 22px}h2{font-size:22px;margin:0 0 10px}.space-row{display:flex;align-items:center;gap:18px;min-height:86px;border-bottom:1px solid var(--line);color:#f4f7fb;text-decoration:none;font-size:18px;font-weight:750}.space-row:last-of-type{border-bottom:0}.space-icon{width:26px;text-align:center;color:#61d5ad;font-size:21px}.chevron{margin-left:auto;color:#d4e3f2;font-size:28px}
+.affiliation{margin-top:14px;border:1px solid rgba(188,211,237,.22);border-radius:17px;padding:20px}.affiliation h3{font-size:17px;margin:0 0 14px}.affiliation p{margin:0;color:#bdcbdc;line-height:1.6}
+.form-panel{background:#fff;color:#17253c;border-radius:26px;padding:28px;margin-bottom:22px}.form-panel h2{font-size:24px}.sub{color:#7c8796;margin:0 0 26px;font-size:17px}
+label{display:block;font-size:13px;font-weight:850;color:#687384;margin:18px 0 9px;text-transform:uppercase;letter-spacing:.02em}
+input{width:100%;min-height:72px;border:2px solid #e3e7eb;border-radius:16px;padding:16px 18px;font-size:19px;font-weight:650;color:#17253c;background:#fff;outline:none}
+input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(32,189,131,.13)}
+.field-row{display:flex;gap:12px;align-items:stretch}.field-row input{min-width:0;flex:1}.show{border:1px solid #e0e4ea;background:#f4f6fa;color:#26364e;border-radius:15px;padding:0 17px;font-weight:800}
+.primary{width:100%;min-height:76px;margin-top:20px;border:0;border-radius:16px;background:var(--green);color:#082b25;font-size:17px;font-weight:900}
+.noticebox{background:#f1f4fa;border:1px solid #e0e6ee;border-radius:17px;padding:19px;margin-top:22px;color:#24344b}.noticebox strong{display:block;margin-bottom:10px}.noticebox p{color:#7c8796;line-height:1.6;margin:0}
+.danger{width:100%;min-height:68px;margin-top:18px;border:1px solid #eadada;border-radius:16px;background:#fff;color:#9b403d;font-weight:850;font-size:17px}
+.status{padding:13px 16px;border-radius:12px;background:#fff0ed;color:#91463e;margin-bottom:18px;line-height:1.5}.status[hidden]{display:none}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.actions button{flex:1;min-height:58px;border:0;border-radius:12px;background:#101f3c;color:#fff;font-weight:850}
+@media(max-width:620px){.topbar{min-height:128px;padding:16px 18px}.brand{font-size:27px}.tag{font-size:12px;margin-left:8px;padding:9px 12px}.menu{width:58px;height:58px}main{width:94%;padding-top:4px}.panel{padding:24px 26px;border-radius:25px}.form-panel{padding:25px 26px;border-radius:25px}.space-row{font-size:17px;min-height:86px}.field-row{gap:9px}.show{padding:0 13px}.form-panel h2{font-size:23px}}
+</style>
+</head>
+<body data-private="true">
+<header class="topbar">
+<a class="brand" href="/Addiba/">ADDIBA <span class="tag">ESPACE PERSONNEL</span></a>
+<button class="menu" type="button" aria-label="Menu" id="menuButton">☰</button>
+</header>
+<main>
+<div id="status" class="status" role="status" aria-live="polite" hidden></div>
+<section class="panel" aria-labelledby="spaces-title">
+<h1 id="spaces-title">Mes espaces</h1>
+<a class="space-row" href="/Addiba/pages/app/espace-fondateur.html"><span class="space-icon">⌘</span><span>Espace fondateur</span><span class="chevron">›</span></a>
+<a class="space-row" href="/Addiba/pages/auth/connexion.html"><span class="space-icon">♧</span><span>Espace entreprise</span><span class="chevron">›</span></a>
+<a class="space-row" href="https://kisbedoannagracia-ops.github.io/ADDIBA-FINANCE/"><span class="space-icon">▣</span><span>ADDIBA FINANCE</span><span class="chevron">›</span></a>
+<div class="affiliation"><h3>Mes affiliations</h3><p id="affiliations">Chargement de vos affiliations...</p></div>
+</section>
+<section class="form-panel" aria-labelledby="security-title">
+<h2 id="security-title">Sécurité du compte</h2><p class="sub">Protégez votre identité numérique.</p>
+<form id="passwordForm">
+<label for="newPassword">Nouveau mot de passe</label><div class="field-row"><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="8 caractères minimum"><button class="show" type="button" data-target="newPassword">Afficher</button></div>
+<label for="confirmPassword">Confirmer le nouveau mot de passe</label><div class="field-row"><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password"><button class="show" type="button" data-target="confirmPassword">Afficher</button></div>
+<button class="actions" style="width:100%;margin-top:18px" type="submit"><span class="primary" style="display:grid;place-items:center;margin:0">Mettre à jour le mot de passe</span></button>
+</form>
+<div class="noticebox"><strong>Votre compte est personnel</strong><p>Ne partagez jamais votre mot de passe ni vos codes de vérification.</p></div>
+<button class="danger" id="logout" type="button">Se déconnecter</button>
+</section>
+<section class="form-panel" aria-labelledby="identity-title">
+<h2 id="identity-title">Informations personnelles</h2><p class="sub">Gérez les informations de votre compte.</p>
+<form id="identityForm">
+<label for="fullName">Nom complet</label><input id="fullName" autocomplete="name" placeholder="Votre nom complet">
+<label for="phone">Téléphone</label><input id="phone" type="tel" autocomplete="tel" placeholder="+226 XX XX XX XX">
+<label for="country">Pays</label><input id="country" autocomplete="country-name" value="Burkina Faso">
+<button class="primary" type="submit">Enregistrer les modifications</button>
+</form>
+</section>
+</main>
+<script type="module">
+import {supabase} from "/Addiba/src/core/supabase-client.js";
+const $=id=>document.getElementById(id), status=$("status");
+function message(text){status.textContent=text;status.hidden=false}
+let activeUser=null;
+try{
+ const {data,error}=await supabase.auth.getSession();
+ if(error)throw error;
+ activeUser=data.session?.user||null;
+ if(activeUser){
+  const m=activeUser.user_metadata||{};
+  $("fullName").value=m.nom_complet||m.full_name||m.name||"";
+  $("phone").value=m.telephone||m.phone||"";
+  $("country").value=m.pays||m.country||"Burkina Faso";
+  $("affiliations").textContent="Vos espaces sont accessibles selon les affiliations et autorisations associées à votre compte.";
+ }else{
+  $("affiliations").textContent="Connectez-vous avec le compte ADDIBA pour consulter vos affiliations.";
+  message("Auth session missing! Votre session n'est pas visible depuis la configuration actuelle. Cette page ne vous déconnecte pas et ne vous redirige pas.");
+ }
+}catch(e){$("affiliations").textContent="Les affiliations ne sont pas disponibles pour le moment.";message("Impossible de vérifier la session ADDIBA : "+(e.message||"erreur de connexion"))}
+document.querySelectorAll(".show").forEach(b=>b.addEventListener("click",()=>{const el=$(b.dataset.target);el.type=el.type==="password"?"text":"password";b.textContent=el.type==="password"?"Afficher":"Masquer"}));
+$("identityForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!activeUser){message("Session ADDIBA non détectée. Aucune modification n'a été envoyée.");return}
+ const {error}=await supabase.auth.updateUser({data:{nom_complet:$("fullName").value.trim(),telephone:$("phone").value.trim(),pays:$("country").value.trim()}});
+ if(error)message("Enregistrement impossible : "+error.message);else message("Vos informations personnelles ont été enregistrées.");
+});
+$("passwordForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!activeUser){message("Session ADDIBA non détectée. Le mot de passe n'a pas été modifié.");return}
+ const a=$("newPassword").value,b=$("confirmPassword").value;
+ if(a.length<8){message("Le nouveau mot de passe doit contenir au moins 8 caractères.");return}
+ if(a!==b){message("Les deux mots de passe ne correspondent pas.");return}
+ const {error}=await supabase.auth.updateUser({password:a});
+ if(error)message("Mise à jour impossible : "+error.message);else{$("passwordForm").reset();message("Votre mot de passe a été mis à jour.");}
+});
+$("logout").addEventListener("click",async()=>{if(!activeUser){message("Aucune session active à fermer.");return}const {error}=await supabase.auth.signOut();if(error)message("Déconnexion impossible : "+error.message);else location.href="/Addiba/"});
+$("menuButton").addEventListener("click",()=>{location.href="/Addiba/"});
+</script>
+</body>
+</html>
