@@ -118,7 +118,7 @@
     // normalisé ci-dessus est désormais l'unique identité de l'en-tête.
     if (brand) {
       [...container.children].forEach(child => {
-        if (child === logo || child === nav || child.matches(".addiba-global-toggle, .addiba-notification-wrap")) return;
+        if (child === logo || child.tagName === "NAV" || child.matches(".addiba-global-toggle, .addiba-notification-wrap")) return;
         const label = child.textContent?.replace(/\s+/g, " ").trim().toUpperCase();
         if (child.matches("strong, .brand-title, .site-brand") &&
             (label === brand || label === brand + " / ADDIBA" || label === brand + "/ ADDIBA")) {
