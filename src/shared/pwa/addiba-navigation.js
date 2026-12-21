@@ -140,6 +140,24 @@
       segment.style.setProperty("white-space", "nowrap", "important");
     });
 
+    // Empêche toute coupure du mot-symbole ADDIBA entre ses deux segments.
+    // Le mot complet est placé dans un seul bloc insécable, sans toucher aux autres marques.
+    if (brand === null && !logo.querySelector(":scope > .addiba-wordmark")) {
+      const prefix = [...logo.childNodes]
+        .filter(node => node.nodeType === Node.TEXT_NODE)
+        .map(node => node.textContent || "")
+        .join("")
+        .replace(/\\s+/g, "")
+        .toUpperCase();
+      const suffix = logo.querySelector(":scope > span");
+      if (prefix === "ADDI" && suffix?.textContent.trim().toUpperCase() === "BA") {
+        const wordmark = document.createElement("span");
+        wordmark.className = "addiba-wordmark";
+        wordmark.append(document.createTextNode("ADDI"), suffix);
+        logo.replaceChildren(wordmark);
+      }
+    }
+
     if (brand === "ZAAMARKET") {
       logo.href = sitePath("/Addiba/pages/zaamarket/index.html");
       logo.innerHTML = 'ZAA<span>MARKET</span>';
