@@ -55,7 +55,7 @@
   <section class="settings-section" aria-labelledby="preferences-title">
     <h2 id="preferences-title">Préférences</h2>
     <p>Réglez les préférences de cette page.</p>
-    <label class="settings-row"><span><strong>Langue</strong><small>Langue d'affichage de cette interface.</small></span><select id="pref-language" aria-label="Langue d’affichage"><option value="Français">Français</option></select></label>
+    <div class="settings-row"><span><strong>Langue</strong><small>Langue d'affichage de cette interface.</small><strong id="current-language">Français</strong></span><a class="settings-link" style="border:1px solid #dfe5ec;border-radius:8px;padding:9px 11px;white-space:nowrap" href="/Addiba/pages/app/livre-langues.html">Ouvrir le livre des langues ›</a></div>
     <label class="settings-row"><span><strong>Animations réduites</strong><small>Limiter les effets de transition sur cette page.</small></span><input type="checkbox" id="pref-motion"></label>
   </section>
   <section class="settings-section" aria-labelledby="privacy-title">
@@ -80,10 +80,10 @@ let saved={...defaults};
 try{const parsed=JSON.parse(localStorage.getItem(key)||"{}");saved={...defaults,...parsed};}catch(e){console.warn("Préférences locales illisibles",e);}
 document.querySelectorAll("[data-pref]").forEach(el=>el.checked=Boolean(saved[el.dataset.pref]));
 document.getElementById("pref-motion").checked=Boolean(saved.motion);
-const languageInput=document.getElementById("pref-language");
-fetch("/Addiba/src/features/profile/languages.json").then(r=>r.json()).then(items=>{items.forEach(name=>{if(name==="Français")return;const option=document.createElement("option");option.value=name;option.textContent=name;languageInput.appendChild(option);});const wanted=(saved.language==="fr"||!saved.language)?"Français":saved.language;if([...languageInput.options].some(option=>option.value===wanted))languageInput.value=wanted;}).catch(()=>{const wanted=(saved.language==="fr"||!saved.language)?"Français":saved.language;if([...languageInput.options].some(option=>option.value===wanted))languageInput.value=wanted;});
+const languageDisplay=document.getElementById("current-language");
+const wanted=(saved.language==="fr"||!saved.language)?"Français":saved.language;languageDisplay.textContent=wanted;
 document.getElementById("save-settings").addEventListener("click",()=>{
- const next={security:true,activity:true,news:false,motion:document.getElementById("pref-motion").checked,language:document.getElementById("pref-language").value.trim()||"Français"};
+ const next={security:true,activity:true,news:false,motion:document.getElementById("pref-motion").checked,language:saved.language||"Français"};
  document.querySelectorAll("[data-pref]").forEach(el=>next[el.dataset.pref]=el.checked);
  try{localStorage.setItem(key,JSON.stringify(next));status.textContent="Préférences enregistrées sur cet appareil.";}
  catch(e){status.textContent="Impossible d'enregistrer les préférences sur cet appareil.";}
