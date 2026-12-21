@@ -39,8 +39,12 @@ jobs:
             "https://kisbedoannagracia-ops.github.io/Addiba/pages/group/reseau-addiba.html"
           )
           for url in "${pages[@]}"; do
-            slug="$(printf '%s' "$url" | sed 's#https://kisbedoannagracia-ops.github.io/Addiba/##; s#[^A-Za-z0-9]#-#g; s#-\+#-#g; s#^-##; s#-$#')"
-            [ -n "$slug" ] || slug="home"
+            if [[ "$url" == "https://kisbedoannagracia-ops.github.io/Addiba/" ]]; then
+              slug="home"
+            else
+              slug="${url##*/}"
+              slug="${slug%.html}"
+            fi
             echo "::group::WCAG scan: $url"
             if ! axe "$url" --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa --load-delay=2000 --save "$slug.json" --dir ./axe-results --exit; then
               failures=1
