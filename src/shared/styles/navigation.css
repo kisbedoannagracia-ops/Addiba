@@ -1116,3 +1116,23 @@ body.addiba-home-page > header > a.logo > span {
   white-space: nowrap !important;
   line-height: 1 !important;
 }
+
+
+/* ADDIBA — le nom complet reste insécable sur les petits écrans. */
+body.addiba-brand-group > header.addiba-global-header .logo > .addiba-wordmark {
+  display:inline-block!important;
+  flex:0 0 auto!important;
+  width:max-content!important;
+  max-width:none!important;
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+  overflow-wrap:normal!important;
+  color:#fff!important;
+}
+body.addiba-brand-group > header.addiba-global-header .logo > .addiba-wordmark > span {
+  display:inline!important;
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+  overflow-wrap:normal!important;
+  color:#20bd83!important;
+}
