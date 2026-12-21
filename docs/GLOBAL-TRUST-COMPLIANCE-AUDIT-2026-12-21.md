@@ -13,7 +13,7 @@
 ## Constats prioritaires
 
 ### A1 — Référence Supabase du frontend non alignée
-Le fichier `src/core/supabase-config.js` sur `main` référence un ancien projet Supabase, alors que le projet ADDIBA actuellement accessible dans la connexion est un autre projet. L'ancien projet n'est pas accessible pour vérification dans cette session. Le projet accessible expose bien les tables et fonctions ADDIBA, mais le lien entre ce projet et l'environnement public doit être confirmé avant de modifier la production.
+Le fichier `src/core/supabase-config.js` sur `main` référence l'ancien projet `anvbm...`, qui n'est pas accessible dans cette session. Le projet `qbb...` actuellement accessible est bien actif et les journaux des dernières 24 heures montrent des appels authentifiés réussis vers lui depuis l'ancien domaine GitHub Pages `kisbedoanna932-stack.github.io`. Il existe donc un écart entre le fichier de configuration versionné sur `main` et le trafic observé en production. Il faut confirmer le domaine canonique et l'environnement public exact avant de modifier la production.
 
 **Action proposée :** PR #279, brouillon uniquement. Elle propose l'URL et la clé publishable du projet accessible. Ne pas fusionner avant confirmation du backend de production et réconciliation des migrations.
 
@@ -27,10 +27,10 @@ Supabase déclare 19 migrations appliquées. Le dépôt contient deux fichiers S
 
 **Action obligatoire :** récupérer les scripts exacts depuis l'historique source ou les sauvegardes, comparer les définitions et les empreintes, puis valider une restauration isolée. Ne jamais réinitialiser la base active ni fabriquer des migrations à partir de leurs seuls noms.
 
-### A4 — Origine CORS obsolète pour les fonctions Edge ADDIBA
-Les deux fonctions Edge actives définissent l'origine `https://kisbedoanna932-stack.github.io`, alors que le site ADDIBA fourni actuellement est servi depuis `https://kisbedoannagracia-ops.github.io`. Le navigateur peut donc bloquer les appels cross-origin depuis le site actuel. Aucun test navigateur de bout en bout n'a été effectué.
+### A4 — Origine CORS à confirmer avant migration de domaine
+Les fonctions Edge actives autorisent `https://kisbedoanna932-stack.github.io`. Les journaux récents montrent que ce domaine est encore effectivement utilisé et que plusieurs appels API au projet `qbb...` aboutissent en HTTP 200. Aucun appel depuis `https://kisbedoannagracia-ops.github.io` n'a été observé dans l'échantillon des dernières 24 heures. L'origine actuelle n'est donc pas déclarée incorrecte : il faut d'abord confirmer quel domaine est le domaine canonique. Ne pas remplacer l'origine sur la seule base du nouveau lien GitHub Pages.
 
-**Action :** versionner les sources exactes des fonctions, mettre à jour l'origine autorisée après confirmation du domaine, puis tester OPTIONS et les appels authentifiés/non authentifiés en préproduction. Ne pas redéployer directement en production.
+**Action :** versionner les sources exactes des fonctions, confirmer les domaines réellement utilisés, puis tester OPTIONS et les appels authentifiés/non authentifiés en préproduction avant tout redéploiement.
 
 ### A5 — Recherche Web sans JWT ni limite de débit visible
 `addiba-web-search` est active avec `verify_jwt=false`. La source consultée utilise une clé Tavily côté serveur et n'expose pas de contrôle d'authentification applicatif ni de limitation de débit. L'endpoint peut donc être appelé directement, indépendamment du contrôle CORS, avec un risque d'abus de quota.
@@ -46,6 +46,13 @@ La fonction active `addiba-ai-assistant` attend le secret `GROQ_API_KEY` et appe
 Supabase Security Advisor signale `auth_leaked_password_protection` comme désactivée.
 
 **Action :** activer lorsque le plan/configuration le permet; documenter tout blocage tarifaire et prévoir une mesure compensatoire.
+
+### A8 — Erreurs runtime visibles dans les journaux récents
+Dans l'échantillon des dernières 24 heures du projet `qbb...`, les appels à `/rest/v1/membres_entreprises` ont renvoyé 17 réponses HTTP 400. Le code versionné utilise `utilisateur_id`, alors que la table actuelle contient `user_id`; l'incohérence est cohérente avec ces erreurs et la correction proposée figure dans la PR #279.
+
+Le même échantillon montre 51 réponses HTTP 404 sur `/rest/v1/rpc/addiba_founder_vault_is_owner`. Aucun objet PostgreSQL de ce nom n'a été trouvé dans les fonctions du projet. Il faut identifier l'appelant, retrouver le contrat attendu et rétablir une fonction/RPC uniquement après revue de son besoin et de ses permissions; ne pas créer une RPC privilégiée simplement pour faire disparaître le 404.
+
+La fonction `addiba-web-search` a enregistré 90 réponses HTTP 200 et 3 réponses HTTP 502 dans l'échantillon consulté. Cela confirme son utilisation réelle, mais ne remplace pas un test fonctionnel ni une analyse des erreurs fournisseur.
 
 ## Résultats de contrôles de base
 - RLS : 26/26 tables publiques activées; 26/26 ont au moins une policy.
