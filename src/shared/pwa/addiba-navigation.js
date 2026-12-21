@@ -260,7 +260,9 @@
       logo.style.setProperty("overflow", "visible", "important");
       logo.style.setProperty("margin", "0", "important");
       logo.style.setProperty("font-size", "28px", "important");
-      logo.style.setProperty("line-height", "1.15", "important");
+      if (!document.body.classList.contains("addiba-home-page")) {
+        logo.style.setProperty("line-height", "1.15", "important");
+      }
       nav.style.setProperty("min-width", "0", "important");
       nav.style.setProperty("margin", "0", "important");
       nav.style.setProperty("padding", "0", "important");
