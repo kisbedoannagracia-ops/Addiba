@@ -113,9 +113,28 @@
     }
 
     if (logo.parentElement !== container) container.insertBefore(logo, container.firstChild);
+
+    // Retire les anciens titres statiques des pages de marque : le logo
+    // normalisé ci-dessus est désormais l'unique identité de l'en-tête.
+    if (brand) {
+      [...container.children].forEach(child => {
+        if (child === logo || child.tagName === "NAV" || child.matches(".addiba-global-toggle, .addiba-notification-wrap")) return;
+        const label = child.textContent?.replace(/\s+/g, " ").trim().toUpperCase();
+        if (child.matches("strong, .brand-title, .site-brand") &&
+            (label === brand || label === brand + " / ADDIBA" || label === brand + "/ ADDIBA")) {
+          child.remove();
+        }
+      });
+    }
     // Le nom de marque reste sur une seule ligne, y compris si un ancien style
     // de page transforme le dernier segment du logo en élément de bloc.
     logo.style.setProperty("white-space", "nowrap", "important");
+    logo.style.setProperty("display", "inline-flex", "important");
+    logo.style.setProperty("flex-direction", "row", "important");
+    logo.style.setProperty("align-items", "center", "important");
+    logo.style.setProperty("flex-wrap", "nowrap", "important");
+    logo.style.setProperty("word-break", "keep-all", "important");
+    logo.style.setProperty("overflow-wrap", "normal", "important");
     logo.querySelectorAll("span").forEach(segment => {
       segment.style.setProperty("display", "inline", "important");
       segment.style.setProperty("white-space", "nowrap", "important");
@@ -548,9 +567,9 @@
           nav.style.setProperty("pointer-events", "auto", "important");
           // Styles inline prioritaires : le menu reste réellement défilable
           // sur mobile même si une ancienne règle CSS de Jules est encore chargée.
-          if (window.innerWidth <= 1100 && brand === null) {
+          if (window.innerWidth <= 1100) {
             nav.style.setProperty("position", "relative", "important");
-            nav.style.setProperty("max-height", "calc(100dvh - 120px)", "important");
+            nav.style.setProperty("max-height", "min(70dvh, 620px)", "important");
             nav.style.setProperty("overflow-y", "auto", "important");
             nav.style.setProperty("overflow-x", "hidden", "important");
             nav.style.setProperty("overscroll-behavior-y", "contain", "important");
