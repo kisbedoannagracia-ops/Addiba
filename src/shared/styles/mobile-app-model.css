@@ -451,3 +451,4 @@ body.addiba-home-page > header > a.logo > span > span {
 .addiba-home-page .app-card-label{color:#0b7654}
 .addiba-home-page .app-launcher-heading p{color:#59677b}
 .addiba-home-page .portal-overview .section-title p{color:#536176}
+.addiba-home-page main>section[style*="background:#eef3f8"] .section-title p{color:#536176}
